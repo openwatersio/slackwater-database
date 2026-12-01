@@ -28,6 +28,15 @@ jobs:
         with:
           node-version: "24"
 
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
+
       - name: Install dependencies
         run: npm ci
 
@@ -83,6 +92,15 @@ jobs:
         with:
           node-version: "24"
 
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
+
       - name: Install dependencies
         run: npm ci
 
@@ -115,6 +133,15 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version: "24"
+
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
 
       # The fixture builder imports the Git-pinned country reader, which
       # needs its prepare lifecycle before Swift fixtures can be generated.
@@ -165,6 +192,15 @@ jobs:
             packages/kotlin/**/*.gradle.kts
             packages/kotlin/gradle/wrapper/gradle-wrapper.properties
 
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
+
       # The fixture builder imports the Git-pinned country reader, which
       # needs its prepare lifecycle before Kotlin fixtures can be generated.
       - name: Install dependencies
@@ -211,8 +247,30 @@ jobs:
         with:
           node-version: "24"
 
+      # Saves are keyed by the file's hash, so the newest save restores (this
+      # branch's own, else main's), and the build predicts only the records
+      # whose model keys it lacks.
+      - name: Restore rotary ratios
+        id: rotary
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
+
       - name: Install dependencies
         run: npm ci
+
+      # npm ci's prepare built the database, which rewrites the ratios only
+      # when it predicted or dropped a record, so a new hash means new work to
+      # keep. Only this job saves: the others build the same inputs at the
+      # same time, and would race for the same key.
+      - name: Save rotary ratios
+        if: steps.rotary.outputs.cache-matched-key != format('rotary-{0}', hashFiles('tmp/rotary/ratios.json'))
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
       - name: Run tests
         run: npm run lint
