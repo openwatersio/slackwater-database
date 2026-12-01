@@ -8,11 +8,13 @@
   ],
   "scripts": {
     "build": "npm run build -w packages/database",
-    "test": "npm run build -w packages/database && tsc -p tsconfig.node.json && npm test --workspaces --if-present",
+    "test": "npm run build && npm run test:built",
+    "test:built": "tsc -p tsconfig.node.json && npm test --workspaces --if-present --ignore-scripts",
     "check": "npm run lint && npm test && npm run validate",
     "stations": "npm run stations -w packages/stations",
     "validate": "npm run validate -w packages/stations",
     "pack:local": "node packages/database/scripts/pack-local.ts",
+    "test:pair": "node --experimental-import-meta-resolve packages/database/scripts/test-pair.mjs",
     "lint": "prettier --check .",
     "format": "prettier --write ."
   },

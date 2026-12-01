@@ -31,6 +31,7 @@ jobs:
       # Saves are keyed by the file's hash, so the newest save restores: this
       # branch's own, else main's.
       - name: Restore rotary ratios
+        id: rotary
         uses: actions/cache/restore@v6.1.0
         with:
           path: tmp/rotary
@@ -40,20 +41,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Pack npm module
-        run: npm pack -w packages/database
-
-      - name: Publish to pkg.pr.new
-        run: npx pkg-pr-new publish ./packages/database
-
-      - name: Upload npm build artifacts
-        uses: actions/upload-artifact@v7.0.2
+      # npm ci builds the database through its prepare script.
+      - name: Save rotary ratios
+        if: steps.rotary.outputs.cache-matched-key != format('rotary-{0}', hashFiles('tmp/rotary/ratios.json'))
+        uses: actions/cache/save@v6.1.0
         with:
-          name: npm-dist
-          path: "*.tgz"
+          path: tmp/rotary
+          key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
       - name: Run tests
-        run: npm run test
+        run: npm run test:built
 
       - name: Validate station metadata
         # On a pull request, every path the base branch publishes must still
@@ -76,6 +73,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run report:chs-fit-age -w packages/stations
+
+      - name: Pack npm module
+        run: npm pack --ignore-scripts -w packages/database
+
+      - name: Upload npm build artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: npm-dist
+          path: "*.tgz"
+          if-no-files-found: error
+
+      - name: Publish to pkg.pr.new
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: npx pkg-pr-new@0.0.95 publish ./slackwater-database-*.tgz
 
   tcd:
     needs: lockfile
@@ -104,12 +115,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
-        run: npm run build
-
-      - name: Build TCD harmonics files
-        run: npm run build -w packages/tcd
-
+      # pretest:docker builds the TCD files from the installed database.
       - name: Run TCD validation tests
         run: npm run test:docker -w packages/tcd
 
@@ -154,6 +160,7 @@ jobs:
         run: |
           npm run generate -w swift
           git diff --exit-code -- packages/swift/Sources
+          test -z "$(git ls-files --others --exclude-standard -- packages/swift/Sources)"
 
       - name: Run Swift tests
         run: npm run test:swift -w swift
@@ -239,40 +246,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
-      - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
-
       - name: Setup Node.js
         uses: actions/setup-node@v7.1.0
         with:
           node-version: "24"
 
-      # Saves are keyed by the file's hash, so the newest save restores (this
-      # branch's own, else main's), and the build predicts only the records
-      # whose model keys it lacks.
-      - name: Restore rotary ratios
-        id: rotary
-        uses: actions/cache/restore@v6.1.0
-        with:
-          path: tmp/rotary
-          key: rotary-${{ github.sha }}
-          restore-keys: rotary-
+      - name: Install dependencies for Prettier
+        run: npm ci --ignore-scripts
 
-      - name: Install dependencies
-        run: npm ci
-
-      # npm ci's prepare built the database, which rewrites the ratios only
-      # when it predicted or dropped a record, so a new hash means new work to
-      # keep. Only this job saves: the others build the same inputs at the
-      # same time, and would race for the same key.
-      - name: Save rotary ratios
-        if: steps.rotary.outputs.cache-matched-key != format('rotary-{0}', hashFiles('tmp/rotary/ratios.json'))
-        uses: actions/cache/save@v6.1.0
-        with:
-          path: tmp/rotary
-          key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
-
-      - name: Run tests
+      - name: Check formatting
         run: npm run lint
 
   # A pull request can slip a package in through package-lock.json, which

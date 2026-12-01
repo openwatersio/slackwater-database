@@ -417,6 +417,15 @@ ${NUM_YEARS}`);
   );
 
   for (const station of referenceStations) {
+    const current = station.kind === "current" ? station.current : undefined;
+    const chartDatum = station.chart_datum;
+    const datums = station.datums;
+    const msl = datums["MSL"];
+    const datumLevel = chartDatum ? datums[chartDatum] : undefined;
+    const datumOffset =
+      Number.isFinite(msl) && Number.isFinite(datumLevel)
+        ? msl! - datumLevel!
+        : undefined;
     // Comments block
     lines.push(`# source: ${station.source.name}`);
     lines.push(`# station_id_context: ${station.id.split("/")[0]}`);
@@ -427,6 +436,9 @@ ${NUM_YEARS}`);
     // Licensed stations carry their attribution, since the TCD has no field for it
     const notes = [
       station.disclaimers,
+      !current && datumOffset === undefined
+        ? "Chart datum offset unknown. Heights show tidal variation only."
+        : "",
       station.datum_frame ? `Datum frame: ${station.datum_frame}.` : "",
       station.datum_coverage
         ? `Observed mean-datum coverage: ${station.datum_coverage.months} months; ${station.datum_coverage.observed_hours} measured hourly bins; ${station.datum_coverage.inferred_hours} model-assisted inferred hourly bins.`
@@ -437,11 +449,7 @@ ${NUM_YEARS}`);
       if (note) lines.push(...noteLines(note));
     }
     // Currents are in knots and their datum offset is the mean flow; tides are in meters
-    const current = station.kind === "current" ? station.current : undefined;
     const levelUnits = current ? "knots" : "meters";
-
-    // Determine chart datum for this station
-    const chartDatum = station.chart_datum ?? "MLLW";
     if (current) {
       // No datum line: build_tide_db stores its MLLW default, which XTide doesn't show for currents
       // XTide reads max_direction as flood and min_direction as ebb
@@ -452,7 +460,9 @@ ${NUM_YEARS}`);
         lines.push(`# min_direction: ${Math.round(current.ebb_direction)}`);
       }
     } else {
-      lines.push(`# datum: ${chartDatum}`);
+      lines.push(
+        `# datum: ${datumOffset === undefined ? "Unknown" : chartDatum}`,
+      );
     }
     // build_tide_db: a record with no plain comment line zeroes its restriction (writes comments[-1]), so add an empty one
     lines.push("#");
@@ -471,10 +481,8 @@ ${NUM_YEARS}`);
     if (current) {
       lines.push(`${(current.mean_flow ?? 0).toFixed(4)} ${levelUnits}`);
     } else {
-      // Datum offset Z₀: mean sea level above the station's chart datum
-      const msl = station.datums?.["MSL"] ?? 0;
-      const datumValue = station.datums?.[chartDatum] ?? 0;
-      lines.push(`${(msl - datumValue).toFixed(4)} ${levelUnits}`);
+      // TCD requires a numeric offset even when the datum is unknown.
+      lines.push(`${(datumOffset ?? 0).toFixed(4)} ${levelUnits}`);
     }
 
     // Build constituent map for this station

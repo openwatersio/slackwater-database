@@ -12,7 +12,6 @@ import { existsSync, statSync, readFileSync } from "fs";
 import { join } from "path";
 import { loadStations } from "@slackwater/database";
 
-import { createTidePredictor } from "@slackwater/engine";
 import {
   getXTidePredictions,
   getXTideAbout,
@@ -119,10 +118,7 @@ describe("XTide TCD", () => {
           console.log(formatComparisonResult(comparison));
         }
 
-        // Validate that most events were matched
-        const matchRate =
-          comparison.matched / (comparison.matched + comparison.unmatched);
-        expect(matchRate).toBeGreaterThan(0.95); // At least 95% of events matched
+        expect(comparison.matchRate).toBeGreaterThan(0.95);
 
         // Validate time accuracy
         expect(comparison.timeDiffMinutes.mean).toBeLessThan(
@@ -174,27 +170,18 @@ describe("XTide TCD", () => {
     (id, name, datum) => {
       const station = stations.find((s) => s.id === id)!;
       expect(station.chart_datum).toBe(datum);
-      const predictor = createTidePredictor(station.harmonic_constituents, {
-        offset: station.datums["MSL"]! - station.datums[station.chart_datum!]!,
-      });
-      const expected = predictor
-        .getExtremesPrediction({
-          start: START_DATE,
-          end: END_DATE,
-        })
-        .map((event) => ({
-          time: event.time,
-          type: event.high ? ("high" as const) : ("low" as const),
-          height: event.level,
-        }));
+      const expected = getPredictions(station, stations, START_DATE, END_DATE);
       const actual = getXTidePredictions(name, START_DATE, END_DATE);
       const comparison = comparePredictions(expected, actual);
-      expect(comparison.matched).toBeGreaterThan(0);
-      expect(
-        comparison.matched / (comparison.matched + comparison.unmatched),
-      ).toBeGreaterThan(0.95);
+      console.log(
+        `\n${name} comparison:\n${formatComparisonResult(comparison)}`,
+      );
+      expect(comparison.matchRate).toBeGreaterThan(0.95);
       expect(comparison.timeDiffMinutes.mean).toBeLessThan(MAX_TIME_ERROR_MEAN);
       expect(comparison.timeDiffMinutes.max).toBeLessThan(MAX_TIME_ERROR_MAX);
+      expect(Math.abs(comparison.heightDiffMeters.mean)).toBeLessThan(
+        MAX_HEIGHT_ERROR_MEAN,
+      );
       expect(comparison.heightDiffMeters.rmse).toBeLessThan(
         MAX_HEIGHT_ERROR_RMSE,
       );
@@ -209,6 +196,12 @@ describe("XTide TCD", () => {
       // The only published Nawiliwili, so its name needs no source id.
       expect(about.get("Reference")).toBe("Nawiliwili, HI, United States");
     });
+  });
+
+  test("labels tide heights with an unknown datum offset as relative", () => {
+    const about = getXTideAbout("Fort Wadsworth, NY, United States");
+    expect(about.get("Datum")).toBe("Unknown");
+    expect(about.get("Notes")).toContain("Chart datum offset unknown");
   });
 
   describe("Licenses", () => {
@@ -388,7 +381,14 @@ describe("XTide TCD", () => {
       expect(about.get("Ebb begins")).toBe("+0:18");
     });
 
-    for (const { id, name } of [CURRENT_REFERENCE, CURRENT_SUBORDINATE]) {
+    for (const { id, name } of [
+      CURRENT_REFERENCE,
+      CURRENT_SUBORDINATE,
+      {
+        id: "noaa/ACT8411",
+        name: "Tampa Bay Entrance (Egmont Channel), Florida Current",
+      },
+    ]) {
       test(`${name} predictions in knots`, () => {
         const station = stations.find((s) => s.id === id)!;
         const expected = getCurrentPredictions(
@@ -405,11 +405,9 @@ describe("XTide TCD", () => {
 
         const comparison = comparePredictions(expected, actual);
         console.log(`\n${name} comparison:`);
-        console.log(formatComparisonResult(comparison));
+        console.log(formatComparisonResult(comparison, "knots"));
 
-        const matchRate =
-          comparison.matched / (comparison.matched + comparison.unmatched);
-        expect(matchRate).toBeGreaterThan(0.95);
+        expect(comparison.matchRate).toBeGreaterThan(0.95);
         expect(comparison.timeDiffMinutes.mean).toBeLessThan(
           MAX_TIME_ERROR_MEAN,
         );
@@ -423,6 +421,15 @@ describe("XTide TCD", () => {
         );
       });
     }
+
+    test("clips shifted subordinate current maxima to the requested day", () => {
+      const station = stations.find((s) => s.id === CURRENT_SUBORDINATE.id)!;
+      const start = new Date("2026-01-18T00:00:00Z");
+      const end = new Date("2026-01-19T00:00:00Z");
+      const expected = getCurrentPredictions(station, stations, start, end);
+      const actual = getXTidePredictions(CURRENT_SUBORDINATE.name, start, end);
+      expect(comparePredictions(expected, actual).matchRate).toBe(1);
+    });
   });
 
   describe("TCD file integrity", () => {

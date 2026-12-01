@@ -8,10 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     outputs:
       version: ${{ steps.version.outputs.version }}
+      artifact: ${{ steps.version.outputs.artifact }}
 
     steps:
+      - name: Require passing CI for the release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Dispatch the release from main."
+            exit 1
+          fi
+          result=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --commit "$GITHUB_SHA" --limit 100 --json event,conclusion --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].conclusion // ""')
+          if [[ "$result" != success ]]; then
+            echo "::error::The main CI run for $GITHUB_SHA must pass before publishing (result: ${result:-pending or missing})."
+            exit 1
+          fi
+
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
@@ -27,6 +43,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node .github/scripts/fetch-country-build-lock.mjs "$RUNNER_TEMP/country-build/package-lock.json"
+
+      # prepare embeds the package version in the database during npm ci.
+      - name: Set version
+        id: version
+        run: |
+          version=$(node -p "require('./packages/database/scripts/pack-local.ts').releaseVersion(require('./packages/database/package.json').version)")
+          npm pkg set "version=$version" -w packages/database
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "artifact=prepared-release-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "ASSET_DATE=${version##*.}" >> "$GITHUB_ENV"
 
       # Saves are keyed by the file's hash, so the newest save restores: this
       # branch's own, else main's.
@@ -48,28 +74,6 @@ jobs:
           path: tmp/rotary
           key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
-      # The last version segment is the data vintage: the committed version is a
-      # floor (1.0.1-beta.0 while in pre mode, X.Y.0 after), and each publish
-      # replaces that segment with today's date — 1.0.1-beta.20261103 from a
-      # prerelease, 1.0.20261115 from a stable.
-      - name: Set version
-        id: version
-        run: |
-          CURRENT_VERSION=$(node -p "require('./packages/database/package.json').version")
-          RELEASE_VERSION="${CURRENT_VERSION%.*}.$(date -u +%Y%m%d)"
-          # A prerelease floor must derive a prerelease — the date replaces the
-          # floor's final `.0`, so a floor like 1.0.1-beta (no .0) would derive
-          # a stable version and publish it to `latest`. Refuse instead.
-          if [[ "$CURRENT_VERSION" == *-* && "$RELEASE_VERSION" != *-* ]]; then
-            echo "Refusing to publish: $CURRENT_VERSION derived non-prerelease $RELEASE_VERSION." >&2
-            echo "A prerelease floor needs a numeric final segment, e.g. 1.0.1-beta.0." >&2
-            exit 1
-          fi
-          echo "RELEASE_VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
-          echo "version=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
-          echo "ASSET_DATE=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
-          npm version "$RELEASE_VERSION" --no-git-tag-version -w packages/database
-
       - name: Validate station metadata
         # Every path the last release published must still belong to its
         # station, as its path or one of its redirects; a retired station's
@@ -86,11 +90,6 @@ jobs:
           fi
           npm run validate
 
-      - name: Build and check npm package
-        run: |
-          npm run build
-          npm pack --dry-run --ignore-scripts -w packages/database
-
       - name: Build and test TCD harmonics files
         run: npm run test:docker -w packages/tcd
 
@@ -99,12 +98,19 @@ jobs:
           mkdir release
           npm pack --ignore-scripts -w packages/database --pack-destination release
           cp packages/tcd/dist/harmonics.tcd "release/slackwater-${ASSET_DATE}.tcd"
-          cp packages/database/dist/generated/slackwater.tcdb "release/slackwater-${ASSET_DATE}.tcdb"
+          tar -xOf release/*.tgz package/dist/generated/slackwater.tcdb > "release/slackwater-${ASSET_DATE}.tcdb"
           cp packages/database/NOTICE packages/database/LICENSE release/
+
+      - name: Check packaged tide predictions against JMA
+        run: npm run validate:artifact -w sources/jma -- "$GITHUB_WORKSPACE/release/slackwater-${ASSET_DATE}.tcdb"
+
+      - name: Compare packaged tide predictions with observed NOAA water levels
+        working-directory: packages/database
+        run: SLACKWATER_TCDB="$GITHUB_WORKSPACE/release/slackwater-${ASSET_DATE}.tcdb" npm exec --offline -- vitest run test/observed-heights.test.ts
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: prepared-release
+          name: ${{ steps.version.outputs.artifact }}
           path: release/
           if-no-files-found: error
 
@@ -112,7 +118,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       actions: read
       id-token: write
     steps:
@@ -128,27 +134,77 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-        run: gh run download "$RUN_ID" --name prepared-release --dir release
+          ARTIFACT: ${{ needs.build.outputs.artifact }}
+        run: gh run download "$RUN_ID" --name "$ARTIFACT" --dir release
 
       - name: Publish prepared package
+        id: npm-publish
         env:
           RELEASE_VERSION: ${{ needs.build.outputs.version }}
         run: |
-          shopt -s nullglob
-          # The ./ keeps npm from reading release/<file> as a GitHub owner/repo.
-          packages=(./release/*.tgz)
-          test "${#packages[@]}" -eq 1
-          if [[ "$RELEASE_VERSION" == *-* ]]; then
-            npm publish "${packages[0]}" --ignore-scripts --tag beta
-          else
-            npm publish "${packages[0]}" --ignore-scripts
-          fi
+          set -euo pipefail
+          package="./release/slackwater-database-${RELEASE_VERSION}.tgz"
+          tar -xOf "$package" package/package.json | jq -e --arg v "$RELEASE_VERSION" '.name == "@slackwater/database" and .version == $v' >/dev/null
+          metadata="$RUNNER_TEMP/npm-version.json"
+          status=$(curl --silent --show-error --output "$metadata" --write-out '%{http_code}' "https://registry.npmjs.org/@slackwater%2Fdatabase/$RELEASE_VERSION")
+          case "$status" in
+            200)
+              prepared="sha512-$(openssl dgst -sha512 -binary "$package" | openssl base64 -A)"
+              jq -e --arg digest "$prepared" --arg v "$RELEASE_VERSION" '.name == "@slackwater/database" and .version == $v and .dist.integrity == $digest' "$metadata" >/dev/null || {
+                echo "::error::npm already has different bytes or metadata for $RELEASE_VERSION"
+                exit 1
+              }
+              echo "npm already has the prepared tarball for $RELEASE_VERSION" ;;
+            404)
+              tag=latest
+              if [[ "$RELEASE_VERSION" == *-* ]]; then tag=beta; fi
+              npm publish "$package" --ignore-scripts --registry=https://registry.npmjs.org --tag "$tag" ;;
+            *) echo "::error::npm version lookup returned HTTP $status"; exit 1 ;;
+          esac
+
+  github-release:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    concurrency: github-release-${{ needs.build.outputs.version }}
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/scripts/resume-release.mjs
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Download prepared release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT: ${{ needs.build.outputs.artifact }}
+        run: gh run download "$RUN_ID" --name "$ARTIFACT" --dir release
+
+      - name: Resume existing release or reserve its tag
+        id: resume
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: node .github/scripts/resume-release.mjs
 
       - name: Create GitHub Release
+        if: steps.resume.outputs.result == 'create'
         uses: ncipollo/release-action@v1.21.0
         with:
           tag: v${{ needs.build.outputs.version }}
           commit: ${{ github.sha }}
           generateReleaseNotes: true
+          immutableCreate: true
+          replaceArtifacts: false
+          artifactErrorsFailBuild: true
           prerelease: ${{ contains(needs.build.outputs.version, '-') }}
           artifacts: "release/*.tcd,release/*.tcdb,release/NOTICE,release/LICENSE"
