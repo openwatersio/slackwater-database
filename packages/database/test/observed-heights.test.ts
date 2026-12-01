@@ -79,7 +79,9 @@ test.each(baseline)(
       throw new Error(`${id} needs finite MSL and MLLW levels`);
     const latitude = station.node_corrections_latitude;
     const predictor = createTidePredictor(station.harmonic_constituents, {
-      definitions: station.constituent_definitions,
+      ...(station.constituent_definitions && {
+        definitions: station.constituent_definitions,
+      }),
       nodeCorrections: station.node_corrections,
       ...(latitude !== undefined ? { latitude } : {}),
       offset: datums["MSL"]! - datums["MLLW"]!,
