@@ -69,9 +69,28 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node .github/scripts/fetch-country-build-lock.mjs "$RUNNER_TEMP/country-build/package-lock.json"
 
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        id: rotary
+        if: steps.decide.outputs.run == 'true'
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
+
+      # Its prepare builds the database, which brings the ratios up to date.
       - name: Install dependencies
         if: steps.decide.outputs.run == 'true'
         run: npm ci
+
+      - name: Save rotary ratios
+        if: steps.decide.outputs.run == 'true' && steps.rotary.outputs.cache-matched-key != format('rotary-{0}', hashFiles('tmp/rotary/ratios.json'))
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
       - name: Full extraction
         if: steps.decide.outputs.run == 'true'
