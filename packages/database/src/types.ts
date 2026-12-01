@@ -207,6 +207,14 @@ export interface CurrentData {
   minor_mean_flow?: number;
   /** Published major-axis azimuth, degrees true. */
   azimuth?: number;
+  /**
+   * The model's cross-axis flow is a large share of its flow along `azimuth`,
+   * so a strip drawn on that axis leaves much of the water out and apps draw a
+   * hodograph instead. The database build sets it on harmonic records from
+   * their own model (current-charts §10 in openwatersio/slackwater-ios);
+   * absent everywhere else.
+   */
+  rotary?: true;
   /** Id of the tide station whose extremes pair with this current, if any. */
   tide_reference?: string;
   magnitude_note?: string;

@@ -91,6 +91,8 @@ Each station has separate `locality`, `region`, and `country` display fields. `c
 
 Harmonic currents expose optional `current.minor_constituents`, `current.minor_mean_flow`, and `current.azimuth` for vector predictions. Minor amplitudes and mean flow are knots, phases are Greenwich degrees, and azimuth is degrees true. Missing values return `undefined`; measured zero remains zero. The major constants remain in `harmonic_constituents`. See [the database format](../../docs/database-format.md#current-vectors).
 
+`current.rotary` is `true` at a rotary station, where the water turns through the compass instead of reversing along the azimuth, and absent everywhere else. Draw a hodograph there instead of a major-axis strip. Only harmonic records with minor-axis constants can be rotary; the rule is in [the database format](../../docs/database-format.md#rotary-stations).
+
 ### Stable station routes
 
 ```typescript

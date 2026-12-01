@@ -11,7 +11,11 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadProductionCatalogue } from "@slackwater/stations";
+import {
+  loadProductionCatalogue,
+  markRotary,
+  rotaryRatios,
+} from "@slackwater/stations";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "src", "generated");
@@ -47,6 +51,12 @@ const { version } = JSON.parse(
 );
 // The catalogue reads data/, stations/, and metadata/ from the repo root.
 const catalogue = await loadProductionCatalogue(join(root, "..", ".."));
+// Ratios are cached under their model inputs, so only changed records are
+// predicted again; a cold cache costs every record three years of samples.
+const ratios = await rotaryRatios(catalogue.stations, catalogue.constituents, {
+  cachePath: join(root, "..", "..", "tmp", "rotary", "ratios.json"),
+});
+markRotary(catalogue.stations, ratios);
 const database = buildDatabase(catalogue.stations, {
   version,
   routes: catalogue.routes,
@@ -71,6 +81,7 @@ console.log(
     `${catalogue.stations.length} stations`,
     `${catalogue.stations.filter(({ kind }) => (kind ?? "tide") === "tide").length} tides`,
     `${catalogue.stations.filter(({ kind }) => kind === "current").length} currents`,
+    `${catalogue.stations.filter(({ current }) => current?.rotary).length} rotary of ${ratios.size} with minor axes`,
     `${identityOnly} identity-only`,
     `${catalogue.routes.tide.length} tide routes`,
     `${catalogue.routes.current.length} current routes`,

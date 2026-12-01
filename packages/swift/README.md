@@ -33,6 +33,7 @@ let current = db.station(id: "noaa/PUG1515")?.current
 let minor = current?.minorConstituents // names, amplitudes in knots, Greenwich phases
 let crossAxisMean = current?.minorMeanFlow // knots; nil means unknown
 let axis = current?.azimuth // degrees true; zero is a known northward axis
+let hodograph = current?.rotary == true // the water turns rather than reversing
 let commercialUse = station?.license?.commercialUse
 
 // Stable links: binary lookup by slug, including former paths in the result.

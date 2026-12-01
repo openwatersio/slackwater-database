@@ -463,6 +463,7 @@ export function buildDatabase(
       if (c.minor_mean_flow !== undefined)
         Current.addMinorMeanFlow(builder, c.minor_mean_flow);
       if (c.azimuth !== undefined) Current.addAzimuth(builder, c.azimuth);
+      if (c.rotary) Current.addRotary(builder, true);
       current = Current.endCurrent(builder);
     }
 
@@ -651,6 +652,22 @@ function requireIdentity(station: StationInput): void {
       ))
   )
     throw new Error(`${station.id}: invalid minor constituents`);
+  // The class describes a record's own minor-axis model. A subordinate reduces
+  // from its reference's major-axis events and a CHS gate has no minor axis.
+  if (current?.rotary !== undefined) {
+    if (current.rotary !== true)
+      throw new Error(`${station.id}: rotary must be true when present`);
+    if (
+      station.type === "subordinate" ||
+      !station.harmonic_constituents?.length ||
+      !minor?.length ||
+      current.offsets !== undefined ||
+      current.chs_fit !== undefined
+    )
+      throw new Error(
+        `${station.id}: only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary`,
+      );
+  }
   for (const field of ["name", "timezone", "continent"] as const) {
     if (!station[field]?.trim())
       throw new Error(`Station ${station.id} has no ${field}`);
