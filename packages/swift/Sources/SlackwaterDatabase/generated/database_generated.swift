@@ -1042,6 +1042,7 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
     case minorConstituents = 26
     case minorMeanFlow = 28
     case azimuth = 30
+    case rotary = 32
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -1067,7 +1068,12 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
   public func withUnsafePointerToMinorConstituents<T>(_ body: (UnsafeRawBufferPointer) throws -> T) rethrows -> T? { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.minorConstituents.v, body: body) }
   public var minorMeanFlow: Float32? { let o = _accessor.offset(VTOFFSET.minorMeanFlow.v); return o == 0 ? nil : _accessor.readBuffer(of: Float32.self, at: o) }
   public var azimuth: Float32? { let o = _accessor.offset(VTOFFSET.azimuth.v); return o == 0 ? nil : _accessor.readBuffer(of: Float32.self, at: o) }
-  public static func startCurrent(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 14) }
+  ///  A harmonic record whose model's cross-axis flow reaches the cutoff share
+  ///  of its flow along `azimuth`, so a strip drawn on that axis leaves much of
+  ///  the water out (current-charts §10 in openwatersio/slackwater-ios).
+  ///  False, and unwritten, everywhere else, including every subordinate.
+  public var rotary: Bool { let o = _accessor.offset(VTOFFSET.rotary.v); return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o) }
+  public static func startCurrent(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 15) }
   public static func add(floodDirection: Float32, _ fbb: inout FlatBufferBuilder) { fbb.add(element: floodDirection, def: 0.0, at: VTOFFSET.floodDirection.p) }
   public static func add(ebbDirection: Float32, _ fbb: inout FlatBufferBuilder) { fbb.add(element: ebbDirection, def: 0.0, at: VTOFFSET.ebbDirection.p) }
   public static func add(meanFlow: Float32, _ fbb: inout FlatBufferBuilder) { fbb.add(element: meanFlow, def: 0.0, at: VTOFFSET.meanFlow.p) }
@@ -1088,6 +1094,8 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
   }
   public static func add(minorMeanFlow: Float32?, _ fbb: inout FlatBufferBuilder) { fbb.add(element: minorMeanFlow, at: VTOFFSET.minorMeanFlow.p) }
   public static func add(azimuth: Float32?, _ fbb: inout FlatBufferBuilder) { fbb.add(element: azimuth, at: VTOFFSET.azimuth.p) }
+  public static func add(rotary: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: rotary, def: false,
+   at: VTOFFSET.rotary.p) }
   public static func endCurrent(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); return end }
   public static func createCurrent(
     _ fbb: inout FlatBufferBuilder,
@@ -1104,7 +1112,8 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
     chsFitOffset chsFit: Offset = Offset(),
     minorConstituentsVectorOffset minorConstituents: Offset = Offset(),
     minorMeanFlow: Float32? = nil,
-    azimuth: Float32? = nil
+    azimuth: Float32? = nil,
+    rotary: Bool = false
   ) -> Offset {
     let __start = Slackwater_Current.startCurrent(&fbb)
     Slackwater_Current.add(floodDirection: floodDirection, &fbb)
@@ -1121,6 +1130,7 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
     Slackwater_Current.addVectorOf(minorConstituents: minorConstituents, &fbb)
     Slackwater_Current.add(minorMeanFlow: minorMeanFlow, &fbb)
     Slackwater_Current.add(azimuth: azimuth, &fbb)
+    Slackwater_Current.add(rotary: rotary, &fbb)
     return Slackwater_Current.endCurrent(&fbb, start: __start)
   }
 
@@ -1140,6 +1150,7 @@ public struct Slackwater_Current: FlatBufferObject, Verifiable {
     try _v.visit(field: VTOFFSET.minorConstituents.p, fieldName: "minorConstituents", required: false, type: ForwardOffset<Vector<Slackwater_Constituent, Slackwater_Constituent>>.self)
     try _v.visit(field: VTOFFSET.minorMeanFlow.p, fieldName: "minorMeanFlow", required: false, type: Float32.self)
     try _v.visit(field: VTOFFSET.azimuth.p, fieldName: "azimuth", required: false, type: Float32.self)
+    try _v.visit(field: VTOFFSET.rotary.p, fieldName: "rotary", required: false, type: Bool.self)
     _v.finish()
   }
 }

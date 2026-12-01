@@ -20,7 +20,7 @@ class StationDatabaseTest {
     @Test
     fun opensAMappedFileAndReadsTheVersion() {
         assertEquals("0.0.0-fixture", db.version)
-        assertEquals(7, db.size)
+        assertEquals(8, db.size)
     }
 
     @Test
@@ -52,7 +52,7 @@ class StationDatabaseTest {
     fun rejectsBytesWithoutTheFileIdentifier() {
         assertFailsWith<InvalidStationDatabaseException> { StationDatabase(ByteBuffer.wrap("not a database".toByteArray())) }
         assertFailsWith<InvalidStationDatabaseException> { StationDatabase(ByteBuffer.allocate(0)) }
-        assertFailsWith<IndexOutOfBoundsException> { db[7] }
+        assertFailsWith<IndexOutOfBoundsException> { db[8] }
     }
 
     @Test
@@ -88,7 +88,7 @@ class StationDatabaseTest {
         assertEquals(
             listOf(
                 "A current", "Reference", "Subordinate", "Subordinate with fixed offsets",
-                "A bounded gate", "An online gate", "An unknown-tier gate",
+                "A rotary current", "A bounded gate", "An online gate", "An unknown-tier gate",
             ),
             db.map { it.name },
         )
@@ -324,6 +324,13 @@ class StationDatabaseTest {
     }
 
     @Test
+    fun readsTheRotaryClass() {
+        assertEquals(true, db.require("test/vector-rotary").current?.rotary)
+        assertEquals(false, db.require("test/current").current?.rotary)
+        assertEquals(false, db.require("test/zfit-bounded").current?.rotary)
+    }
+
+    @Test
     fun readsAFileWrittenBeforeMinorFieldsExisted() {
         val old = StationDatabase.open(File(System.getProperty("preMinorFixture")))
         val current = assertNotNull(old.require("test/current").current)
@@ -331,6 +338,7 @@ class StationDatabaseTest {
         assertNull(current.minorConstituents)
         assertNull(current.minorMeanFlow)
         assertNull(current.azimuth)
+        assertEquals(false, current.rotary)
     }
 
     @Test
@@ -410,6 +418,10 @@ class StationDatabaseTest {
         assertTrue(reference.accepted)
         assertTrue(reference.constituents.isNotEmpty())
         assertTrue(reference.datums.isNotEmpty())
+
+        // One station on each side of current-charts §10's cutoff.
+        assertEquals(true, db.require("noaa/BOS1130").current?.rotary)
+        assertEquals(false, db.require("noaa/SFB1203").current?.rotary)
 
         // Every subordinate in the file resolves its reference, so no read of
         // prediction data comes back empty on real data.

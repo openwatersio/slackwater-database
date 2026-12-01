@@ -88,4 +88,13 @@ data class CurrentRecord(
     val magnitudeNote: String?,
     val derived: TideDerivedCurrent?,
     val chsFit: ChsFit?,
+    /**
+     * The model's cross-axis flow is a large share of its flow along [azimuth],
+     * so a strip drawn on that axis leaves much of the water out and apps draw
+     * a hodograph instead (current-charts §10 in slackwater-ios). False for
+     * every subordinate, every record that reduces through current offsets,
+     * every CHS gate and every record without both major and minor-axis
+     * constants, and in files written before the class existed.
+     */
+    val rotary: Boolean = false,
 )

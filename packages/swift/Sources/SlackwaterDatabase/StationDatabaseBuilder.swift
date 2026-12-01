@@ -717,6 +717,7 @@ private struct DatabaseWriter {
     Slackwater_Current.addVectorOf(minorConstituents: minor, &fbb)
     Slackwater_Current.add(minorMeanFlow: c.minorMeanFlow.map { Float($0) }, &fbb)
     Slackwater_Current.add(azimuth: c.azimuth.map { Float($0) }, &fbb)
+    if c.rotary { Slackwater_Current.add(rotary: true, &fbb) }
     return Slackwater_Current.endCurrent(&fbb, start: start)
   }
 
@@ -894,6 +895,17 @@ private func requireIdentity(_ station: StationInput) throws {
     minor.contains(where: { $0.name.isEmpty || !$0.amplitude.isFinite || !$0.phase.isFinite })
   {
     throw StationDatabaseBuildError("\(id): invalid minor constituents")
+  }
+  // The class describes a record's own minor-axis model, as the TypeScript
+  // builder requires.
+  if let current = station.current, current.rotary,
+    station.type == .subordinate || station.constituents.isEmpty
+      || (current.minorConstituents ?? []).isEmpty || current.offsets != nil
+      || current.chsFit != nil
+  {
+    throw StationDatabaseBuildError(
+      "\(id): only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary"
+    )
   }
   for (field, value) in [
     ("name", station.name), ("timezone", station.timezone), ("continent", station.continent),

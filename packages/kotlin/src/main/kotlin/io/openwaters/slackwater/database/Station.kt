@@ -117,6 +117,7 @@ class Station internal constructor(
                 },
                 minorMeanFlow = current.minorMeanFlow?.toDouble(),
                 azimuth = current.azimuth?.toDouble(),
+                rotary = current.rotary,
                 tideReference = current.tideReference,
                 offsets = current.offsets?.let {
                     CurrentOffsets(

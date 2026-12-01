@@ -177,6 +177,11 @@ table Current {
   minor_constituents: [Constituent];
   minor_mean_flow: float = null;  // knots; null is unknown, distinct from measured zero
   azimuth: float = null;          // major-axis degrees true
+  /// A harmonic record whose model's cross-axis flow reaches the cutoff share
+  /// of its flow along `azimuth`, so a strip drawn on that axis leaves much of
+  /// the water out (current-charts §10 in openwatersio/slackwater-ios).
+  /// False, and unwritten, everywhere else, including every subordinate.
+  rotary: bool;
 }
 
 table Source {

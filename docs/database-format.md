@@ -19,7 +19,7 @@ Per-record JSON decode was never the cost (4 ms for 200 records); the cost is de
 - Constituents are a struct vector: a `ushort` index into the root name table plus two `float` values — 12 bytes per constituent, contiguous, versus ~28 for a table per constituent. Float32 holds seven significant digits. Source files keep each publisher's precision, and digits beyond seven significant figures are dropped here, far below any analysis's uncertainty. Datums use the same struct-plus-name-table pattern.
 - Identical `source` and `license` tables are written once and shared; repeated strings (timezones, countries, epochs) are deduplicated with shared strings.
 - `Station.attribution` is the station's display notice for its source — creator credit, licence and its URI, and an indication of modification — assembled when the file is built, from the station's `license` and its source's credit line, so a reader in any language displays it without keeping its own table of sources or its own reading of what a licence requires. A rebuild through the Swift writer keeps the notice it read unless the caller clears it. It is per station because licence varies within a single source, and a shared string, so the file holds one copy per distinct notice.
-- A `Current` sub-table and `Kind` enum keep current stations in the same `stations` vector and id lookup. It carries directions, major and minor mean flow, minor-axis constituents, azimuth, tide references, subordinate-current offsets, magnitude notes, tide-derived rules, and each fitted CHS gate's measured tier (`chs_fit`).
+- A `Current` sub-table and `Kind` enum keep current stations in the same `stations` vector and id lookup. It carries directions, major and minor mean flow, minor-axis constituents, azimuth, the rotary class, tide references, subordinate-current offsets, magnitude notes, tide-derived rules, and each fitted CHS gate's measured tier (`chs_fit`).
 - `tide_routes` and `current_routes` map stable slugs to one or more provider ids and retain former paths for redirects. Route lookup is a binary search; the full list is decoded only when requested.
 - Quality evaluation (each record's `quality` block in its station file) rides along: the gate — `accepted` and `score` — is inline on `Station` so an identity scan can filter and rank from head pages, and the detail (factors, issues, reason, redundant) is a `Quality` sub-table written at the tail with the other lookup data. The file carries all stations, rejected ones included; readers apply the `accepted` filter.
 - `file_identifier "TCDB"`, `file_extension "tcdb"`.
@@ -127,6 +127,21 @@ Its output is not byte-identical to the TypeScript builder's. Datum vectors are 
 Speeds are knots, phases are Greenwich degrees, and azimuth is the major-axis bearing in degrees true. Optional scalars use FlatBuffers null defaults, so an older file reads as absent while measured zero survives. Older readers ignore the new fields. Records without minor data keep their scalar model; subordinates retain their published time and speed offsets.
 
 Subordinate timelines use the scalar reduction and the subordinate's published bearings. A reference's minor axis must not be projected through a subordinate's time and speed ratios.
+
+### Rotary stations
+
+`Current.rotary` is an appended bool, written only where it is true. JS exposes `current.rotary` as `true` or absent; Swift and Kotlin expose `rotary`, false when absent. It marks a station whose model's cross-axis flow is a large share of its flow along the azimuth, so a strip drawn on that axis leaves much of the water out and apps draw a hodograph there instead. The rule is current-charts §10 in [slackwater-ios](https://github.com/openwatersio/slackwater-ios/blob/main/docs/current-charts.md#10-rotary-stations), implemented in `packages/stations/rotary.ts`:
+
+- **Ratio:** over a UTC calendar year, the strongest cross-axis speed the record's model produces divided by its strongest along-axis speed, sampled every `STEP` (10 minutes, the engine's default timeline). The model is what a reader of the file predicts with: the stored 32-bit constants and scalars, the record's constituent definitions, and its source's nodal formulas. A model with no along-axis flow has no ratio, and the build stops on it rather than guess a class.
+- **Years:** the mean of that ratio over `ROTARY_YEARS` (2026, 2032 and 2038), which stands in for the 18.6-year nodal cycle, so the class changes only when the model does.
+- **Cutoff:** a mean of `ROTARY_CUTOFF` (0.55) or more is rotary.
+- **Scope:** harmonic current records with major and minor-axis constants. A subordinate, a record that reduces through current offsets, a CHS fitted or online gate, and a record without minor-axis constants are never rotary, and both builders refuse the field on them. A builder writes the field as given: code that edits a record's model and rebuilds the file must set it again.
+
+The ratio measures cross-flow across the published azimuth, the axis the strip draws, so a current that reverses along a straight line set off that azimuth can score high without turning. current-charts §10 keeps this form because it is the strip's own measure.
+
+The database build predicts three years for every record in scope, about four minutes of CPU time split across worker threads. It caches each record's three ratios in `tmp/rotary/ratios.json`, keyed by a hash of the model, the years, the sampling step, the text of `rotary.ts` and the engine version, so a rebuild predicts only records whose inputs or rule changed. Deleting the file is always safe. A CI job starts with no cache and pays the full cost once. slackwater-ios's `tools/rotary-ratio.mjs` reports the same ratio for the stations the app lists, from its own bundle's rounded values, so near the cutoff the database's class is the one to read.
+
+Older readers ignore the field, so it needs no format version change.
 
 ## Datum provenance
 

@@ -426,6 +426,7 @@ export function createStationReader(db: Root) {
     if (minorMeanFlow !== null) current.minor_mean_flow = minorMeanFlow;
     const azimuth = table.azimuth();
     if (azimuth !== null) current.azimuth = azimuth;
+    if (table.rotary()) current.rotary = true;
     if (table.minorConstituentsLength()) {
       const constituent = new Constituent();
       current.minor_constituents = Array.from(

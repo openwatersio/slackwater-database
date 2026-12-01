@@ -31,6 +31,7 @@ val current = db.station("noaa/PUG1515")?.current
 val minor = current?.minorConstituents // names, amplitudes in knots, Greenwich phases
 val crossAxisMean = current?.minorMeanFlow // knots; null means unknown
 val axis = current?.azimuth // degrees true; zero is a known northward axis
+val hodograph = current?.rotary == true // the water turns rather than reversing
 val commercialUse = station?.license?.commercialUse
 
 // Stable links: binary lookup by slug, including former paths in the result.

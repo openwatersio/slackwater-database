@@ -60,6 +60,24 @@ const stations: StationInput[] = [
     },
   },
   {
+    // A harmonic record whose cross-axis flow is most of its along-axis flow.
+    ...identity,
+    id: "test/vector-rotary",
+    name: "A rotary current",
+    latitude: 48.15,
+    longitude: -122.85,
+    harmonic_constituents: [{ name: "M2", amplitude: 1, phase: 0 }],
+    current: {
+      flood_direction: 90,
+      ebb_direction: 270,
+      mean_flow: 0,
+      minor_constituents: [{ name: "M2", amplitude: 0.9, phase: 90 }],
+      minor_mean_flow: 0,
+      azimuth: 90,
+      rotary: true,
+    },
+  },
+  {
     // The three chs_fit gates sort last so the index-based assertions above hold.
     ...identity,
     id: "test/zfit-bounded",
