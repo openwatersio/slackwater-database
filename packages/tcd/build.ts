@@ -237,7 +237,10 @@ const REFERENCE_NAME_MAX_LEN = 88;
 const SUBORDINATE_NAME_MAX_LEN = 63;
 
 /** Subordinates find their reference by name, so duplicate names get their source id appended. */
-export function buildStationNames(stations: Station[]): Map<string, string> {
+export function buildStationNames(
+  stations: Station[],
+  unknownDatum = new Set<string>(),
+): Map<string, string> {
   const counts = new Map<string, number>();
   for (const s of stations) {
     const name = joinName(s, nameParts(s));
@@ -248,8 +251,14 @@ export function buildStationNames(stations: Station[]): Map<string, string> {
   const stationNames = new Set<string>();
   for (const s of stations) {
     let parts = nameParts(s);
-    const suffix =
+    const duplicate =
       counts.get(joinName(s, parts))! > 1 ? ` (${s.source.id})` : "";
+    const datum =
+      unknownDatum.has(s.id) ||
+      (s.kind === "tide" && s.offsets && unknownDatum.has(s.offsets.reference))
+        ? " (unknown datum)"
+        : "";
+    const suffix = duplicate + datum;
     const maxLen =
       s.type === "subordinate"
         ? SUBORDINATE_NAME_MAX_LEN
@@ -803,7 +812,6 @@ async function main() {
     `Found ${tcdStations.length} stations (${referenceStations.length} reference, ${subordinateStations.length} subordinate, ${currentCount} currents)`,
   );
 
-  const names = buildStationNames(tcdStations);
   const unknownDatum = new Set(
     referenceStations
       .filter(
@@ -815,15 +823,7 @@ async function main() {
       )
       .map((station) => station.id),
   );
-  for (const station of tcdStations) {
-    if (
-      unknownDatum.has(station.id) ||
-      (station.kind === "tide" &&
-        station.offsets &&
-        unknownDatum.has(station.offsets.reference))
-    )
-      names.set(station.id, `${names.get(station.id)} (unknown datum)`);
-  }
+  const names = buildStationNames(tcdStations, unknownDatum);
 
   console.error("Building master constituent list...");
   const masterConstituents = buildConstituentList(tcdStations);

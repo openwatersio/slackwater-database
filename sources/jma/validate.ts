@@ -84,7 +84,7 @@ export async function validateArtifact(source?: DatabaseSource) {
         `${station.id}: expected JMA tide-table datum CD in the MSL = 0 frame`,
       );
   }
-  return compareWeeks(snapshot, (id) => {
+  const weeks = compareWeeks(snapshot, (id) => {
     const station = db.byId(`jma/${id}`)!;
     const latitude = station.node_corrections_latitude;
     return createTidePredictor(station.harmonic_constituents, {
@@ -94,6 +94,27 @@ export async function validateArtifact(source?: DatabaseSource) {
       offset: -station.datums["CD"]!,
     });
   });
+  for (const { id, constituents, z0 } of snapshot.harmonics) {
+    const station = db.byId(`jma/${id}`)!;
+    const lines = new Map(
+      station.harmonic_constituents.map((line) => [line.name, line]),
+    );
+    if (
+      station.harmonic_constituents.length !== constituents.length ||
+      station.datums["CD"] !== Math.fround(-z0) ||
+      constituents.some(({ name, amplitude, phase }) => {
+        const line = lines.get(name);
+        return (
+          line?.amplitude !== Math.fround(amplitude) ||
+          line.phase !== Math.fround(phase)
+        );
+      })
+    )
+      throw new Error(
+        `jma/${id}: packaged harmonics or chart datum differ from JMA snapshot`,
+      );
+  }
+  return weeks;
 }
 
 function compareWeeks(

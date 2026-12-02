@@ -194,7 +194,11 @@ test("the OIDC step publishes only a missing version and accepts only the same p
     join(bin, "curl"),
     `#!/bin/sh
 [ "$4" = "$RUNNER_TEMP/npm-version.json" ] || exit 99
-if [ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase" ]; then printf 404; exit 0; fi
+if [ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase" ]; then
+  printf '%s' "$MOCK_PACKAGE" > "$4"
+  printf 200
+  exit 0
+fi
 [ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase/$RELEASE_VERSION" ] || exit 99
 printf '%s' "$MOCK_METADATA" > "$4"
 printf '%s' "$MOCK_STATUS"
@@ -204,10 +208,24 @@ exit "$MOCK_CURL_EXIT"
   );
   writeFileSync(
     join(bin, "npm"),
-    '#!/bin/sh\nprintf "%s\\n" "$@" >> "$RUNNER_TEMP/publishes"\n',
+    '#!/bin/sh\nif [ "$1" = root ]; then printf "%s\\n" "$REAL_NPM_ROOT"; else printf "%s\\n" "$@" >> "$RUNNER_TEMP/publishes"; fi\n',
     { mode: 0o755 },
   );
-  function run(status, digest, curlExit = 0) {
+  writeFileSync(
+    join(bin, "gh"),
+    '#!/bin/sh\nprintf "%s\\n" "$MOCK_RESERVED"\n',
+    { mode: 0o755 },
+  );
+  const npmRoot = execFileSync("npm", ["root", "-g"], {
+    encoding: "utf8",
+  }).trim();
+  function run(
+    status,
+    digest,
+    curlExit = 0,
+    current = "1.0.4-beta.20261130",
+    reserved = "",
+  ) {
     return spawnSync("bash", ["-c", step], {
       cwd: dir,
       encoding: "utf8",
@@ -215,10 +233,14 @@ exit "$MOCK_CURL_EXIT"
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
         RUNNER_TEMP: dir,
+        GITHUB_REPOSITORY: "openwatersio/slackwater-database",
         RELEASE_VERSION: version,
         MOCK_METADATA: JSON.stringify({ ...pkg, dist: { integrity: digest } }),
         MOCK_STATUS: status,
         MOCK_CURL_EXIT: String(curlExit),
+        MOCK_PACKAGE: JSON.stringify({ "dist-tags": { beta: current } }),
+        MOCK_RESERVED: reserved,
+        REAL_NPM_ROOT: npmRoot,
       },
     }).status;
   }
@@ -231,6 +253,12 @@ exit "$MOCK_CURL_EXIT"
   ]) {
     assert.notEqual(run(status, digest, curlExit), 0);
   }
+  assert.notEqual(run("404", undefined, 0, "1.0.4-beta.20261202"), 0);
+  assert.notEqual(run("404", undefined, 0, "invalid"), 0);
+  assert.notEqual(
+    run("404", undefined, 0, undefined, "1.0.4-beta.20261202"),
+    0,
+  );
   assert.throws(() => readFileSync(join(dir, "publishes")), { code: "ENOENT" });
   assert.equal(run("404", undefined), 0);
   assert.deepEqual(

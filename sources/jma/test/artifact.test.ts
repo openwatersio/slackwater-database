@@ -28,6 +28,20 @@ it("rejects a file missing an unsampled JMA station", async () => {
   ).rejects.toThrow("station sets differ");
 });
 
+it("rejects a file missing a harmonic at an unsampled JMA station", async () => {
+  const records = stations.map((station) =>
+    station.id === "jma/AS"
+      ? {
+          ...station,
+          harmonic_constituents: station.harmonic_constituents.slice(1),
+        }
+      : station,
+  );
+  await expect(validateArtifact(pack(records))).rejects.toThrow(
+    "jma/AS: packaged harmonics or chart datum differ from JMA snapshot",
+  );
+});
+
 it("rejects a JMA station that clients would predict with subordinate offsets", async () => {
   const records = stations.map((s) =>
     s.id === "jma/WN"

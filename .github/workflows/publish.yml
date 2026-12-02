@@ -3,6 +3,10 @@ name: Build and Publish
 on:
   workflow_dispatch:
 
+concurrency:
+  group: database-release
+  queue: max
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -75,6 +79,8 @@ jobs:
           key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
       - name: Validate station metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
         # Every path the last release published must still belong to its
         # station, as its path or one of its redirects; a retired station's
         # paths stay reserved but answer 404.
@@ -82,8 +88,7 @@ jobs:
           # versionsort.suffix sorts a prerelease below its release. ls-remote
           # runs outside the pipe so its failure stops the step, rather than
           # leaving LAST empty and skipping the published-path check.
-          TAGS=$(git -c versionsort.suffix=- ls-remote --tags --sort=-v:refname origin 'v*')
-          LAST=$(head -1 <<< "$TAGS" | cut -f2)
+          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
           if [ -n "$LAST" ]; then
             git fetch --depth=1 origin "$LAST"
             export PUBLISHED_REF=FETCH_HEAD
@@ -103,6 +108,17 @@ jobs:
 
       - name: Check packaged tide predictions against JMA
         run: npm run validate:artifact -w sources/jma -- "$GITHUB_WORKSPACE/release/slackwater-${ASSET_DATE}.tcdb"
+
+      - name: Smoke test the installed npm package
+        run: |
+          consumer=$(mktemp -d)
+          npm install --prefix "$consumer" --ignore-scripts --no-audit --no-fund "$GITHUB_WORKSPACE"/release/*.tgz
+          cd "$consumer"
+          node --input-type=module -e '
+            import { loadStations } from "@slackwater/database";
+            if (!(await loadStations()).byId("noaa/8443970"))
+              throw new Error("Installed database is missing the Boston gauge");
+          '
 
       - name: Compare packaged tide predictions with observed NOAA water levels
         working-directory: packages/database
@@ -178,6 +194,7 @@ jobs:
         id: npm-publish
         env:
           RELEASE_VERSION: ${{ needs.build.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           package="./release/slackwater-database-${RELEASE_VERSION}.tgz"
@@ -196,22 +213,28 @@ jobs:
               tag=latest
               if [[ "$RELEASE_VERSION" == *-* ]]; then tag=beta; fi
               registry=https://registry.npmjs.org
+              reserved=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v" --jq '.[].ref | sub("^refs/tags/v"; "")')
               status=$(curl --silent --show-error --output "$metadata" --write-out '%{http_code}' "$registry/@slackwater%2Fdatabase")
+              current=
               if [[ "$status" != 404 ]]; then
                 [[ "$status" == 200 ]]
                 current=$(jq -er --arg tag "$tag" '."dist-tags" | objects | .[$tag] // ""' "$metadata")
-                if [[ -n "$current" ]]; then
-                  npm_path=$(command -v npm)
-                  node -e '
-                    const {createRequire} = require("node:module");
-                    const {realpathSync} = require("node:fs");
-                    const semver = createRequire(realpathSync(process.argv[1]))("semver");
-                    const [, , , current, candidate] = process.argv;
-                    if (!semver.valid(current) || !semver.valid(candidate) || semver.gt(current, candidate))
-                      throw new Error(`Refusing to move the npm channel from ${current} to ${candidate}`);
-                  ' "$npm_path" "$current" "$RELEASE_VERSION"
-                fi
               fi
+              node -e '
+                const {createRequire} = require("node:module");
+                const {join} = require("node:path");
+                const [, npmRoot, current, candidate, reserved] = process.argv;
+                const semver = createRequire(join(npmRoot, "npm/package.json"))("semver");
+                if (!semver.valid(candidate) || (current && !semver.valid(current)))
+                  throw new Error("Invalid npm channel version");
+                const prerelease = Boolean(semver.prerelease(candidate));
+                for (const version of [current, ...reserved.split("\n")]) {
+                  if (semver.valid(version) &&
+                      Boolean(semver.prerelease(version)) === prerelease &&
+                      semver.gt(version, candidate))
+                    throw new Error(`Refusing to move the npm channel from ${version} to ${candidate}`);
+                }
+              ' "$(npm root -g)" "$current" "$RELEASE_VERSION" "$reserved"
               npm publish "$package" --ignore-scripts --registry=https://registry.npmjs.org --tag "$tag" ;;
             *) echo "::error::npm version lookup returned HTTP $status"; exit 1 ;;
           esac
