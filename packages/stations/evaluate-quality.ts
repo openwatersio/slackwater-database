@@ -748,19 +748,43 @@ export async function loadAllStations(): Promise<Station[]> {
     let files: string[];
     try {
       files = (await readdir(sourceDir)).sort();
-    } catch {
-      continue;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOTDIR") continue;
+      throw error;
     }
 
-    for (const file of files) {
-      if (!file.endsWith(".json")) continue;
-      const data = JSON.parse(
-        await readFile(join(sourceDir, file), "utf-8"),
-      ) as StationData;
-      stations.push({
-        ...data,
-        id: `${source}/${file.replace(/\.json$/, "")}`,
-      });
+    const records = files.filter((file) => file.endsWith(".json"));
+    // Keep the sorted input order. On hosts with a low descriptor limit,
+    // finish outstanding reads before retrying the batch at a smaller size.
+    let batchSize = 32;
+    for (let i = 0; i < records.length;) {
+      const batch = await Promise.allSettled(
+        records.slice(i, i + batchSize).map(async (file) => {
+          const data = JSON.parse(
+            await readFile(join(sourceDir, file), "utf-8"),
+          ) as StationData;
+          return { ...data, id: `${source}/${file.replace(/\.json$/, "")}` };
+        }),
+      );
+      const loaded: Station[] = [];
+      for (const result of batch) {
+        if (result.status === "fulfilled") {
+          loaded.push(result.value);
+        } else if (
+          batchSize === 1 ||
+          !["EMFILE", "ENFILE"].includes(
+            (result.reason as NodeJS.ErrnoException).code ?? "",
+          )
+        ) {
+          throw result.reason;
+        }
+      }
+      if (loaded.length < batch.length) {
+        batchSize = Math.max(1, Math.floor(batchSize / 2));
+        continue;
+      }
+      stations.push(...loaded);
+      i += batch.length;
     }
   }
 

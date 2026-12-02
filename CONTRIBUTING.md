@@ -68,7 +68,11 @@ Each workspace uses the same verbs, run with `-w <workspace>`:
 | `validate`, `validate:<name>`              | Check a source's data against its publisher's predictions (`kartverket`, `rws`, `dmi`, `jhod`, `jma`, `bsh`) or its own schema (`noaa-current`); `rws`, `dmi` and `bsh` also write reports and caches. `validate:chs-fit` checks each CHS results snapshot against its release | `sources/kartverket`, `sources/rws`, `sources/noaa-current`, `sources/dmi`, `sources/jhod`, `sources/jma`, `sources/bsh`, `validate:chs-fit` (`packages/stations`)                                                                                                                                                                                                                                                                                         |
 | `test:docker`, `test:swift`, `test:kotlin` | Tests that need Docker, a Swift toolchain or JDK 17, run in their own CI jobs                                                                                                                                                                                                  | `packages/tcd`, `packages/swift`, `packages/kotlin`                                                                                                                                                                                                                                                                                                                                                                                                        |
 
-`npm test` **does** include the type gate: it is `npm run build -w packages/database && tsc -p tsconfig.node.json && …`. There is no root `tsconfig.json`, so `npx tsc -p tsconfig.json --noEmit` fails with TS5058 — name `tsconfig.node.json` explicitly. It inherits `exactOptionalPropertyTypes` from `tsconfig.base.json`, so assigning a possibly-undefined value into an optional field is an error; spread it conditionally instead.
+`npm test` builds the database and runs `npm run test:built`, which typechecks the workspaces with `tsc -p tsconfig.node.json` before their tests. Use that path for a standalone typecheck. It inherits `exactOptionalPropertyTypes` from `tsconfig.base.json`, so spread a possibly-undefined optional field conditionally.
+
+CI runs `npm run test:built` after `npm ci` has built the database. Use `npm test` after editing the build inputs so the tests see your changes. The JMA workspace test reads the bundled database and compares 4,032 hourly tide heights against the agency tables. To run that check on a candidate release file, use `npm run validate:artifact -w sources/jma -- /path/to/stations.tcdb`.
+
+The database tests also compare 1,331 verified hourly NOAA gauge readings across Boston, Pensacola, Friday Harbor and Juneau. To check a release artifact, run `SLACKWATER_TCDB=/absolute/path/to/stations.tcdb npm exec --offline -- vitest run test/observed-heights.test.ts` in `packages/database`. The [gauge fixtures](packages/database/test/fixtures/noaa-hourly) document the reference release, dates, quality flags and 1 cm regression allowance.
 
 If `npm run validate` reports that station files are stale, run `npm run stations`, review the station-file diff, and commit it.
 
@@ -78,6 +82,7 @@ The Swift job additionally regenerates the committed Swift and fails on drift:
 
 ```sh
 npm run generate -w swift && git diff --exit-code -- packages/swift/Sources
+test -z "$(git ls-files --others --exclude-standard -- packages/swift/Sources)"
 ```
 
 The Kotlin job does the same for the committed Kotlin, then builds a [separate consumer](packages/kotlin/smoke) through a composite build:
@@ -89,15 +94,27 @@ cd packages/kotlin && ./gradlew -p smoke run --args="$PWD/src/test/fixture.tcdb"
 
 CI runs Gradle on JDK 25; the JDK 17 toolchain compiles the code and runs the tests and consumer. CI also runs the consumer with Gradle on JDK 17.
 
+## Test an engine and database package together
+
+After `npm ci` in this checkout, run the two candidate tarballs through the same JMA and NOAA checks used for a database release:
+
+```sh
+npm run test:pair -- /path/to/slackwater-engine.tgz /path/to/slackwater-database.tgz
+```
+
+Use `npm pack -w packages/engine` in the engine repository and `npm run pack:local` in this repository to produce the inputs. The command installs both in a temporary consumer, verifies their SHA-512 digests and the engine resolved by the database, then checks the bundled database against 24 weeks of JMA tide tables and eight weeks of NOAA observations. The fresh install needs registry access for dependencies or a populated npm cache with `npm_config_offline=true`.
+
 ## Releases
 
 Follow the shared [release preparation checklist](https://github.com/openwatersio/.github/blob/main/docs/agents/releases.md#release-preparation-checklist) before publication.
 
-A release is cut entirely by dispatching the workflow. Nothing is tagged or versioned by hand:
+Dispatch a release from main after its push or manual CI run passes. If the original run has expired, dispatch CI on main and wait for that exact commit to pass.
 
 ```sh
 gh workflow run publish.yml --ref main
 ```
+
+GitHub dispatches the workflow definition at the selected ref, including definitions stored on old tags. Protecting historical refs at the publishing boundary requires a GitHub environment restricted to main and the matching environment on the npm trusted publisher. Repository maintainers must coordinate both settings when adopting that restriction. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 
 Before dispatching it, test the release in each consumer. This step is required. The version is the UTC date, so only one release a day can publish, and twice a published release had problems a consumer found afterwards. From an up-to-date `main`:
 
@@ -119,7 +136,13 @@ Passing means each consumer's bump is ready to open, not that its failures match
 
 Dispatch `publish.yml` only when both bumps are ready. Don't commit either consumer's install of the tarball; they pin the published version once it is out.
 
+Use `gh workflow run publish.yml --ref <branch> -f rehearsal=true` to run the artifact build and installed-package accuracy checks on a branch. The rehearsal skips release reservation and publication. A fresh production build must use the current tip of main. To retry downstream publication jobs with the original artifacts, use the failed-jobs rerun below.
+
+For an older npm release whose GitHub tag was never created, dispatch with `-f legacy_run='<original-run-id>'`. The path check verifies the retained `prepared-release` npm archive against npm's published SHA-512 and checks that the run used a commit from the build's history. It then validates paths against that commit. If the archived bytes have expired, the check stops until the release source can be verified and its GitHub tag restored.
+
 `packages/database/package.json` holds a **floor** version such as `1.0.1-beta.0`. The workflow replaces its last segment with today's date to derive `1.0.1-beta.20261103`, publishes to npm, then tags and creates the GitHub release with the `.tcd` and `.tcdb` assets and the package's `NOTICE` and `LICENSE`.
+
+If publication stops after the build succeeds, run `gh run rerun <run-id> --failed` on the original workflow run while the original build attempt’s prepared artifact is available. This keeps the build's UTC date, commit and bytes, including after midnight. The publish job skips npm when its registry SHA-512 matches the prepared tarball and stops on different bytes. GitHub resumes uploads for the same commit and preserves completed assets with matching SHA-256 digests. A new dispatch or a rerun of the build derives its version from the UTC date at build time. Changed bytes for a published daily version need a new day's release.
 
 During npm prerelease publishing, a data release that needs a consumer compatibility change starts a new prerelease base in a reviewed PR, such as `1.0.0-beta.0` to `1.0.1-beta.0`. An existing dependency range such as `^1.0.0-beta.20261102` rejects `1.0.1-beta.*`; coordinated consumers opt in with new pins after the required preflight. Each derived release version must sort above the last published version. For stable releases, the `X.Y.0` floor derives `X.Y.<date>`, which sorts above prereleases on the same major and minor version.
 

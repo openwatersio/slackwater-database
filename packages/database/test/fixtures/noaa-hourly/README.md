@@ -1,0 +1,9 @@
+# Observed water levels
+
+These eight NOAA CO-OPS responses contain verified hourly gauge heights at Boston (8443970), Pensacola (8729840), Friday Harbor (9449880) and Juneau (9452210). Each station has a winter week and a summer week. The filenames give the station ID and first UTC day. All heights are metres above Mean Lower Low Water. The snapshots retain the original two NOAA flags. The comparison uses hours with both flags zero, excluding inferred and out-of-limits values. The 13 flagged heights are all in Juneau in January. [NOAA product definitions](https://api.tidesandcurrents.noaa.gov/api/prod/) · [NOAA quality flags](https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html)
+
+To reproduce a response, substitute the station and the inclusive week January 1–7 or July 1–7, 2025 in [the Boston January request](https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=Slackwater&station=8443970&begin_date=20250101&end_date=20250107). Retrieved December 1, 2026.
+
+The baseline uses the released `v1.0.4-beta.20261201` TCDB (SHA-256 `67602dd594ac21ea8f66bd4cd21dca022d88e64506ca85d209951106f7d48888`) and the database repository's locked engine `1.0.0-beta.16`. For each station-week the test compares the same timestamps and datum, with the candidate station's harmonic constants and nodal corrections. The project permits a 1 cm increase in either mean absolute error or root mean square error over this baseline. Review larger changes per station and season before updating the baseline. [Database release](https://github.com/openwatersio/slackwater-database/releases/tag/v1.0.4-beta.20261201)
+
+Observed water levels include weather and other non-tidal effects. These comparisons measure changes on 1,331 fixed observations. The agency table comparisons independently check the astronomical prediction.
