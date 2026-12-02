@@ -2,6 +2,11 @@ name: Build and Publish
 
 on:
   workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: Build and validate artifacts in a PR branch
+        type: boolean
+        default: false
 
 concurrency:
   group: database-release
@@ -19,11 +24,17 @@ jobs:
 
     steps:
       - name: Require passing CI for the release commit
+        if: ${{ !inputs.rehearsal }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "$GITHUB_REF" != refs/heads/main ]]; then
             echo "::error::Dispatch the release from main."
+            exit 1
+          fi
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::error::A fresh release build must use the current tip of main."
             exit 1
           fi
           result=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --commit "$GITHUB_SHA" --limit 100 --json event,conclusion --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].conclusion // ""')
@@ -135,6 +146,7 @@ jobs:
           if-no-files-found: error
 
   reserve:
+    if: ${{ !inputs.rehearsal }}
     needs: build
     runs-on: ubuntu-latest
     concurrency: github-release-${{ needs.build.outputs.version }}
@@ -214,6 +226,11 @@ jobs:
               }
               echo "npm already has the prepared tarball for $RELEASE_VERSION" ;;
             404)
+              owner=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$RELEASE_VERSION" --jq .object.sha)
+              if [[ "$owner" != "$GITHUB_SHA" ]]; then
+                echo "::error::The reserved GitHub tag no longer points to the package source commit."
+                exit 1
+              fi
               tag=latest
               if [[ "$RELEASE_VERSION" == *-* ]]; then tag=beta; fi
               registry=https://registry.npmjs.org
@@ -285,7 +302,7 @@ jobs:
           commit: ${{ github.sha }}
           generateReleaseNotes: true
           immutableCreate: true
-          replaceArtifacts: false
+          replacesArtifacts: false
           artifactErrorsFailBuild: true
           prerelease: ${{ contains(needs.build.outputs.version, '-') }}
           artifacts: "release/*.tcd,release/*.tcdb,release/NOTICE,release/LICENSE"

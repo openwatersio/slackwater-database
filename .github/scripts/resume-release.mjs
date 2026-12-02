@@ -144,7 +144,25 @@ export function resumeRelease(
       );
     }
   }
-  if (release.draft)
+  if (release.draft) {
+    const ready = JSON.parse(gh("api", `${repository}/releases/${release.id}`));
+    if (
+      !ready.draft ||
+      ready.tag_name !== tag ||
+      ready.target_commitish !== sha ||
+      [...digests].some(
+        ([name, digest]) =>
+          !ready.assets.some(
+            (asset) =>
+              asset.name === name &&
+              asset.state === "uploaded" &&
+              asset.digest === digest,
+          ),
+      )
+    )
+      throw new Error(
+        `Draft ${release.id} changed or is missing a verified asset`,
+      );
     gh(
       "api",
       "--method",
@@ -155,6 +173,7 @@ export function resumeRelease(
       "-F",
       `prerelease=${version.includes("-")}`,
     );
+  }
   return "complete";
 }
 

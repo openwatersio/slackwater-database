@@ -52,8 +52,13 @@ function github(t, { commit = sha, release = null, releaseIds } = {}) {
       ]);
       return releaseIds ?? (release ? String(release.id) : "");
     }
-    if (args[1] === "repos/{owner}/{repo}/releases/123")
-      return JSON.stringify({ tag_name: tag, ...release });
+    if (args[1] === "repos/{owner}/{repo}/releases/123") {
+      const uploaded = writes.filter((call) =>
+        call[3]?.startsWith("https://uploads.github.com/"),
+      );
+      const assets = uploaded.length > 0 ? names.map(asset) : release.assets;
+      return JSON.stringify({ tag_name: tag, ...release, assets });
+    }
     writes.push(args);
   };
   return {
@@ -213,7 +218,7 @@ exit "$MOCK_CURL_EXIT"
   );
   writeFileSync(
     join(bin, "gh"),
-    '#!/bin/sh\nprintf "%s\\n" "$MOCK_RESERVED"\n',
+    '#!/bin/sh\ncase "$2" in */git/ref/tags/*) printf "%s\\n" "$MOCK_TAG_SHA";; *) printf "%s\\n" "$MOCK_RESERVED";; esac\n',
     { mode: 0o755 },
   );
   const npmRoot = execFileSync("npm", ["root", "-g"], {
@@ -234,6 +239,8 @@ exit "$MOCK_CURL_EXIT"
         PATH: `${bin}:${process.env.PATH}`,
         RUNNER_TEMP: dir,
         GITHUB_REPOSITORY: "openwatersio/slackwater-database",
+        GITHUB_SHA: sha,
+        MOCK_TAG_SHA: sha,
         RELEASE_VERSION: version,
         MOCK_METADATA: JSON.stringify({ ...pkg, dist: { integrity: digest } }),
         MOCK_STATUS: status,
