@@ -28,6 +28,18 @@ it("rejects a file missing an unsampled JMA station", async () => {
   ).rejects.toThrow("station sets differ");
 });
 
+it("rejects a packaged benchmark station withheld from the consumer catalogue", async () => {
+  const id = `jma/${PREDICTION_STATIONS[0]}`;
+  const records = stations.map((station) =>
+    station.id === id
+      ? { ...station, quality: { id, accepted: false, score: 0 } }
+      : station,
+  );
+  await expect(validateArtifact(pack(records))).rejects.toThrow(
+    `${id}: benchmark station is absent from the accepted catalogue`,
+  );
+});
+
 it("rejects a file missing a harmonic at an unsampled JMA station", async () => {
   const records = stations.map((station) =>
     station.id === "jma/AS"

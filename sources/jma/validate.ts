@@ -94,6 +94,12 @@ export async function validateArtifact(source?: DatabaseSource) {
       offset: -station.datums["CD"]!,
     });
   });
+  const accepted = new Set(db.accepted.map(({ id }) => id));
+  for (const id of PREDICTION_STATIONS)
+    if (!accepted.has(`jma/${id}`))
+      throw new Error(
+        `jma/${id}: benchmark station is absent from the accepted catalogue`,
+      );
   for (const { id, constituents, z0 } of snapshot.harmonics) {
     const station = db.byId(`jma/${id}`)!;
     const lines = new Map(

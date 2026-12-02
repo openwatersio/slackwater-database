@@ -76,6 +76,39 @@ try {
     "The database resolves a different engine",
   );
 
+  execFileSync(
+    process.execPath,
+    [
+      "--conditions=worker",
+      "--input-type=module",
+      "-e",
+      `
+        import assert from "node:assert/strict";
+        import { readFileSync } from "node:fs";
+        const entry = import.meta.resolve("@slackwater/database");
+        assert.ok(entry.endsWith("/dist/worker/index.js"), "Worker export did not resolve");
+        const { loadStations } = await import(entry);
+        const standalone = readFileSync(new URL("../generated/slackwater.tcdb", entry));
+        const decode = globalThis.atob;
+        let verified = false;
+        globalThis.atob = (base64) => {
+          const bytes = decode(base64);
+          assert.ok(Buffer.from(bytes, "latin1").equals(standalone), "Worker TCDB differs from the packaged standalone TCDB");
+          verified = true;
+          return bytes;
+        };
+        try {
+          await loadStations();
+          assert.ok(verified, "Worker never loaded its embedded TCDB");
+        } finally {
+          globalThis.atob = decode;
+        }
+        console.log("Worker TCDB matches packaged standalone TCDB");
+      `,
+    ],
+    { cwd: consumer, stdio: "inherit" },
+  );
+
   // The tests and pinned observations live in the checkout. Give their imports the consumer's entry points.
   const config = join(consumer, "vitest.config.mjs");
   writeFileSync(
@@ -89,6 +122,11 @@ try {
   );
   const env = { ...process.env };
   delete env.SLACKWATER_TCDB;
+  const suites = [
+    "sources/jma/test/bundled-artifact.test.ts",
+    "packages/database/test/observed-heights.test.ts",
+  ];
+  for (const file of suites) readFileSync(join(root, file));
   execFileSync(
     process.execPath,
     [
@@ -97,8 +135,7 @@ try {
       "--config",
       config,
       "--reporter=verbose",
-      "sources/jma/test/bundled-artifact.test.ts",
-      "packages/database/test/observed-heights.test.ts",
+      ...suites,
     ],
     { cwd: root, env, stdio: "inherit" },
   );

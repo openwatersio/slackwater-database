@@ -74,6 +74,9 @@ test.each(baseline)(
     const station = db.byId(`noaa/${id}`);
     if (!station || station.kind !== "tide" || station.type !== "reference")
       throw new Error(`Missing NOAA reference tide station ${id}`);
+    expect(db.accepted.some((candidate) => candidate.id === station.id)).toBe(
+      true,
+    );
     const datums = station.datums;
     expect(station.chart_datum).toBe("MLLW");
     if (!Number.isFinite(datums["MSL"]) || !Number.isFinite(datums["MLLW"]))
