@@ -31,6 +31,7 @@ import {
   authoritativeDuplicateWinner,
   getSourceSuffix,
   getSourcePriority,
+  DEFAULT_PRIORITY,
   gaugeKey,
   coordinatePrecision,
   isAuthoritative,
@@ -243,8 +244,13 @@ export function checkTidalRange(
 ): string | null {
   const record = datumRecord(station, stationMap);
   if (!record) return null;
+  // Observed means include what seiches and seasons add, so a record that
+  // has them is judged on the range its constants predict: every TICON
+  // record's, and any other's that stores it.
   const modeled =
-    record.id.startsWith("ticon/") && record.datums_source === "observed";
+    record.datums_source === "observed" &&
+    (record.id.startsWith("ticon/") ||
+      record.harmonic_mean_range !== undefined);
   let range = modeled
     ? record.harmonic_mean_range
     : meanTidalRange(record.datums);
@@ -618,14 +624,16 @@ export function scoreRecency(
   return toFixed(Math.max(0, Math.min(1, 1 - age / 100)));
 }
 
-/** Source confidence: agency authority, DMI prediction-fit rank, or TICON provider priority. */
+/** Source confidence: agency authority, TICON provider priority, or the midrank of a fit. */
 export function scoreSource(station: Station): number {
-  // Prediction fits have no gauge-authority claim; their midrank is independent of TICON suffixes.
+  // SOURCE_PRIORITY ranks TICON's providers by the suffix of a TICON id. A
+  // fit of predictions or observations has no gauge-authority claim and no
+  // such suffix, so it takes the midrank whatever its id ends in.
   const priority = isAuthoritative(station)
     ? 0
-    : station.id.startsWith("dmi/")
-      ? 50
-      : getSourcePriority(station.source.id);
+    : station.id.startsWith("ticon/")
+      ? getSourcePriority(station.source.id)
+      : DEFAULT_PRIORITY;
   return toFixed(Math.max(0, 1 - priority / 99));
 }
 
@@ -1033,8 +1041,11 @@ function precedence(
     if (subsA !== subsB) return subsA ? -1 : 1;
     const score = resultsMap.get(idB)!.score - resultsMap.get(idA)!.score;
     if (score !== 0) return score;
-    const relayA = getSourceSuffix(a.source.id) === "cmems";
-    const relayB = getSourceSuffix(b.source.id) === "cmems";
+    // The suffix names a provider only in a TICON id.
+    const relay = (s: Station) =>
+      s.id.startsWith("ticon/") && getSourceSuffix(s.source.id) === "cmems";
+    const relayA = relay(a);
+    const relayB = relay(b);
     if (relayA !== relayB) return relayA ? 1 : -1;
     const precision =
       coordinatePrecision(b.latitude, b.longitude) -

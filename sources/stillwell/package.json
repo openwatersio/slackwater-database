@@ -1,0 +1,21 @@
+{
+  "name": "@slackwater/stillwell",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node import.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@slackwater/database": "*",
+    "@slackwater/stations": "*",
+    "hyparquet": "^1.34.0",
+    "hyparquet-compressors": "^1.1.3",
+    "semver": "^7.7.2",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/semver": "^7.7.0",
+    "vitest": "^5.1.1"
+  }
+}

@@ -1,0 +1,14 @@
+# Must match `source.name` on every record this source writes: Stillwell's
+# fits of SMHI's observed sea levels, read by sources/stillwell.
+name: Swedish Meteorological and Hydrological Institute
+# Stillwell's analysis of SMHI's observations, not constants SMHI published,
+# so these records rank as relays do.
+authoritative: false
+# SMHI's data is CC BY 4.0 and asks for credit. Stillwell's fits are CC BY
+# 4.0, Open Waters, over each station's own terms.
+credit: "Swedish Meteorological and Hydrological Institute (SMHI), https://www.smhi.se; harmonic analysis by Stillwell, Open Waters, https://stillwell.openwaters.io"
+license: https://creativecommons.org/licenses/by/4.0/
+modifications: Harmonic constants and datums fitted by Stillwell from SMHI's observed sea levels; amplitudes stored to 1 mm and phases to 0.01 degrees.
+# Stillwell fits with Schureman's nodal corrections (its docs/fits.md). The
+# importer refuses a fit row that names another family.
+node_corrections: schureman

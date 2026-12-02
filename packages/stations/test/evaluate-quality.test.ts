@@ -147,6 +147,19 @@ describe("checkTidalRange", () => {
     expect(checkTidalRange(s, new Map())).toBeNull();
   });
 
+  test("judges any record that stores a modeled range with observed datums on it", () => {
+    const s = station(BASE);
+    s.id = "smhi/2056";
+    s.datums_source = "observed";
+    s.datums = { MHW: 0.3, MLW: 0.1 };
+    s.harmonic_mean_range = 0.013;
+    expect(checkTidalRange(s, new Map())).toBe(
+      "Modeled tidal range 1.30cm < 2cm threshold",
+    );
+    s.datums_source = "harmonic";
+    expect(checkTidalRange(s, new Map())).toBeNull();
+  });
+
   test.each([
     [0.142, 0.122],
     [0.036, 0.016],
@@ -164,7 +177,7 @@ describe("checkTidalRange", () => {
   });
 });
 
-test("DMI prediction fits use a fixed source rank regardless of station ID spelling", () => {
+test("fits use a fixed source rank regardless of station ID spelling", () => {
   for (const id of ["25149", "future-dmi"])
     expect(
       scoreSource({
@@ -172,6 +185,16 @@ test("DMI prediction fits use a fixed source rank regardless of station ID spell
         source: { id, name: "Danish Meteorological Institute" },
       } as Station),
     ).toBe(0.495);
+  // `wsv` is a TICON provider suffix with a rank of its own.
+  expect(
+    scoreSource({
+      id: "smhi/gauge-wsv",
+      source: {
+        id: "gauge-wsv",
+        name: "Swedish Meteorological and Hydrological Institute",
+      },
+    } as Station),
+  ).toBe(0.495);
 });
 
 describe("exceeds", () => {

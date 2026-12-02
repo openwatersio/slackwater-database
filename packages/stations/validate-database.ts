@@ -6,6 +6,7 @@ import { loadProductionCatalogue } from "./load-catalogue.ts";
 import { SEPARATE_TWINS, separatedTwins, staleSeparations } from "./merges.ts";
 import { cleanName, isRegionContext } from "./name-cleanup.ts";
 import { classifyPosition } from "./position-audit.ts";
+import { TCD_MAX_CONSTITUENTS, tcdConstituentNames } from "./tcd-limit.ts";
 import {
   filePath,
   planStationFiles,
@@ -36,6 +37,13 @@ const catalogue = await loadProductionCatalogue(ROOT, files, quality);
 // on one that doesn't, without building the database. The TCD build is
 // stricter: it needs every name in the engine's catalog.
 void catalogue.constituents;
+
+// The TCD export fits libtcd's constituent table.
+const tcdNames = tcdConstituentNames(catalogue.stations);
+assert.ok(
+  tcdNames.size <= TCD_MAX_CONSTITUENTS,
+  `the TCD export would write ${tcdNames.size} constituents, and libtcd holds ${TCD_MAX_CONSTITUENTS}`,
+);
 
 // Every route, path, redirect, member and position audit is what the station
 // files record, or a code or data change moved one without npm run stations.

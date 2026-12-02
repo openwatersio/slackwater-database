@@ -1,0 +1,273 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import { describe, expect, test } from "vitest";
+import { DATA_DIR } from "@slackwater/stations";
+import { nearbyRecords, planImport, type ImportContext } from "../import.ts";
+import { readSource } from "../store.ts";
+
+// Three of SMHI's stations as Stillwell published them on 2 December 2026:
+// Stockholm (2069), a 19-year fit; Varberg (2104), a 4-year fit with L2 and
+// 2N2 inferred; and Draghällan (2062), which has no fit.
+const FIXTURES = join(import.meta.dirname, "fixtures");
+const files = await readSource("smhi", FIXTURES);
+
+const context: ImportContext = {
+  sourceName: "Swedish Meteorological and Hydrological Institute",
+  nodeCorrections: "schureman",
+  engine: "1.0.0-beta.17",
+  hasTicon: () => false,
+  nearby: () => [],
+};
+/** A context in which this database holds TICON's records of the gauges. */
+const withTicon: ImportContext = {
+  ...context,
+  hasTicon: (id) =>
+    ["stockholm-2069-swe-smhi", "varberg-2104-swe-smhi"].includes(id),
+};
+
+const ajv = new (Ajv2020 as any)({ allErrors: true, strict: false });
+(addFormats as any)(ajv);
+const validate = ajv.compile(
+  JSON.parse(
+    readFileSync(
+      join(FIXTURES, "..", "..", "..", "..", "schemas", "station.schema.json"),
+      "utf8",
+    ),
+  ),
+);
+
+describe("readSource", () => {
+  test("reads each file's rows for the source", () => {
+    expect(files.fits.map((f) => f.id).sort()).toEqual([
+      "smhi/2062",
+      "smhi/2069",
+      "smhi/2104",
+    ]);
+    expect(files.constituents).toHaveLength(2 * 378);
+    expect(files.datums).toHaveLength(2);
+    const fit = files.fits.find((f) => f.id === "smhi/2069")!;
+    expect(fit.since).toEqual(new Date("2006-01-01T00:00:00Z"));
+    expect(fit.until).toEqual(new Date("2025-01-01T00:00:00Z"));
+    expect(files.datums.find((d) => d.id === "smhi/2069")!.observed).toEqual({
+      MHHW: 0.195,
+      MHW: 0.197,
+      MSL: 0.14,
+      MTL: 0.155,
+      MLW: 0.113,
+      MLLW: 0.106,
+    });
+  });
+
+  test("keeps only the source's stations", async () => {
+    expect((await readSource("smhi", FIXTURES)).stations).toHaveLength(4);
+    await expect(readSource("../smhi", FIXTURES)).rejects.toThrow(
+      "not a Stillwell source",
+    );
+  });
+});
+
+describe("planImport", () => {
+  test("holds a fit Stillwell links to a series TICON analyzed", () => {
+    const outcomes = planImport("smhi", files, withTicon);
+    expect(outcomes.map((o) => [o.id, o.status])).toEqual([
+      ["smhi/2062", "unfitted"],
+      ["smhi/2069", "held"],
+      ["smhi/2104", "held"],
+    ]);
+    expect(outcomes[0]!.reason).toBe(
+      "no year with half its hours final and scoreable",
+    );
+    expect(outcomes[1]!.reason).toBe(
+      "the gauge has ticon/stockholm-2069-swe-smhi, and the held-out verdict decides which ships",
+    );
+  });
+
+  test("holds a fit beside a record Stillwell doesn't link it to", () => {
+    const outcomes = planImport("smhi", files, {
+      ...context,
+      nearby: (latitude) => (latitude > 59 ? ["ticon/somewhere"] : []),
+    });
+    expect(outcomes.map((o) => o.status)).toEqual([
+      "unfitted",
+      "held",
+      "saved",
+    ]);
+    expect(outcomes[1]!.reason).toContain("ticon/somewhere");
+  });
+
+  test("holds a fit whose station asks for a credit the source's doesn't give", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2104" ? { ...s, attribution: "SMHI; Port of Varberg" } : s,
+    );
+    const outcomes = planImport("smhi", { ...files, stations }, context);
+    expect(outcomes[2]).toMatchObject({
+      status: "held",
+      reason:
+        "its credit, SMHI; Port of Varberg, isn't the one SOURCES gives smhi",
+    });
+  });
+
+  test("builds a record from a fit with no record at its gauge", () => {
+    const { record } = planImport("smhi", files, context)[1]!;
+    expect(validate({ id: "smhi/2069", ...record })).toBe(true);
+    expect(record).toMatchObject({
+      name: "Stockholm-Skeppsholmen",
+      country_code: "SE",
+      latitude: 59.3242,
+      longitude: 18.0817,
+      type: "reference",
+      source: {
+        name: "Swedish Meteorological and Hydrological Institute",
+        id: "2069",
+        published_harmonics: false,
+        stillwell: {
+          series: "smhi/2069",
+          version: "a3e422d923052620",
+          engine: "@slackwater/engine@1.0.0-beta.17",
+          node_corrections: "schureman",
+          hours: 166091,
+          years: 19,
+          held_out: { year: 2025, hours: 8690 },
+        },
+      },
+      license: { type: "cc-by-4.0", commercial_use: true },
+      epoch: { start: "2006-01-01", end: "2024-12-31" },
+      datums_source: "observed",
+      datum_frame: "gauge",
+      datum_epoch: { start: "2007-06-01", end: "2019-05-31" },
+      datum_coverage: {
+        months: 144,
+        observed_hours: 104834,
+        inferred_hours: 358,
+      },
+      // What the stored constants predict, not the observed 0.197 less 0.113.
+      harmonic_mean_range: 0.026,
+      chart_datum: "MSL",
+    });
+    // Stillwell predicts HAT 0.287, LAT 0.005, MHWS 0.16 and MLWS 0.132 about
+    // the fit's mean level of 0.146; the observed MSL is 0.14.
+    expect(record!.datums).toEqual({
+      HAT: 0.281,
+      LAT: -0.001,
+      MHWS: 0.154,
+      MLWS: 0.126,
+      MHHW: 0.195,
+      MHW: 0.197,
+      MSL: 0.14,
+      MTL: 0.155,
+      MLW: 0.113,
+      MLLW: 0.106,
+    });
+  });
+
+  test("stores kept constituents at 1 mm and 0.01°, without those under 0.5 mm", () => {
+    const { record } = planImport("smhi", files, context)[1]!;
+    const stored = record!.harmonic_constituents;
+    // 28 kept, 8 of them under 0.5 mm.
+    expect(stored).toHaveLength(20);
+    expect(stored.find((c) => c.name === "M2")).toEqual({
+      name: "M2",
+      amplitude: 0.011,
+      phase: 177.48,
+    });
+    expect(stored.every((c) => c.amplitude >= 0.001)).toBe(true);
+  });
+
+  test("stops on a bad row of a fit it would hold", () => {
+    const constituents = files.constituents.map((c) =>
+      c.id === "smhi/2069" && c.name === "M2" ? { ...c, amplitude_m: NaN } : c,
+    );
+    expect(() =>
+      planImport("smhi", { ...files, constituents }, withTicon),
+    ).toThrow("smhi/2069: kept M2 has no usable constants");
+  });
+
+  test("refuses a source whose fits name a family its metadata doesn't", () => {
+    expect(() =>
+      planImport("smhi", files, { ...context, nodeCorrections: "iho" }),
+    ).toThrow("fits name nodal corrections schureman");
+    const mixed = {
+      ...files,
+      fits: files.fits.map((f) =>
+        f.id === "smhi/2104" ? { ...f, node_corrections: "foreman" } : f,
+      ),
+    };
+    expect(() => planImport("smhi", mixed, context)).toThrow(
+      "fits name nodal corrections schureman, foreman",
+    );
+  });
+
+  test("refuses a fit from a newer engine than the database builds with", () => {
+    expect(() =>
+      planImport("smhi", files, { ...context, engine: "1.0.0-beta.16" }),
+    ).toThrow(
+      "fitted with @slackwater/engine@1.0.0-beta.17, and this database builds with 1.0.0-beta.16",
+    );
+    expect(() =>
+      planImport("smhi", files, { ...context, engine: "1.0.0" }),
+    ).not.toThrow();
+  });
+
+  test("refuses a fit whose station or datums are missing", () => {
+    expect(() =>
+      planImport(
+        "smhi",
+        {
+          ...files,
+          stations: files.stations.filter((s) => s.id !== "smhi/2069"),
+        },
+        context,
+      ),
+    ).toThrow("smhi/2069: no row in stations.parquet");
+    expect(() => planImport("smhi", { ...files, datums: [] }, context)).toThrow(
+      "smhi/2069: no row in fits/datums",
+    );
+  });
+
+  test("refuses an empty or doubled inventory", () => {
+    expect(() => planImport("smhi", { ...files, fits: [] }, context)).toThrow(
+      "smhi: no fit rows",
+    );
+    expect(() =>
+      planImport(
+        "smhi",
+        { ...files, datums: [...files.datums, ...files.datums] },
+        context,
+      ),
+    ).toThrow("two datum rows");
+    expect(() => planImport("nowhere", files, context)).toThrow(
+      "not a source this importer writes",
+    );
+  });
+
+  test("refuses a source id that couldn't name a data file", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069" ? { ...s, source_id: "20/69" } : s,
+    );
+    expect(() => planImport("smhi", { ...files, stations }, context)).toThrow(
+      "its source id can't name a data file",
+    );
+  });
+});
+
+describe("nearbyRecords", () => {
+  // TICON places its SMHI record of Stockholm where Stillwell places the gauge.
+  const nearby = nearbyRecords("smhi", DATA_DIR);
+
+  test("finds this database's records at a position", () => {
+    expect(nearby(59.3242, 18.0817)).toContain("ticon/stockholm-2069-swe-smhi");
+  });
+
+  test("finds none a kilometer away, or with the coordinates swapped", () => {
+    expect(nearby(59.3342, 18.0817)).toEqual([]);
+    expect(nearby(18.0817, 59.3242)).toEqual([]);
+  });
+
+  test("leaves out the source's own records", () => {
+    expect(nearbyRecords("ticon", DATA_DIR)(59.3242, 18.0817)).not.toContain(
+      "ticon/stockholm-2069-swe-smhi",
+    );
+  });
+});
