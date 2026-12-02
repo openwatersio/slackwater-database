@@ -85,15 +85,17 @@ jobs:
         # station, as its path or one of its redirects; a retired station's
         # paths stay reserved but answer 404.
         run: |
-          # versionsort.suffix sorts a prerelease below its release. ls-remote
-          # runs outside the pipe so its failure stops the step, rather than
-          # leaving LAST empty and skipping the published-path check.
-          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
-          if [ -n "$LAST" ]; then
-            git fetch --depth=1 origin "$LAST"
-            export PUBLISHED_REF=FETCH_HEAD
-          fi
-          npm run validate
+          tags=$(npm view @slackwater/database dist-tags --json --prefer-online --registry=https://registry.npmjs.org)
+          npm_tags=$(jq -r '[.latest, .beta] | map(select(type == "string") | "v" + .) | unique[]' <<< "$tags")
+          release_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
+          refs=$(printf '%s\n%s\n' "$npm_tags" "$release_tag" | sort -u)
+          while IFS= read -r tag; do
+            if [[ -n "$tag" ]]; then
+              git fetch --depth=1 origin "refs/tags/$tag"
+              PUBLISHED_REF=FETCH_HEAD npm run validate
+            fi
+          done <<< "$refs"
+          if [[ -z "$refs" ]]; then npm run validate; fi
 
       - name: Build and test TCD harmonics files
         run: npm run test:docker -w packages/tcd
