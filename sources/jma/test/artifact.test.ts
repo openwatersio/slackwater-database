@@ -28,6 +28,17 @@ it("rejects a file missing an unsampled JMA station", async () => {
   ).rejects.toThrow("station sets differ");
 });
 
+it("rejects a changed harmonic epoch at an unsampled JMA station", async () => {
+  const records = stations.map((station) =>
+    station.id === "jma/AS"
+      ? { ...station, epoch: { start: "2000-01-01", end: "2001-01-01" } }
+      : station,
+  );
+  await expect(validateArtifact(pack(records))).rejects.toThrow(
+    "jma/AS: packaged prediction metadata differs from the source",
+  );
+});
+
 it("rejects a packaged benchmark station withheld from the consumer catalogue", async () => {
   const id = `jma/${PREDICTION_STATIONS[0]}`;
   const records = stations.map((station) =>

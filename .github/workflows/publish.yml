@@ -46,6 +46,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup mise (flatc)
         uses: jdx/mise-action@v5.3.0
@@ -104,8 +105,17 @@ jobs:
           refs=$(printf '%s\n%s\n' "$npm_tags" "$release_tag" | sort -u)
           while IFS= read -r tag; do
             if [[ -n "$tag" ]]; then
-              git fetch --depth=1 origin "refs/tags/$tag"
-              PUBLISHED_REF=FETCH_HEAD npm run validate
+              if git show-ref --verify --quiet "refs/tags/$tag"; then
+                baseline="refs/tags/$tag"
+              else
+                baseline=$(npm view "@slackwater/database@${tag#v}" gitHead --prefer-online --registry=https://registry.npmjs.org)
+                if [[ ! "$baseline" =~ ^[0-9a-f]{40}$ ]] ||
+                   ! git merge-base --is-ancestor "$baseline" HEAD; then
+                  echo "::error::$tag has no GitHub tag or verified registry source commit on main history."
+                  exit 1
+                fi
+              fi
+              PUBLISHED_REF="$baseline" npm run validate
             fi
           done <<< "$refs"
           if [[ -z "$refs" ]]; then npm run validate; fi

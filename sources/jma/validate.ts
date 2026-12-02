@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { createTidePredictor } from "@slackwater/engine";
-import { DATA_DIR } from "@slackwater/stations";
+import { DATA_DIR, predictionOptions } from "@slackwater/stations";
 import type { DatabaseSource, StationData } from "@slackwater/database";
 import {
   verifySnapshot,
@@ -11,7 +11,7 @@ import {
   PREDICTION_STATIONS,
   stationIds,
 } from "./import.ts";
-import { parsePredictions } from "./jma.ts";
+import { parsePredictions, SOURCE_NAME } from "./jma.ts";
 export async function validate(dir = FIXTURES_DIR, dataDir = DATA_DIR) {
   const snapshot = await verifySnapshot(dir);
   const { harmonics } = snapshot;
@@ -100,8 +100,21 @@ export async function validateArtifact(source?: DatabaseSource) {
       throw new Error(
         `jma/${id}: benchmark station is absent from the accepted catalogue`,
       );
-  for (const { id, constituents, z0 } of snapshot.harmonics) {
+  for (const { id, constituents, z0, epoch } of snapshot.harmonics) {
     const station = db.byId(`jma/${id}`)!;
+    const options = predictionOptions({
+      source: { name: SOURCE_NAME },
+      latitude: station.latitude,
+    });
+    if (
+      station.source.name !== SOURCE_NAME ||
+      !isDeepStrictEqual(station.epoch, epoch) ||
+      station.node_corrections !== (options.nodeCorrections ?? "iho") ||
+      station.node_corrections_latitude !== options.latitude
+    )
+      throw new Error(
+        `jma/${id}: packaged prediction metadata differs from the source`,
+      );
     const lines = new Map(
       station.harmonic_constituents.map((line) => [line.name, line]),
     );

@@ -201,6 +201,55 @@ test("stops before writing on a conflicting tag, draft or completed asset", (t) 
   }
 });
 
+test("a legacy npm version without a tag validates paths against its published gitHead", () => {
+  const workflow = readFileSync(
+    new URL("../workflows/publish.yml", import.meta.url),
+    "utf8",
+  );
+  const step = workflow.match(
+    /name: Validate station metadata\n[\s\S]*?\n        run: \|\n((?:          .*\n)+)/,
+  )[1];
+  const mock = `
+    npm() {
+      case "$*" in
+        "view @slackwater/database dist-tags "*) printf '%s' '{"beta":"${version}"}';;
+        "view @slackwater/database@${version} gitHead "*) printf '%s' "$MOCK_HEAD";;
+        "run validate") printf 'validated %s\n' "$PUBLISHED_REF";;
+        *) return 88;;
+      esac
+    }
+    gh() { return 0; }
+    git() {
+      case "$1" in
+        show-ref) return 1;;
+        merge-base) [ "$3" = "${sha}" ];;
+        *) return 89;;
+      esac
+    }
+  `;
+  const run = (head) =>
+    spawnSync("bash", ["-eo", "pipefail", "-c", mock + "\n" + step], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        GITHUB_REPOSITORY: "openwatersio/slackwater-database",
+        MOCK_HEAD: head,
+      },
+    });
+  const success = run(sha);
+  assert.equal(success.status, 0, success.stdout + success.stderr);
+  assert.equal(success.stdout.trim(), `validated ${sha}`);
+  for (const head of ["", "b".repeat(40)]) {
+    const result = run(head);
+    assert.equal(result.status, 1);
+    assert.match(
+      result.stdout,
+      /no GitHub tag or verified registry source commit/,
+    );
+    assert.doesNotMatch(result.stdout, /validated /);
+  }
+});
+
 test("the OIDC step publishes only a missing version and accepts only the same prepared tarball", (t) => {
   // Exercise the inline job itself. The OIDC runner downloads only package data.
   const workflow = readFileSync(
