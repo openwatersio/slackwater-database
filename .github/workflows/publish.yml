@@ -86,7 +86,9 @@ jobs:
         # paths stay reserved but answer 404.
         run: |
           tags=$(npm view @slackwater/database dist-tags --json --prefer-online --registry=https://registry.npmjs.org)
-          npm_tags=$(jq -r '[.latest, .beta] | map(select(type == "string") | "v" + .) | unique[]' <<< "$tags")
+          # npm's initial latest is an untagged bootstrap beta. The beta channel
+          # tracks the dated releases whose catalogue paths this workflow preserves.
+          npm_tags=$(jq -r '[.latest, .beta] | map(select(type == "string" and . != "1.0.0-beta.0") | "v" + .) | unique[]' <<< "$tags")
           release_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
           refs=$(printf '%s\n%s\n' "$npm_tags" "$release_tag" | sort -u)
           while IFS= read -r tag; do
