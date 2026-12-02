@@ -29,7 +29,10 @@ function directory(t) {
   return dir;
 }
 
-function github(t, { commit = sha, release = null, releaseIds } = {}) {
+function github(
+  t,
+  { commit = sha, release = null, releaseIds, afterUpload } = {},
+) {
   const dir = directory(t);
   for (const name of names) writeFileSync(join(dir, name), name);
   const writes = [];
@@ -57,7 +60,12 @@ function github(t, { commit = sha, release = null, releaseIds } = {}) {
         call[3]?.startsWith("https://uploads.github.com/"),
       );
       const assets = uploaded.length > 0 ? names.map(asset) : release.assets;
-      return JSON.stringify({ tag_name: tag, ...release, assets });
+      return JSON.stringify({
+        tag_name: tag,
+        ...release,
+        assets,
+        ...(uploaded.length ? afterUpload : {}),
+      });
     }
     writes.push(args);
   };
@@ -132,6 +140,25 @@ test("resumes the original draft and retries an interrupted upload", (t) => {
       "prerelease=true",
     ],
   ]);
+});
+
+test("does not promote a draft retagged during upload", (t) => {
+  const { run, writes } = github(t, {
+    release: {
+      id: 123,
+      draft: true,
+      target_commitish: sha,
+      upload_url:
+        "https://uploads.github.com/repos/openwatersio/slackwater-database/releases/123/assets{?name,label}",
+      assets: [],
+    },
+    afterUpload: { tag_name: "v1.0.4-beta.20261202" },
+  });
+  assert.throws(run, /changed or is missing a verified asset/);
+  assert.equal(
+    writes.some((call) => call.includes("PATCH")),
+    false,
+  );
 });
 
 test("preserves matching published assets, title and notes", (t) => {
@@ -230,6 +257,7 @@ exit "$MOCK_CURL_EXIT"
     curlExit = 0,
     current = "1.0.4-beta.20261130",
     reserved = "",
+    tagCommit = sha,
   ) {
     return spawnSync("bash", ["-c", step], {
       cwd: dir,
@@ -240,7 +268,7 @@ exit "$MOCK_CURL_EXIT"
         RUNNER_TEMP: dir,
         GITHUB_REPOSITORY: "openwatersio/slackwater-database",
         GITHUB_SHA: sha,
-        MOCK_TAG_SHA: sha,
+        MOCK_TAG_SHA: tagCommit,
         RELEASE_VERSION: version,
         MOCK_METADATA: JSON.stringify({ ...pkg, dist: { integrity: digest } }),
         MOCK_STATUS: status,
@@ -266,6 +294,7 @@ exit "$MOCK_CURL_EXIT"
     run("404", undefined, 0, undefined, "1.0.4-beta.20261202"),
     0,
   );
+  assert.notEqual(run("404", undefined, 0, undefined, "", "b".repeat(40)), 0);
   assert.throws(() => readFileSync(join(dir, "publishes")), { code: "ENOENT" });
   assert.equal(run("404", undefined), 0);
   assert.deepEqual(

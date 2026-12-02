@@ -136,6 +136,8 @@ Passing means each consumer's bump is ready to open, not that its failures match
 
 Dispatch `publish.yml` only when both bumps are ready. Don't commit either consumer's install of the tarball; they pin the published version once it is out.
 
+Use `gh workflow run publish.yml --ref <branch> -f rehearsal=true` to run the artifact build and installed-package accuracy checks on a branch. The rehearsal skips release reservation and publication. A fresh production build must use the current tip of main. To retry downstream publication jobs with the original artifacts, use the failed-jobs rerun below.
+
 `packages/database/package.json` holds a **floor** version such as `1.0.1-beta.0`. The workflow replaces its last segment with today's date to derive `1.0.1-beta.20261103`, publishes to npm, then tags and creates the GitHub release with the `.tcd` and `.tcdb` assets and the package's `NOTICE` and `LICENSE`.
 
 If publication stops after the build succeeds, run `gh run rerun <run-id> --failed` on the original workflow run while the original build attempt’s prepared artifact is available. This keeps the build's UTC date, commit and bytes, including after midnight. The publish job skips npm when its registry SHA-512 matches the prepared tarball and stops on different bytes. GitHub resumes uploads for the same commit and preserves completed assets with matching SHA-256 digests. A new dispatch or a rerun of the build derives its version from the UTC date at build time. Changed bytes for a published daily version need a new day's release.
