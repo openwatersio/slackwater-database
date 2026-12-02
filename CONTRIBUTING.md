@@ -138,7 +138,7 @@ Dispatch `publish.yml` only when both bumps are ready. Don't commit either consu
 
 Use `gh workflow run publish.yml --ref <branch> -f rehearsal=true` to run the artifact build and installed-package accuracy checks on a branch. The rehearsal skips release reservation and publication. A fresh production build must use the current tip of main. To retry downstream publication jobs with the original artifacts, use the failed-jobs rerun below.
 
-For an older npm release whose GitHub tag was never created, the path check can use the published package's full `gitHead` when that commit is an ancestor of the build. If neither a tag nor trustworthy source metadata exists, recover provenance from the original release run and its prepared artifact before restoring a tag. The path check stops until it has a source commit.
+For an older npm release whose GitHub tag was never created, dispatch with `-f legacy_run='<original-run-id>'`. The path check verifies the retained `prepared-release` npm archive against npm's published SHA-512 and checks that the run used a commit from the build's history. It then validates paths against that commit. If the archived bytes have expired, the check stops until the release source can be verified and its GitHub tag restored.
 
 `packages/database/package.json` holds a **floor** version such as `1.0.1-beta.0`. The workflow replaces its last segment with today's date to derive `1.0.1-beta.20261103`, publishes to npm, then tags and creates the GitHub release with the `.tcd` and `.tcdb` assets and the package's `NOTICE` and `LICENSE`.
 

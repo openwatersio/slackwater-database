@@ -7,6 +7,9 @@ on:
         description: Build and validate artifacts in a PR branch
         type: boolean
         default: false
+      legacy_run:
+        description: Original main release run ID for a published npm version missing its GitHub tag
+        type: string
 
 concurrency:
   group: database-release
@@ -93,6 +96,7 @@ jobs:
       - name: Validate station metadata
         env:
           GH_TOKEN: ${{ github.token }}
+          LEGACY_RUN: ${{ inputs.legacy_run }}
         # Every path the last release published must still belong to its
         # station, as its path or one of its redirects; a retired station's
         # paths stay reserved but answer 404.
@@ -108,10 +112,24 @@ jobs:
               if git show-ref --verify --quiet "refs/tags/$tag"; then
                 baseline="refs/tags/$tag"
               else
-                baseline=$(npm view "@slackwater/database@${tag#v}" gitHead --prefer-online --registry=https://registry.npmjs.org)
+                if [[ ! "${LEGACY_RUN:-}" =~ ^[0-9]+$ ]]; then
+                  echo "::error::$tag has no GitHub tag. Provide its original release run as legacy_run."
+                  exit 1
+                fi
+                run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LEGACY_RUN")
+                baseline=$(jq -er 'select(.path == ".github/workflows/publish.yml" and .head_branch == "main" and .event == "workflow_dispatch") | .head_sha' <<< "$run")
                 if [[ ! "$baseline" =~ ^[0-9a-f]{40}$ ]] ||
                    ! git merge-base --is-ancestor "$baseline" HEAD; then
-                  echo "::error::$tag has no GitHub tag or verified registry source commit on main history."
+                  echo "::error::$tag has no verified source commit in this checkout's history."
+                  exit 1
+                fi
+                legacy=$(mktemp -d)
+                gh run download "$LEGACY_RUN" --repo "$GITHUB_REPOSITORY" --name prepared-release --dir "$legacy"
+                integrity=$(npm view "@slackwater/database@${tag#v}" dist.integrity --prefer-online --registry=https://registry.npmjs.org)
+                archive="$legacy/slackwater-database-${tag#v}.tgz"
+                prepared="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+                if [[ "$integrity" != "$prepared" ]]; then
+                  echo "::error::$tag does not match the original release run's tarball."
                   exit 1
                 fi
               fi

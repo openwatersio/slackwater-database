@@ -201,7 +201,7 @@ test("stops before writing on a conflicting tag, draft or completed asset", (t) 
   }
 });
 
-test("a legacy npm version without a tag validates paths against its published gitHead", () => {
+test("a legacy release needs an ancestral main run and matching retained npm archive", (t) => {
   const workflow = readFileSync(
     new URL("../workflows/publish.yml", import.meta.url),
     "utf8",
@@ -209,16 +209,28 @@ test("a legacy npm version without a tag validates paths against its published g
   const step = workflow.match(
     /name: Validate station metadata\n[\s\S]*?\n        run: \|\n((?:          .*\n)+)/,
   )[1];
+  const dir = directory(t);
+  const bytes = "original package bytes";
+  const integrity =
+    "sha512-" + createHash("sha512").update(bytes).digest("base64");
   const mock = `
+    mktemp() { printf '%s' "$FIXTURE_DIR"; }
     npm() {
       case "$*" in
         "view @slackwater/database dist-tags "*) printf '%s' '{"beta":"${version}"}';;
-        "view @slackwater/database@${version} gitHead "*) printf '%s' "$MOCK_HEAD";;
+        "view @slackwater/database@${version} dist.integrity "*) printf '%s' "$MOCK_INTEGRITY";;
         "run validate") printf 'validated %s\n' "$PUBLISHED_REF";;
         *) return 88;;
       esac
     }
-    gh() { return 0; }
+    gh() {
+      case "$1" in
+        release) return 0;;
+        api) printf '{"path":".github/workflows/publish.yml","head_branch":"main","event":"workflow_dispatch","head_sha":"%s"}' "$MOCK_HEAD";;
+        run) printf '%s' "${bytes}" > "$FIXTURE_DIR/slackwater-database-${version}.tgz";;
+        *) return 90;;
+      esac
+    }
     git() {
       case "$1" in
         show-ref) return 1;;
@@ -227,13 +239,16 @@ test("a legacy npm version without a tag validates paths against its published g
       esac
     }
   `;
-  const run = (head) =>
+  const run = (head, expected = integrity, runId = "123") =>
     spawnSync("bash", ["-eo", "pipefail", "-c", mock + "\n" + step], {
       encoding: "utf8",
       env: {
         ...process.env,
         GITHUB_REPOSITORY: "openwatersio/slackwater-database",
+        LEGACY_RUN: runId,
         MOCK_HEAD: head,
+        MOCK_INTEGRITY: expected,
+        FIXTURE_DIR: dir,
       },
     });
   const success = run(sha);
@@ -242,12 +257,17 @@ test("a legacy npm version without a tag validates paths against its published g
   for (const head of ["", "b".repeat(40)]) {
     const result = run(head);
     assert.equal(result.status, 1);
-    assert.match(
-      result.stdout,
-      /no GitHub tag or verified registry source commit/,
-    );
+    assert.match(result.stdout, /no verified source commit/);
     assert.doesNotMatch(result.stdout, /validated /);
   }
+  assert.match(
+    run(sha, "sha512:bad").stdout,
+    /does not match the original release/,
+  );
+  assert.match(
+    run(sha, integrity, "").stdout,
+    /Provide its original release run/,
+  );
 });
 
 test("the OIDC step publishes only a missing version and accepts only the same prepared tarball", (t) => {
