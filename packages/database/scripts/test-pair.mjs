@@ -16,8 +16,12 @@ const root = resolve(import.meta.dirname, "../../..");
 if (process.argv.length !== 4)
   throw new Error("Usage: npm run test:pair -- ENGINE_TGZ DATABASE_TGZ");
 const inputs = {
-  "@slackwater/engine": realpathSync(process.argv[2]),
-  "@slackwater/database": realpathSync(process.argv[3]),
+  "@slackwater/engine": realpathSync(
+    resolve(process.env.INIT_CWD ?? process.cwd(), process.argv[2]),
+  ),
+  "@slackwater/database": realpathSync(
+    resolve(process.env.INIT_CWD ?? process.cwd(), process.argv[3]),
+  ),
 };
 const consumer = realpathSync(mkdtempSync(join(tmpdir(), "slackwater-pair-")));
 try {
@@ -93,7 +97,7 @@ try {
       "--config",
       config,
       "--reporter=verbose",
-      "sources/jma/test/artifact.test.ts",
+      "sources/jma/test/bundled-artifact.test.ts",
       "packages/database/test/observed-heights.test.ts",
     ],
     { cwd: root, env, stdio: "inherit" },

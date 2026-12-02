@@ -6,7 +6,7 @@ The TCD file includes the predictable tide and current stations in the tide data
 
 Current stations are named `<Name>, <Region> Current`, with the NOAA station id appended where several stations share a name (for example, different depths at one location). Speeds are in knots. A few stations can't be represented in the format and are left out: reference currents without harmonic constants, and subordinate currents with a speed ratio of zero, which libtcd would read as "no ratio".
 
-Fort Wadsworth, Staten Island (NOAA 8519024), has harmonic constants and an empty datum table. Its TCD record carries the datum `Unknown` and a note that heights show tidal variation only. TCD requires a numeric offset, so the exporter uses zero for that curve. An absolute height comparison requires both MSL and the named chart datum. [Fort Wadsworth source record](../../data/noaa/8519024.json)
+Tide records without a usable chart-datum offset include `(unknown datum)` in the station name displayed by XTide and OpenCPN. Fort Wadsworth, Staten Island (NOAA 8519024), is one example. The TCD record also carries the datum `Unknown` and a note that heights show tidal variation only. TCD requires a numeric offset, so the exporter uses zero for that curve. [Fort Wadsworth source record](../../data/noaa/8519024.json)
 
 ### Nodal corrections
 

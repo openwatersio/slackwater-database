@@ -804,6 +804,26 @@ async function main() {
   );
 
   const names = buildStationNames(tcdStations);
+  const unknownDatum = new Set(
+    referenceStations
+      .filter(
+        (station) =>
+          station.kind === "tide" &&
+          (!Number.isFinite(station.datums["MSL"]) ||
+            !station.chart_datum ||
+            !Number.isFinite(station.datums[station.chart_datum])),
+      )
+      .map((station) => station.id),
+  );
+  for (const station of tcdStations) {
+    if (
+      unknownDatum.has(station.id) ||
+      (station.kind === "tide" &&
+        station.offsets &&
+        unknownDatum.has(station.offsets.reference))
+    )
+      names.set(station.id, `${names.get(station.id)} (unknown datum)`);
+  }
 
   console.error("Building master constituent list...");
   const masterConstituents = buildConstituentList(tcdStations);

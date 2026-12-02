@@ -13,7 +13,13 @@ const lookup = `query ($owner: String!, $repo: String!, $ref: String!) {
 
 // The pinned release action creates new releases. A retry uploads only missing
 // files and preserves any title, notes and completed assets on the existing one.
-export function resumeRelease(version, sha, directory, gh) {
+export function resumeRelease(
+  version,
+  sha,
+  directory,
+  gh,
+  { reserveOnly = false } = {},
+) {
   const tag = `v${version}`;
   const ref = `refs/tags/${tag}`;
   const date = version.split(".").at(-1);
@@ -113,10 +119,31 @@ export function resumeRelease(version, sha, directory, gh) {
       "-f",
       `sha=${sha}`,
     );
+  if (reserveOnly) return "reserved";
   if (!release) return "create";
   for (const id of abandoned)
     gh("api", "--method", "DELETE", `${repository}/releases/assets/${id}`);
-  if (missing.length) gh("release", "upload", tag, ...missing);
+  if (missing.length) {
+    const upload = new URL(release.upload_url.split("{")[0]);
+    if (
+      upload.origin !== "https://uploads.github.com" ||
+      !upload.pathname.endsWith(`/releases/${release.id}/assets`)
+    )
+      throw new Error(`Invalid upload URL for release ${release.id}`);
+    for (const file of missing) {
+      upload.searchParams.set("name", file.split("/").at(-1));
+      gh(
+        "api",
+        "--method",
+        "POST",
+        upload.href,
+        "--header",
+        "Content-Type: application/octet-stream",
+        "--input",
+        file,
+      );
+    }
+  }
   if (release.draft)
     gh(
       "api",
@@ -125,6 +152,8 @@ export function resumeRelease(version, sha, directory, gh) {
       `${repository}/releases/${release.id}`,
       "-F",
       "draft=false",
+      "-F",
+      `prerelease=${version.includes("-")}`,
     );
   return "complete";
 }
@@ -139,6 +168,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "inherit"],
       }),
+    { reserveOnly: process.argv[2] === "--reserve-only" },
   );
   appendFileSync(process.env.GITHUB_OUTPUT, `result=${result}\n`);
 }

@@ -56,7 +56,11 @@ function github(t, { commit = sha, release = null, releaseIds } = {}) {
       return JSON.stringify({ tag_name: tag, ...release });
     writes.push(args);
   };
-  return { run: () => resumeRelease(version, sha, dir, gh), writes, dir };
+  return {
+    run: (options) => resumeRelease(version, sha, dir, gh, options),
+    writes,
+    dir,
+  };
 }
 
 function asset(name) {
@@ -88,6 +92,8 @@ test("resumes the original draft and retries an interrupted upload", (t) => {
   const release = {
     id: 123,
     draft: true,
+    upload_url:
+      "https://uploads.github.com/repos/openwatersio/slackwater-database/releases/123/assets{?name,label}",
     target_commitish: sha,
     assets: [
       asset(names[0]),
@@ -99,7 +105,17 @@ test("resumes the original draft and retries an interrupted upload", (t) => {
   assert.equal(run(), "complete");
   assert.deepEqual(writes, [
     ["api", "--method", "DELETE", "repos/{owner}/{repo}/releases/assets/42"],
-    ["release", "upload", tag, join(dir, names[1]), join(dir, "LICENSE")],
+    ...[names[1], "LICENSE"].map((name) => [
+      "api",
+      "--method",
+      "POST",
+      "https://uploads.github.com/repos/openwatersio/slackwater-database/releases/123/assets?name=" +
+        name,
+      "--header",
+      "Content-Type: application/octet-stream",
+      "--input",
+      join(dir, name),
+    ]),
     [
       "api",
       "--method",
@@ -107,6 +123,8 @@ test("resumes the original draft and retries an interrupted upload", (t) => {
       "repos/{owner}/{repo}/releases/123",
       "-F",
       "draft=false",
+      "-F",
+      "prerelease=true",
     ],
   ]);
 });
@@ -175,7 +193,9 @@ test("the OIDC step publishes only a missing version and accepts only the same p
   writeFileSync(
     join(bin, "curl"),
     `#!/bin/sh
-[ "$4" = "$RUNNER_TEMP/npm-version.json" ] && [ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase/$RELEASE_VERSION" ] || exit 99
+[ "$4" = "$RUNNER_TEMP/npm-version.json" ] || exit 99
+if [ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase" ]; then printf 404; exit 0; fi
+[ "$7" = "https://registry.npmjs.org/@slackwater%2Fdatabase/$RELEASE_VERSION" ] || exit 99
 printf '%s' "$MOCK_METADATA" > "$4"
 printf '%s' "$MOCK_STATUS"
 exit "$MOCK_CURL_EXIT"

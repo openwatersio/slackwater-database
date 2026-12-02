@@ -10,12 +10,6 @@ const stations = db.all.filter(({ id }) => id.startsWith("jma/"));
 const pack = (records: typeof stations) =>
   buildDatabase(records, { credits, constituents: db.constituents });
 
-it("compares the bundled database with every pinned JMA prediction week", async () => {
-  const results = await validateArtifact();
-  expect(results).toHaveLength(24);
-  expect(results.reduce((sum, week) => sum + week.points, 0)).toBe(4032);
-});
-
 it("detects a shifted chart datum in a supplied database", async () => {
   const original = db.byId(`jma/${PREDICTION_STATIONS[0]}`)!;
   const changed = {

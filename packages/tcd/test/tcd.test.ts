@@ -199,7 +199,9 @@ describe("XTide TCD", () => {
   });
 
   test("labels tide heights with an unknown datum offset as relative", () => {
-    const about = getXTideAbout("Fort Wadsworth, NY, United States");
+    const about = getXTideAbout(
+      "Fort Wadsworth, NY, United States (unknown datum)",
+    );
     expect(about.get("Datum")).toBe("Unknown");
     expect(about.get("Notes")).toContain("Chart datum offset unknown");
   });

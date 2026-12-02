@@ -75,6 +75,7 @@ test.each(baseline)(
     if (!station || station.kind !== "tide" || station.type !== "reference")
       throw new Error(`Missing NOAA reference tide station ${id}`);
     const datums = station.datums;
+    expect(station.chart_datum).toBe("MLLW");
     if (!Number.isFinite(datums["MSL"]) || !Number.isFinite(datums["MLLW"]))
       throw new Error(`${id} needs finite MSL and MLLW levels`);
     const latitude = station.node_corrections_latitude;

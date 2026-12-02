@@ -114,8 +114,45 @@ jobs:
           path: release/
           if-no-files-found: error
 
-  publish:
+  reserve:
     needs: build
+    runs-on: ubuntu-latest
+    concurrency: github-release-${{ needs.build.outputs.version }}
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/scripts/resume-release.mjs
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Download prepared release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT: ${{ needs.build.outputs.artifact }}
+        run: gh run download "$RUN_ID" --name "$ARTIFACT" --dir release
+
+      - name: Validate release ownership and reserve its tag
+        id: reserve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: node .github/scripts/resume-release.mjs --reserve-only
+
+  publish:
+    needs: [build, reserve]
+    concurrency:
+      group: database-npm-publish
+      queue: max
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -158,6 +195,23 @@ jobs:
             404)
               tag=latest
               if [[ "$RELEASE_VERSION" == *-* ]]; then tag=beta; fi
+              registry=https://registry.npmjs.org
+              status=$(curl --silent --show-error --output "$metadata" --write-out '%{http_code}' "$registry/@slackwater%2Fdatabase")
+              if [[ "$status" != 404 ]]; then
+                [[ "$status" == 200 ]]
+                current=$(jq -er --arg tag "$tag" '."dist-tags" | objects | .[$tag] // ""' "$metadata")
+                if [[ -n "$current" ]]; then
+                  npm_path=$(command -v npm)
+                  node -e '
+                    const {createRequire} = require("node:module");
+                    const {realpathSync} = require("node:fs");
+                    const semver = createRequire(realpathSync(process.argv[1]))("semver");
+                    const [, , , current, candidate] = process.argv;
+                    if (!semver.valid(current) || !semver.valid(candidate) || semver.gt(current, candidate))
+                      throw new Error(`Refusing to move the npm channel from ${current} to ${candidate}`);
+                  ' "$npm_path" "$current" "$RELEASE_VERSION"
+                fi
+              fi
               npm publish "$package" --ignore-scripts --registry=https://registry.npmjs.org --tag "$tag" ;;
             *) echo "::error::npm version lookup returned HTTP $status"; exit 1 ;;
           esac
