@@ -31,23 +31,28 @@ Importing the package performs no database I/O or station decoding. `loadStation
 
 `db.byId(id)` binary-searches the database and caches the matching station's identity. `db.all` materializes every identity, including rejected records; `db.accepted` leaves out records rejected by quality evaluation. These collections reuse identities already decoded and are cached on first access. Every search function below takes `includeAll: true` to search the full catalog instead of the accepted subset.
 
-Prediction fields — `harmonic_constituents`, `constituent_definitions`, `node_corrections`, `datums`, `datums_source`, `datum_frame`, `datum_coverage`, `epoch`, and `datum_epoch` — remain getters that decode from the buffer on each access, without persistent caching. [See the format documentation](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md).
+Prediction fields — `harmonic_constituents`, `constituent_definitions`, `node_corrections`, `node_corrections_latitude`, `datums`, `datums_source`, `datum_frame`, `datum_coverage`, `epoch`, and `datum_epoch` — remain getters that decode from the buffer on each access, without persistent caching. [See the format documentation](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md).
 
 Predict with the station's own constituent definitions and nodal formulas, so each name means the line its source analyzed it on rather than whatever the engine's catalog holds:
 
 ```ts
 import { createTidePredictor } from "@slackwater/engine";
 
-const { constituent_definitions: definitions, node_corrections } = station;
+const {
+  constituent_definitions: definitions,
+  node_corrections,
+  node_corrections_latitude: latitude,
+} = station;
 const predictor = createTidePredictor(station.harmonic_constituents, {
   ...(definitions ? { definitions } : {}),
   nodeCorrections: node_corrections,
+  ...(latitude !== undefined ? { latitude } : {}),
 });
 ```
 
-Use `@slackwater/engine` 1.0.0-beta.14 or later with this release, which the package declares as an optional peer dependency. Its M1 constants were fitted with that engine's M1 nodal correction, which the stored definitions don't carry; see [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
+`node_corrections` is `"iho"`, `"schureman"` or `"foreman"`. Foreman's formulas take a latitude, `node_corrections_latitude`: the station's own, or its reference's for a tide subordinate. It is undefined for the other sets, which the engine refuses a latitude with. Predicting with `"foreman"` needs `@slackwater/engine` 1.0.0-beta.15 or later. `constituent_definitions` is undefined for a file written before definitions were stored. See [constituent definitions](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#constituent-definitions).
 
-`constituent_definitions` is undefined for a file written before definitions were stored. See [constituent definitions](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#constituent-definitions).
+Use `@slackwater/engine` 1.0.0-beta.14 or later for the stored M1 constants. The package declares this baseline as an optional peer dependency. The stored definitions do not carry the engine's M1 nodal correction. See [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
 
 The loader also accepts a source:
 
@@ -64,6 +69,8 @@ The geographic and text indexes initialize on first use. Bundled data uses prebu
 
 `db.qualityMap` lazily builds the full map of stored quality evaluations, and `db.datums` lists the datum names available in the file. `qualityFilter(station)` checks acceptance and is a direct export.
 
+Use `countryAliases(code)` to add current country spellings to a client search index. It accepts ISO alpha-2, alpha-3 and numeric codes. The aliases come from the pinned country registry and can be shared by more than one country.
+
 ### Migrating from module-level exports
 
 | Previous API               | Instance API                        |
@@ -76,11 +83,15 @@ The geographic and text indexes initialize on first use. Bundled data uses prebu
 
 Pure helpers such as `qualityFilter`, `routePath`, `positionToPoint`, attribution helpers, `credits`, and `buildDatabase` remain direct exports.
 
+The TypeScript `buildDatabase` validates country codes against the pinned Slackwater country corpus. Valid ISO countries outside that corpus are unsupported and require a dataset expansion; see [country resolution](../../docs/country-resolver.md).
+
 Each station has separate `locality`, `region`, and `country` display fields. `country_code` is an ISO 3166-1 alpha-2 code; `region_code`, when available, is an ISO 3166-2 subdivision code. Consumers can therefore omit country or region text when the surrounding page already supplies it.
 
 ### Harmonic current vectors
 
 Harmonic currents expose optional `current.minor_constituents`, `current.minor_mean_flow`, and `current.azimuth` for vector predictions. Minor amplitudes and mean flow are knots, phases are Greenwich degrees, and azimuth is degrees true. Missing values return `undefined`; measured zero remains zero. The major constants remain in `harmonic_constituents`. See [the database format](../../docs/database-format.md#current-vectors).
+
+`current.rotary` is `true` at a rotary station, where the water turns through the compass instead of reversing along the azimuth, and absent everywhere else. Draw a hodograph there instead of a major-axis strip. Only harmonic records with minor-axis constants can be rotary; the rule is in [the database format](../../docs/database-format.md#rotary-stations).
 
 ### Stable station routes
 
@@ -189,7 +200,7 @@ console.log("US harbor stations:", usStations);
 // Combine multiple filters
 const referenceStations = db.search("island", {
   filter: (station) =>
-    station.type === "reference" && station.continent === "Americas",
+    station.type === "reference" && station.continent === "North America",
   maxResults: 20,
 });
 console.log("Reference stations:", referenceStations);

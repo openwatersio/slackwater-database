@@ -18,8 +18,14 @@
 
 import { readdir, readFile } from "fs/promises";
 import { join } from "path";
-import { DATA_DIR } from "./station.ts";
-import { DATUM_EPOCH, M2_SPEED, NODAL_CYCLE_DAYS } from "@slackwater/datums";
+import { DATA_DIR, isValidHarmonicRange, meanTidalRange } from "./station.ts";
+import {
+  computeDatums,
+  DATUM_EPOCH,
+  M2_SPEED,
+  NODAL_CYCLE_DAYS,
+} from "@slackwater/datums";
+import { predictionOptions } from "./sources.ts";
 import {
   distance,
   authoritativeDuplicateWinner,
@@ -109,9 +115,15 @@ function resolveDatums(
   station: Station,
   stationMap: Map<string, Station>,
 ): Record<string, number> {
-  const datums = station.datums ?? {};
-  if (Object.keys(datums).length > 0) return datums;
-  return stationMap.get(station.offsets?.reference ?? "")?.datums ?? {};
+  return datumRecord(station, stationMap)?.datums ?? {};
+}
+
+function datumRecord(
+  station: Station,
+  stationMap: Map<string, Station>,
+): Station | undefined {
+  if (Object.keys(station.datums ?? {}).length > 0) return station;
+  return stationMap.get(station.offsets?.reference ?? "");
 }
 
 /** Get a constituent amplitude by name, or 0 if not present. */
@@ -229,13 +241,30 @@ export function checkTidalRange(
   station: Station,
   stationMap: Map<string, Station>,
 ): string | null {
-  const datums = resolveDatums(station, stationMap);
-  const high = datums["MHW"];
-  const low = datums["MLW"];
-  if (high === undefined || low === undefined) return null; // can't evaluate
-  const range = Number((high - low).toFixed(9));
+  const record = datumRecord(station, stationMap);
+  if (!record) return null;
+  const modeled =
+    record.id.startsWith("ticon/") && record.datums_source === "observed";
+  let range = modeled
+    ? record.harmonic_mean_range
+    : meanTidalRange(record.datums);
+  if (modeled && !isValidHarmonicRange(range)) {
+    try {
+      range = meanTidalRange(
+        computeDatums(
+          record.harmonic_constituents,
+          {},
+          predictionOptions(record),
+        ).datums,
+      );
+    } catch (error) {
+      return `Modeled tidal range unavailable: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+  if (range === undefined)
+    return modeled ? "Modeled tidal range unavailable" : null;
   if (range < MIN_TIDAL_RANGE) {
-    return `Tidal range ${(range * 100).toFixed(2)}cm < ${MIN_TIDAL_RANGE * 100}cm threshold`;
+    return `${modeled ? "Modeled tidal range" : "Tidal range"} ${(range * 100).toFixed(2)}cm < ${MIN_TIDAL_RANGE * 100}cm threshold`;
   }
   return null;
 }
@@ -719,19 +748,43 @@ export async function loadAllStations(): Promise<Station[]> {
     let files: string[];
     try {
       files = (await readdir(sourceDir)).sort();
-    } catch {
-      continue;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOTDIR") continue;
+      throw error;
     }
 
-    for (const file of files) {
-      if (!file.endsWith(".json")) continue;
-      const data = JSON.parse(
-        await readFile(join(sourceDir, file), "utf-8"),
-      ) as StationData;
-      stations.push({
-        ...data,
-        id: `${source}/${file.replace(/\.json$/, "")}`,
-      });
+    const records = files.filter((file) => file.endsWith(".json"));
+    // Keep the sorted input order. On hosts with a low descriptor limit,
+    // finish outstanding reads before retrying the batch at a smaller size.
+    let batchSize = 32;
+    for (let i = 0; i < records.length;) {
+      const batch = await Promise.allSettled(
+        records.slice(i, i + batchSize).map(async (file) => {
+          const data = JSON.parse(
+            await readFile(join(sourceDir, file), "utf-8"),
+          ) as StationData;
+          return { ...data, id: `${source}/${file.replace(/\.json$/, "")}` };
+        }),
+      );
+      const loaded: Station[] = [];
+      for (const result of batch) {
+        if (result.status === "fulfilled") {
+          loaded.push(result.value);
+        } else if (
+          batchSize === 1 ||
+          !["EMFILE", "ENFILE"].includes(
+            (result.reason as NodeJS.ErrnoException).code ?? "",
+          )
+        ) {
+          throw result.reason;
+        }
+      }
+      if (loaded.length < batch.length) {
+        batchSize = Math.max(1, Math.floor(batchSize / 2));
+        continue;
+      }
+      stations.push(...loaded);
+      i += batch.length;
     }
   }
 

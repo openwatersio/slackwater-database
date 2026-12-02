@@ -7,6 +7,8 @@ import type { TideEvent } from "./xtide.js";
 export interface ComparisonResult {
   matched: number;
   unmatched: number;
+  unexpected: number;
+  matchRate: number;
   timeDiffMinutes: {
     mean: number;
     max: number;
@@ -82,7 +84,6 @@ function matchEvents(
  * Calculate mean of an array of numbers.
  */
 function mean(values: number[]): number {
-  if (values.length === 0) return 0;
   return values.reduce((sum, v) => sum + v, 0) / values.length;
 }
 
@@ -90,7 +91,6 @@ function mean(values: number[]): number {
  * Calculate standard deviation of an array of numbers.
  */
 function stdDev(values: number[]): number {
-  if (values.length === 0) return 0;
   const avg = mean(values);
   const squaredDiffs = values.map((v) => Math.pow(v - avg, 2));
   return Math.sqrt(mean(squaredDiffs));
@@ -100,9 +100,17 @@ function stdDev(values: number[]): number {
  * Calculate root mean square error (RMSE).
  */
 function rmse(values: number[]): number {
-  if (values.length === 0) return 0;
   const squaredValues = values.map((v) => v * v);
   return Math.sqrt(mean(squaredValues));
+}
+
+function stats(values: number[]) {
+  return {
+    mean: mean(values),
+    max: values.length ? Math.max(...values) : NaN,
+    min: values.length ? Math.min(...values) : NaN,
+    stdDev: stdDev(values),
+  };
 }
 
 /**
@@ -142,17 +150,11 @@ export function comparePredictions(
   return {
     matched: matched.length,
     unmatched: expected.length - matched.length,
-    timeDiffMinutes: {
-      mean: mean(timeDiffs),
-      max: Math.max(...timeDiffs, 0),
-      min: Math.min(...timeDiffs, 0),
-      stdDev: stdDev(timeDiffs),
-    },
+    unexpected: actual.length - matched.length,
+    matchRate: matched.length / Math.max(expected.length, actual.length, 1),
+    timeDiffMinutes: stats(timeDiffs),
     heightDiffMeters: {
-      mean: mean(heightDiffs),
-      max: Math.max(...heightDiffs, 0),
-      min: Math.min(...heightDiffs, 0),
-      stdDev: stdDev(heightDiffs),
+      ...stats(heightDiffs),
       rmse: rmse(heightDiffs),
     },
     details,
@@ -162,12 +164,16 @@ export function comparePredictions(
 /**
  * Format comparison result as a human-readable string.
  */
-export function formatComparisonResult(result: ComparisonResult): string {
+export function formatComparisonResult(
+  result: ComparisonResult,
+  unit: "meters" | "knots" = "meters",
+): string {
   const lines: string[] = [];
 
   lines.push(
-    `Matched events: ${result.matched}/${result.matched + result.unmatched}`,
+    `Events: ${result.matched} matched, ${result.unmatched} missing, ${result.unexpected} extra`,
   );
+  if (!result.matched) return lines.join("\n");
   lines.push("");
   lines.push("Time differences (minutes):");
   lines.push(`  Mean: ${result.timeDiffMinutes.mean.toFixed(2)}`);
@@ -175,7 +181,7 @@ export function formatComparisonResult(result: ComparisonResult): string {
   lines.push(`  Min: ${result.timeDiffMinutes.min.toFixed(2)}`);
   lines.push(`  Std Dev: ${result.timeDiffMinutes.stdDev.toFixed(2)}`);
   lines.push("");
-  lines.push("Height differences (meters):");
+  lines.push(`Level differences (${unit}):`);
   lines.push(`  Mean: ${result.heightDiffMeters.mean.toFixed(4)}`);
   lines.push(`  Max: ${result.heightDiffMeters.max.toFixed(4)}`);
   lines.push(`  Min: ${result.heightDiffMeters.min.toFixed(4)}`);

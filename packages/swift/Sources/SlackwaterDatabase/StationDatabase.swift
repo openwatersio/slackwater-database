@@ -228,6 +228,13 @@ public struct CurrentRecord: Equatable, Sendable {
   public var minorMeanFlow: Double?
   /// Major-axis bearing in degrees true; nil when unknown.
   public var azimuth: Double?
+  /// The model's cross-axis flow is a large share of its flow along `azimuth`,
+  /// so a strip drawn on that axis leaves much of the water out and apps draw a
+  /// hodograph instead (current-charts §10 in slackwater-ios). False for every
+  /// subordinate, every record that reduces through current offsets, every CHS
+  /// gate and every record without both major and minor-axis constants, and in
+  /// files written before the class existed.
+  public var rotary: Bool
   public var tideReference: String?
   public var offsets: CurrentOffsets?
   public var magnitudeNote: String?
@@ -237,8 +244,9 @@ public struct CurrentRecord: Equatable, Sendable {
   public init(
     floodDirection: Double? = nil, ebbDirection: Double? = nil, meanFlow: Double? = nil,
     minorConstituents: [Station.Constituent]? = nil, minorMeanFlow: Double? = nil,
-    azimuth: Double? = nil, tideReference: String? = nil, offsets: CurrentOffsets? = nil,
-    magnitudeNote: String? = nil, derived: TideDerivedCurrent? = nil, chsFit: ChsFit? = nil
+    azimuth: Double? = nil, rotary: Bool = false, tideReference: String? = nil,
+    offsets: CurrentOffsets? = nil, magnitudeNote: String? = nil,
+    derived: TideDerivedCurrent? = nil, chsFit: ChsFit? = nil
   ) {
     self.floodDirection = floodDirection
     self.ebbDirection = ebbDirection
@@ -246,6 +254,7 @@ public struct CurrentRecord: Equatable, Sendable {
     self.minorConstituents = minorConstituents
     self.minorMeanFlow = minorMeanFlow
     self.azimuth = azimuth
+    self.rotary = rotary
     self.tideReference = tideReference
     self.offsets = offsets
     self.magnitudeNote = magnitudeNote
@@ -591,10 +600,8 @@ public struct Station: Identifiable, @unchecked Sendable {
   /// swing exceeds the daily one — a Great Lakes gauge, a river reach, a
   /// Baltic bodden.
   ///
-  /// Accepted rather than rejected: the predictions are correct and only the
-  /// frame is wrong. A view quoting a high and a low should read this and say
-  /// what the water is, because an entire day can sit below the annual mean and
-  /// read as a broken tide table. `quality.issues` gives both heights.
+  /// The quality gates determine acceptance independently of this label.
+  /// `quality.issues` gives both heights.
   public var seasonalDominant: Bool { raw.quality?.seasonalDominant ?? false }
 
   // MARK: Typed metadata
@@ -607,7 +614,7 @@ public struct Station: Identifiable, @unchecked Sendable {
         constituentDefinitions: (0..<source.constituentDefinitionsCount).compactMap { index in
           source.constituentDefinitions(at: index).flatMap { ConstituentDefinition(raw: $0, root: root) }
         },
-        nodeCorrections: source.nodeCorrections == .schureman ? .schureman : .iho)
+        nodeCorrections: NodeCorrections(source.nodeCorrections))
     }
   }
 
@@ -691,6 +698,7 @@ public struct Station: Identifiable, @unchecked Sendable {
           },
         minorMeanFlow: current.minorMeanFlow.map { Double($0) },
         azimuth: current.azimuth.map { Double($0) },
+        rotary: current.rotary,
         tideReference: current.tideReference,
         offsets: current.offsets.map { offsets in
           CurrentOffsets(
@@ -820,9 +828,29 @@ public struct Station: Identifiable, @unchecked Sendable {
   }
 
   /// The nodal correction formulas a source's constants were analyzed with.
+  /// Foreman's take the latitude of the station whose constants are
+  /// predicted, `nodeCorrectionsLatitude`.
   public enum NodeCorrections: Hashable, Sendable {
     case iho
     case schureman
+    case foreman
+
+    /// A set this reader doesn't know reads as IHO's, as readers released before it did.
+    init(_ raw: Slackwater_NodeCorrections) {
+      switch raw {
+      case .schureman: self = .schureman
+      case .foreman: self = .foreman
+      default: self = .iho
+      }
+    }
+
+    var raw: Slackwater_NodeCorrections {
+      switch self {
+      case .iho: .iho
+      case .schureman: .schureman
+      case .foreman: .foreman
+      }
+    }
   }
 
   /// The definitions to hand the prediction engine for this station's
@@ -876,7 +904,14 @@ public struct Station: Identifiable, @unchecked Sendable {
   /// with, from its source; IHO when the file does not say. A subordinate
   /// reports its reference's.
   public var nodeCorrections: NodeCorrections {
-    predictionSource.raw.source?.nodeCorrections == .schureman ? .schureman : .iho
+    NodeCorrections(predictionSource.raw.source?.nodeCorrections ?? .iho)
+  }
+
+  /// The latitude Foreman's formulas take: the station's own, or its
+  /// reference's for a subordinate, whose constants it predicts with. Nil
+  /// unless `nodeCorrections` is `.foreman`.
+  public var nodeCorrectionsLatitude: Double? {
+    nodeCorrections == .foreman ? predictionSource.latitude : nil
   }
 
   var storedConstituents: [Constituent] {

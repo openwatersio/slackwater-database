@@ -25,7 +25,7 @@ final class StationDatabaseTests: XCTestCase {
   func testOpensAMappedFileAndReadsTheVersion() throws {
     let db = try open()
     XCTAssertEqual(db.version, "0.0.0-fixture")
-    XCTAssertEqual(db.count, 7)
+    XCTAssertEqual(db.count, 8)
   }
 
   func testRejectsBytesWithoutTheFileIdentifier() throws {
@@ -89,13 +89,13 @@ final class StationDatabaseTests: XCTestCase {
       db.map(\.id),
       [
         "test/current", "test/reference", "test/subordinate", "test/subordinate-fixed",
-        "test/zfit-bounded", "test/zfit-online", "test/zfit-unknown",
+        "test/vector-rotary", "test/zfit-bounded", "test/zfit-online", "test/zfit-unknown",
       ])
     XCTAssertEqual(
       db.map(\.name),
       [
         "A current", "Reference", "Subordinate", "Subordinate with fixed offsets",
-        "A bounded gate", "An online gate", "An unknown-tier gate",
+        "A rotary current", "A bounded gate", "An online gate", "An unknown-tier gate",
       ])
 
     let reference = db[1]
@@ -271,6 +271,13 @@ final class StationDatabaseTests: XCTestCase {
     XCTAssertNil(scalar.azimuth)
   }
 
+  func testReadsTheRotaryClass() throws {
+    let db = try open()
+    XCTAssertEqual(db.station(id: "test/vector-rotary")?.current?.rotary, true)
+    XCTAssertEqual(db.station(id: "test/current")?.current?.rotary, false)
+    XCTAssertEqual(db.station(id: "test/zfit-bounded")?.current?.rotary, false)
+  }
+
   func testReadsAFileWrittenBeforeMinorFieldsExisted() throws {
     let url = Self.url.deletingLastPathComponent()
       .appendingPathComponent("../../../database/test/fixtures/pre-minor-current.tcdb")
@@ -280,6 +287,7 @@ final class StationDatabaseTests: XCTestCase {
     XCTAssertNil(current.minorConstituents)
     XCTAssertNil(current.minorMeanFlow)
     XCTAssertNil(current.azimuth)
+    XCTAssertFalse(current.rotary)
   }
 
   func testReadsEachStationsConstituentDefinitions() throws {
@@ -308,6 +316,21 @@ final class StationDatabaseTests: XCTestCase {
     XCTAssertEqual(current.map(\.name), ["K1", "Q1", "O1"])
     XCTAssertEqual(current[1].members, [Station.ConstituentDefinition.Member(name: "O1", factor: 1)])
     XCTAssertEqual(db.station(id: "test/zfit-online")?.constituentDefinitions, [])
+  }
+
+  func testReadsForemanCorrectionsWithTheLatitudeOfTheStationWhoseConstantsArePredicted() throws {
+    XCTAssertNil(try XCTUnwrap(open().station(id: "test/reference")).nodeCorrectionsLatitude)
+    let db = try StationDatabase(
+      contentsOf: Self.url.deletingLastPathComponent().appendingPathComponent("fixture-foreman.tcdb"))
+    let reference = try XCTUnwrap(db.station(id: "test/reference"))
+    XCTAssertEqual(reference.nodeCorrections, .foreman)
+    XCTAssertEqual(reference.source?.nodeCorrections, .foreman)
+    XCTAssertEqual(reference.nodeCorrectionsLatitude, 47.6)
+    // A subordinate takes its reference's latitude, not its own.
+    let subordinate = try XCTUnwrap(db.station(id: "test/subordinate"))
+    XCTAssertEqual(subordinate.latitude, 47.7)
+    XCTAssertEqual(subordinate.nodeCorrections, .foreman)
+    XCTAssertEqual(subordinate.nodeCorrectionsLatitude, 47.6)
   }
 
   func testReadsAFileWrittenBeforeDefinitionsAsLeavingThemToTheEngine() throws {
@@ -358,6 +381,10 @@ final class StationDatabaseTests: XCTestCase {
     XCTAssertFalse(reference.constituents.isEmpty)
     XCTAssertFalse(reference.datums.isEmpty)
 
+    // One station on each side of current-charts §10's cutoff.
+    XCTAssertEqual(db.station(id: "noaa/BOS1130")?.current?.rotary, true)
+    XCTAssertEqual(db.station(id: "noaa/SFB1203")?.current?.rotary, false)
+
     // Every subordinate in the file resolves its reference, so no read of
     // prediction data comes back empty on real data.
     let subordinates = db.filter { $0.kind == .tide && $0.type == .subordinate }
@@ -368,13 +395,17 @@ final class StationDatabaseTests: XCTestCase {
 
   func testVerifyingOpenAcceptsTheFixture() throws {
     let db = try StationDatabase(verifyingContentsOf: Self.url)
-    XCTAssertEqual(db.count, 7)
+    XCTAssertEqual(db.count, 8)
     XCTAssertEqual(db.station(id: "test/reference")?.constituents.count, 2)
   }
 
   func testVerifyingOpenRejectsATruncatedFile() throws {
     let data = try Data(contentsOf: Self.url)
-    for length in [8, 64, data.count / 4, data.count / 2, data.count * 3 / 4] {
+    // The shortest prefix that still holds the whole root table.
+    let root = Int(data.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 0, as: UInt32.self) })
+    let vtable = root - Int(data.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: root, as: Int32.self) })
+    let rootEnd = root + (Int(data[vtable + 2]) | Int(data[vtable + 3]) << 8)
+    for length in [8, rootEnd, data.count / 4, data.count / 2, data.count * 3 / 4] {
       let prefix = Data(data.prefix(length))
       // The header check refuses a prefix that cuts off the root table and
       // lets through one that keeps it, without trapping either way.

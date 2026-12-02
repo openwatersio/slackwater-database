@@ -90,7 +90,7 @@ This repo is an npm workspace. Station data lives in [`data/`](./data), and ever
 - [`packages/swift`](./packages/swift) — `SlackwaterDatabase`, the Swift reader and writer for `.tcdb`, published from the [root `Package.swift`](./Package.swift)
 - [`packages/kotlin`](./packages/kotlin) — the Kotlin/JVM reader for `.tcdb`, consumed from source through a Gradle composite build
 - [`packages/tcd`](./packages/tcd) — TCD harmonics files for XTide-compatible software
-- [`packages/datums`](./packages/datums) — tidal datum computation and sea-region classification
+- [`packages/datums`](./packages/datums) — observation inputs and sea-region classification for tidal datums
 - [`packages/harmonic-analysis`](./packages/harmonic-analysis) — GESLA parsing, constituent-line scoring and helpers for this database's own fits, which run through `@slackwater/engine`'s `fit()` and `selectConstituents()`
 - [`packages/stations`](./packages/stations) — station file I/O, quality filtering, geocoding, the unified catalogue, and maintenance scripts (including `npm run stations`, which writes the [station files](./stations/README.md))
 - [`sources/*`](./sources) — one package per data source, most with an `npm run import`
@@ -124,7 +124,7 @@ Releases of this database use [Semantic Versioning](https://semver.org/), with t
 
 ## Releasing
 
-Releases are created by [running the Publish action](https://github.com/openwatersio/slackwater-database/actions/workflows/publish.yml) on GitHub Actions. The action takes the `version` in `packages/database/package.json` as a floor and replaces its last segment with the current date, so the version always names the data vintage: `1.0.1-beta.0` publishes as `1.0.1-beta.<date>` under the `beta` dist-tag (and a prerelease GitHub release), and `1.0.0` publishes as `1.0.<date>` to `latest`. The `.tcd` and `.tcdb` release assets are named `slackwater-<date>.*` to match, and the package's `NOTICE` and `LICENSE` are attached beside them. During prereleases, the numeric base can advance to isolate a consumer compatibility update: npm ranges such as `^1.0.0-beta.20261102` do not accept `1.0.1-beta.*`. This does not pin the floating `beta` tag or SwiftPM ranges, and old npm ranges may accept a later stable release. Use exact pins for a controlled rollout.
+After CI passes for the exact commit on main, maintainers dispatch the [Publish action](https://github.com/openwatersio/slackwater-database/actions/workflows/publish.yml). The action takes the `version` in `packages/database/package.json` as a floor and replaces its last segment with the current date, so the version always names the data vintage: `1.0.1-beta.0` publishes as `1.0.1-beta.<date>` under the `beta` dist-tag (and a prerelease GitHub release), and `1.0.0` publishes as `1.0.<date>` to `latest`. The `.tcd` and `.tcdb` release assets are named `slackwater-<date>.*` to match, and the package's `NOTICE` and `LICENSE` are attached beside them. During prereleases, the numeric base can advance to isolate a consumer compatibility update: npm ranges such as `^1.0.0-beta.20261102` do not accept `1.0.1-beta.*`. This does not pin the floating `beta` tag or SwiftPM ranges, and old npm ranges may accept a later stable release. Use exact pins for a controlled rollout.
 
 ## License
 
@@ -170,7 +170,7 @@ The credit is written into the database file itself, so every reader gets it wit
 
 ### Modifications to source data
 
-Station records are not verbatim copies of their sources, and CC BY requires that this is stated. Station names are normalized, and country, region, continent and timezone are geocoded from the station position. An opaque TICON station code takes its display name from the nearest GeoNames place within 50 km; a curated name takes priority.
+Station records are not verbatim copies of their sources, and CC BY requires that this is stated. Station names are normalized. Known ISO country identities are preserved when resolving display names; curated locations, maritime jurisdictions and geocoding supply location context. Country display names and default continents come from the pinned Wikidata dataset, with explicit curated continent overrides retained. Regions and timezones use provider metadata and station positions. An opaque TICON station code takes its display name from the nearest GeoNames place within 50 km; a curated name takes priority.
 
 For TICON-4 stations:
 

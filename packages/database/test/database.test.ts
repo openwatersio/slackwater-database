@@ -1,5 +1,13 @@
 import { describe, test, expect, expectTypeOf, vi } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { countryAliases } from "../src/index.ts";
+import {
+  countryByIso,
+  countryByName,
+  countryMatchesCode,
+} from "../src/country.ts";
 import * as flatbuffers from "flatbuffers";
 import { buildDatabase } from "../src/database/builder.ts";
 import { loadStations } from "../src/load-stations.ts";
@@ -11,6 +19,17 @@ import {
 import { Root, Kind, DatumFrame } from "../src/generated/fbs/slackwater.ts";
 import type { ChsFitData, Station, StationInput } from "../src/types.ts";
 import { definedNames } from "./definitions.ts";
+
+test("exposes current registry aliases by ISO identity", () => {
+  const aliases = countryAliases("TR");
+  expect(aliases).toEqual(expect.arrayContaining(["Türkiye", "Turkiye"]));
+  expect(aliases).not.toContain(countryByIso("TR")?.country);
+  expect(countryAliases(" tur ")).toEqual(aliases);
+  expect(countryAliases("792")).toEqual(aliases);
+  expect(countryAliases("CV")).toContain("Cabo Verde");
+  expect(countryAliases("AN")).toEqual([]);
+  expect(countryAliases("ZZ")).toEqual([]);
+});
 
 // The fixtures' sources carry no credit of their own.
 const build = (
@@ -47,6 +66,21 @@ describe("the shipped database file", () => {
   test("is written at version 1 while no source changes its predictions", () => {
     expect(shipped.formatVersion()).toBe(1);
     expect(shipped.constituentDefinitionsLength()).toBeGreaterThan(0);
+  });
+
+  // One station on each side of current-charts §10's cutoff.
+  test("classes Stellwagen Basin rotary and Golden Gate reversing", async () => {
+    const { byId, all } = await loadStations(
+      readFileSync(
+        new URL("../src/generated/slackwater.tcdb", import.meta.url),
+      ),
+    );
+    expect(byId("noaa/BOS1130")!.current!.rotary).toBe(true);
+    expect(byId("noaa/SFB1203")!.current).not.toHaveProperty("rotary");
+    for (const station of all.filter(({ current }) => current?.rotary)) {
+      expect(station.type, station.id).toBe("reference");
+      expect(station.current!.minor_constituents, station.id).toBeDefined();
+    }
   });
 
   test("stations are sorted by id, the vector key", () => {
@@ -398,6 +432,37 @@ describe("buildDatabase", () => {
     ).toThrow(/test\/nameless has no name/);
   });
 
+  test("accepts old display labels with their explicit country identity", () => {
+    const { region_code: _region, ...base } = inputs[0]!;
+    for (const [country, country_code] of [
+      ["China", "CN"],
+      ["Virgin Islands", "VI"],
+      ["Saint Helena", "SH"],
+      ["Falkland Islands (Islas Malvinas)", "FK"],
+      ["Reunion", "RE"],
+      ["Saint Martin", "MF"],
+      ["Åland Islands", "AX"],
+      ["Bonaire", "BQ"],
+    ]) {
+      expect(() =>
+        build([{ ...base, country: country!, country_code: country_code! }]),
+      ).not.toThrow();
+      expect(() =>
+        build([{ ...base, country: country!, country_code: "US" }]),
+      ).toThrow(/does not match/);
+    }
+    expect(() =>
+      build([{ ...base, country: "Virgin Islands", country_code: "VG" }]),
+    ).toThrow(/does not match/);
+  });
+
+  test("identifies country codes outside the pinned corpus clearly", () => {
+    const { region_code: _region, ...base } = inputs[0]!;
+    expect(() =>
+      build([{ ...base, country: "Afghanistan", country_code: "AF" }]),
+    ).toThrow(/unsupported country_code AF in the pinned country dataset/);
+  });
+
   test("rejects missing, unknown, and mismatched country codes by station id", () => {
     const missing = { ...inputs[0]!, id: "test/missing" };
     delete missing.country_code;
@@ -507,6 +572,65 @@ describe("buildDatabase", () => {
     expect(current).not.toHaveProperty("minor_constituents");
     expect(current).not.toHaveProperty("minor_mean_flow");
     expect(current).not.toHaveProperty("azimuth");
+    expect(current).not.toHaveProperty("rotary");
+  });
+
+  const vector = (current: StationInput["current"]): StationInput => ({
+    ...inputs[2]!,
+    id: "test/vector",
+    harmonic_constituents: [{ name: "M2", amplitude: 2, phase: 100 }],
+    current: {
+      azimuth: 90,
+      minor_constituents: [{ name: "M2", amplitude: 1.5, phase: 10 }],
+      ...current,
+    },
+  });
+
+  test("round-trips the rotary class, written only where true", async () => {
+    const rotary = await loadStations(build([vector({ rotary: true })]));
+    expect(rotary.byId("test/vector")!.current!.rotary).toBe(true);
+    const reversing = build([vector({})]);
+    expect(
+      (await loadStations(reversing)).byId("test/vector")!.current,
+    ).not.toHaveProperty("rotary");
+    const table = openDatabase(reversing).stations(0)!.current()!;
+    expect(table.rotary()).toBe(false);
+  });
+
+  test("refuses the rotary class outside a harmonic record with minor-axis constants", () => {
+    expect(() => build([vector({ rotary: false as unknown as true })])).toThrow(
+      /rotary must be true/,
+    );
+    expect(() =>
+      build([{ ...vector({ rotary: true }), type: "subordinate" }]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([vector({ rotary: true, minor_constituents: [] })]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([
+        vector({
+          rotary: true,
+          chs_fit: { tier: "online", evidence: "fit-2026-10-22-8f85912-r2" },
+        }),
+      ]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([{ ...vector({ rotary: true }), harmonic_constituents: [] }]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([vector({ rotary: true, offsets: { reference: "test/vector" } })]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
   });
 
   test("keeps both axes behind all identity tables", () => {
@@ -758,4 +882,36 @@ describe("format version", () => {
       }) as UnsupportedStationDatabaseError,
     );
   });
+});
+
+test("the builder accepts every cached source country label with its stored identity", () => {
+  const root = fileURLToPath(new URL("../../../data/", import.meta.url));
+  let checked = 0;
+  for (const path of readdirSync(root, { recursive: true, encoding: "utf8" })) {
+    if (!path.endsWith(".json")) continue;
+    const record = JSON.parse(readFileSync(join(root, path), "utf8"));
+    if (typeof record.country !== "string") continue;
+    expect(countryMatchesCode(record.country, record.country_code), path).toBe(
+      true,
+    );
+    checked++;
+  }
+  expect(checked).toBeGreaterThan(0);
+}, 30_000);
+
+test("every supported current ISO identity round-trips its own display label", () => {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let checked = 0;
+  for (const a of alphabet)
+    for (const b of alphabet) {
+      const code = a + b;
+      const country = countryByIso(code);
+      if (!country) continue;
+      expect(
+        countryByName(country.country)?.iso2,
+        `${code}: ${country.country}`,
+      ).toBe(code);
+      checked++;
+    }
+  expect(checked).toBeGreaterThan(0);
 });

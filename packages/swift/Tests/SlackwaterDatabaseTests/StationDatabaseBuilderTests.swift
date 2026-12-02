@@ -200,6 +200,35 @@ final class StationDatabaseBuilderTests: XCTestCase {
     assertBuildFails(inputs, message)
   }
 
+  func testKeepsForemanCorrectionsAndRefusesASubordinateWithoutItsReference() throws {
+    var inputs = try fixture().map(StationInput.init)
+      .filter { ["test/reference", "test/subordinate"].contains($0.id) }
+    for i in inputs.indices { inputs[i].source?.nodeCorrections = .foreman }
+    let credits: [String: String?] = ["Test Source": nil]
+    let db = try StationDatabase(
+      data: StationDatabase.build(
+        inputs, credits: credits, constituentDefinitions: Self.definitions))
+    XCTAssertEqual(try XCTUnwrap(db.station(id: "test/subordinate")).nodeCorrections, .foreman)
+    XCTAssertEqual(try XCTUnwrap(db.station(id: "test/subordinate")).nodeCorrectionsLatitude, 47.6)
+
+    // Alone, it would be predicted at its own latitude.
+    var subordinate = try XCTUnwrap(inputs.first { $0.id == "test/subordinate" })
+    subordinate.constituents = [Station.Constituent(name: "M2", amplitude: 1, phase: 0)]
+    assertBuildFails(
+      [subordinate], credits: credits,
+      "Station test/subordinate references missing station test/reference, and Foreman's nodal corrections take the reference's latitude"
+    )
+  }
+
+  func testRefusesACurrentSubordinateOfAForemanSource() throws {
+    var inputs = try fixture().map(StationInput.init)
+    for i in inputs.indices { inputs[i].source?.nodeCorrections = .foreman }
+    assertBuildFails(
+      inputs,
+      "Station test/current: a current subordinate can't take its reference's latitude, which Foreman's nodal corrections need"
+    )
+  }
+
   // Readers predict it from its reference's record, so its own constituents go unread.
   func testSkipsTheDefinitionCheckForASubordinateWhoseReferenceIsInTheFile() throws {
     let db = try fixture()
@@ -275,6 +304,7 @@ final class StationDatabaseBuilderTests: XCTestCase {
       rebuilt.map(\.id),
       [
         "test/current", "test/reference", "test/reference-copy", "test/subordinate",
+        "test/vector-rotary",
         "test/zfit-bounded", "test/zfit-online", "test/zfit-unknown",
       ])
     let reference = try XCTUnwrap(rebuilt.station(id: "test/reference"))
@@ -814,6 +844,36 @@ final class StationDatabaseBuilderTests: XCTestCase {
     var minor = inputs[0]
     minor.current?.minorConstituents?[0].phase = .nan
     assertBuildFails([minor], "test/current: invalid minor constituents")
+  }
+
+  func testRejectsTheRotaryClassWithoutAMinorAxisModel() throws {
+    let original = try fixture()
+    let current = try StationInput(XCTUnwrap(original.station(id: "test/vector-rotary")))
+    XCTAssertEqual(current.current?.rotary, true)
+    let refusal =
+      "test/vector-rotary: only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary"
+    var scalar = current
+    scalar.current?.minorConstituents = nil
+    assertBuildFails([scalar], refusal)
+    var noMajor = current
+    noMajor.constituents = []
+    assertBuildFails([noMajor], refusal)
+    var subordinate = current
+    subordinate.type = .subordinate
+    assertBuildFails([subordinate], refusal)
+    var reduced = current
+    reduced.current?.offsets = try XCTUnwrap(original.station(id: "test/current")?.current?.offsets)
+    assertBuildFails([reduced], refusal)
+    var gate = current
+    gate.current?.chsFit = try XCTUnwrap(original.station(id: "test/zfit-bounded")?.current?.chsFit)
+    assertBuildFails([gate], refusal)
+
+    let rebuilt = try rebuild(original) { inputs in
+      let index = inputs.firstIndex { $0.id == "test/vector-rotary" }!
+      inputs[index].current?.rotary = false
+    }
+    XCTAssertEqual(rebuilt.station(id: "test/vector-rotary")?.current?.rotary, false)
+    XCTAssertFalse(try XCTUnwrap(rebuilt.station(id: "test/vector-rotary")?.raw.current).rotary)
   }
 }
 

@@ -24,7 +24,7 @@ import {
   TideOffsets,
 } from "../generated/fbs/slackwater.ts";
 import * as flatbuffers from "flatbuffers";
-import countryLookup from "country-code-lookup";
+import { countryByIso, countryMatchesCode } from "../country.ts";
 import { attributionWithCredit } from "../attribution.ts";
 import { FORMAT_VERSION } from "./format.ts";
 import {
@@ -463,6 +463,7 @@ export function buildDatabase(
       if (c.minor_mean_flow !== undefined)
         Current.addMinorMeanFlow(builder, c.minor_mean_flow);
       if (c.azimuth !== undefined) Current.addAzimuth(builder, c.azimuth);
+      if (c.rotary) Current.addRotary(builder, true);
       current = Current.endCurrent(builder);
     }
 
@@ -651,6 +652,22 @@ function requireIdentity(station: StationInput): void {
       ))
   )
     throw new Error(`${station.id}: invalid minor constituents`);
+  // The class describes a record's own minor-axis model. A subordinate reduces
+  // from its reference's major-axis events and a CHS gate has no minor axis.
+  if (current?.rotary !== undefined) {
+    if (current.rotary !== true)
+      throw new Error(`${station.id}: rotary must be true when present`);
+    if (
+      station.type === "subordinate" ||
+      !station.harmonic_constituents?.length ||
+      !minor?.length ||
+      current.offsets !== undefined ||
+      current.chs_fit !== undefined
+    )
+      throw new Error(
+        `${station.id}: only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary`,
+      );
+  }
   for (const field of ["name", "timezone", "continent"] as const) {
     if (!station[field]?.trim())
       throw new Error(`Station ${station.id} has no ${field}`);
@@ -673,11 +690,15 @@ function requireIdentity(station: StationInput): void {
       `Station ${station.id} has invalid country_code ${JSON.stringify(station.country_code)}`,
     );
 
-  const country = countryLookup.byIso(station.country_code!);
-  if (!country || country.country !== station.country)
+  if (!countryMatchesCode(station.country, station.country_code!)) {
+    if (!countryByIso(station.country_code!))
+      throw new Error(
+        `Station ${station.id} has unsupported country_code ${station.country_code} in the pinned country dataset`,
+      );
     throw new Error(
       `Station ${station.id} country ${station.country} does not match ${station.country_code}`,
     );
+  }
 
   if (
     station.region_code &&

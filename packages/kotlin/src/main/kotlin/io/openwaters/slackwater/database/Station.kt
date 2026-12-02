@@ -59,10 +59,8 @@ class Station internal constructor(
      * swing exceeds the daily one: a Great Lakes gauge, a river reach, a Baltic
      * bodden.
      *
-     * Accepted rather than rejected: the predictions are correct and only the
-     * frame is wrong. A view quoting a high and a low should read this and say
-     * what the water is, because an entire day can sit below the annual mean
-     * and read as a broken tide table.
+     * The quality gates determine acceptance independently of this label.
+     * The quality issues give both heights.
      */
     val seasonalDominant: Boolean get() = raw.quality?.seasonalDominant ?: false
 
@@ -119,6 +117,7 @@ class Station internal constructor(
                 },
                 minorMeanFlow = current.minorMeanFlow?.toDouble(),
                 azimuth = current.azimuth?.toDouble(),
+                rotary = current.rotary,
                 tideReference = current.tideReference,
                 offsets = current.offsets?.let {
                     CurrentOffsets(
@@ -200,8 +199,12 @@ class Station internal constructor(
         data class Member(val name: String, val factor: Double)
     }
 
-    /** The nodal correction formulas a source's constants were analyzed with. */
-    enum class NodeCorrections { IHO, SCHUREMAN }
+    /**
+     * The nodal correction formulas a source's constants were analyzed with.
+     * Foreman's take the latitude of the station whose constants are
+     * predicted, [nodeCorrectionsLatitude].
+     */
+    enum class NodeCorrections { IHO, SCHUREMAN, FOREMAN }
 
     /**
      * The definitions to hand the prediction engine for this station's
@@ -255,11 +258,20 @@ class Station internal constructor(
      * subordinate reports its reference's.
      */
     val nodeCorrections: NodeCorrections
-        get() = if (predictionSource.raw.source?.nodeCorrections == Slackwater.NodeCorrections.Schureman) {
-            NodeCorrections.SCHUREMAN
-        } else {
-            NodeCorrections.IHO
+        get() = when (predictionSource.raw.source?.nodeCorrections) {
+            Slackwater.NodeCorrections.Schureman -> NodeCorrections.SCHUREMAN
+            Slackwater.NodeCorrections.Foreman -> NodeCorrections.FOREMAN
+            // A set this reader doesn't know reads as IHO's, as readers released before it did.
+            else -> NodeCorrections.IHO
         }
+
+    /**
+     * The latitude Foreman's formulas take: the station's own, or its
+     * reference's for a tide subordinate, whose constants it predicts with.
+     * Null unless [nodeCorrections] is [NodeCorrections.FOREMAN].
+     */
+    val nodeCorrectionsLatitude: Double?
+        get() = if (nodeCorrections == NodeCorrections.FOREMAN) predictionSource.latitude else null
 
     /**
      * Vertical datums in metres above the station's zero, keyed by name

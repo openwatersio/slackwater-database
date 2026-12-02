@@ -133,14 +133,25 @@ internal class Current : Table() {
             val o = __offset(30)
             return if(o != 0) bb.getFloat(o + bb_pos) else null
         }
+    /**
+     * A harmonic record whose model's cross-axis flow reaches the cutoff share
+     * of its flow along `azimuth`, so a strip drawn on that axis leaves much of
+     * the water out (current-charts §10 in openwatersio/slackwater-ios).
+     * False, and unwritten, everywhere else, including every subordinate.
+     */
+    val rotary : Boolean
+        get() {
+            val o = __offset(32)
+            return if(o != 0) 0.toByte() != bb.get(o + bb_pos) else false
+        }
     companion object {
         fun getRootAsCurrent(_bb: ByteBuffer): Current = getRootAsCurrent(_bb, Current())
         fun getRootAsCurrent(_bb: ByteBuffer, obj: Current): Current {
             _bb.order(ByteOrder.LITTLE_ENDIAN)
             return (obj.__assign(_bb.getInt(_bb.position()) + _bb.position(), _bb))
         }
-        fun createCurrent(builder: FlatBufferBuilder, floodDirection: Float, ebbDirection: Float, meanFlow: Float, tideReferenceOffset: Int, offsetsOffset: Int, magnitudeNoteOffset: Int, derivedOffset: Int, floodDirectionMissing: Boolean, ebbDirectionMissing: Boolean, meanFlowMissing: Boolean, chsFitOffset: Int, minorConstituentsOffset: Int, minorMeanFlow: Float?, azimuth: Float?) : Int {
-            builder.startTable(14)
+        fun createCurrent(builder: FlatBufferBuilder, floodDirection: Float, ebbDirection: Float, meanFlow: Float, tideReferenceOffset: Int, offsetsOffset: Int, magnitudeNoteOffset: Int, derivedOffset: Int, floodDirectionMissing: Boolean, ebbDirectionMissing: Boolean, meanFlowMissing: Boolean, chsFitOffset: Int, minorConstituentsOffset: Int, minorMeanFlow: Float?, azimuth: Float?, rotary: Boolean) : Int {
+            builder.startTable(15)
             azimuth?.run { addAzimuth(builder, azimuth) }
             minorMeanFlow?.run { addMinorMeanFlow(builder, minorMeanFlow) }
             addMinorConstituents(builder, minorConstituentsOffset)
@@ -152,12 +163,13 @@ internal class Current : Table() {
             addMeanFlow(builder, meanFlow)
             addEbbDirection(builder, ebbDirection)
             addFloodDirection(builder, floodDirection)
+            addRotary(builder, rotary)
             addMeanFlowMissing(builder, meanFlowMissing)
             addEbbDirectionMissing(builder, ebbDirectionMissing)
             addFloodDirectionMissing(builder, floodDirectionMissing)
             return endCurrent(builder)
         }
-        fun startCurrent(builder: FlatBufferBuilder) = builder.startTable(14)
+        fun startCurrent(builder: FlatBufferBuilder) = builder.startTable(15)
         fun addFloodDirection(builder: FlatBufferBuilder, floodDirection: Float) = builder.addFloat(0, floodDirection, 0.0)
         fun addEbbDirection(builder: FlatBufferBuilder, ebbDirection: Float) = builder.addFloat(1, ebbDirection, 0.0)
         fun addMeanFlow(builder: FlatBufferBuilder, meanFlow: Float) = builder.addFloat(2, meanFlow, 0.0)
@@ -173,6 +185,7 @@ internal class Current : Table() {
         fun startMinorConstituentsVector(builder: FlatBufferBuilder, numElems: Int) = builder.startVector(12, numElems, 4)
         fun addMinorMeanFlow(builder: FlatBufferBuilder, minorMeanFlow: Float) = builder.addFloat(12, minorMeanFlow, 0.0)
         fun addAzimuth(builder: FlatBufferBuilder, azimuth: Float) = builder.addFloat(13, azimuth, 0.0)
+        fun addRotary(builder: FlatBufferBuilder, rotary: Boolean) = builder.addBoolean(14, rotary, false)
         fun endCurrent(builder: FlatBufferBuilder) : Int {
             val o = builder.endTable()
             return o
