@@ -121,23 +121,11 @@ jobs:
           tar -xOf release/*.tgz package/dist/generated/slackwater.tcdb > "release/slackwater-${ASSET_DATE}.tcdb"
           cp packages/database/NOTICE packages/database/LICENSE release/
 
-      - name: Check packaged tide predictions against JMA
-        run: npm run validate:artifact -w sources/jma -- "$GITHUB_WORKSPACE/release/slackwater-${ASSET_DATE}.tcdb"
-
-      - name: Smoke test the installed npm package
+      - name: Check the installed release package against JMA and NOAA
         run: |
-          consumer=$(mktemp -d)
-          npm install --prefix "$consumer" --ignore-scripts --no-audit --no-fund "$GITHUB_WORKSPACE"/release/*.tgz
-          cd "$consumer"
-          node --input-type=module -e '
-            import { loadStations } from "@slackwater/database";
-            if (!(await loadStations()).byId("noaa/8443970"))
-              throw new Error("Installed database is missing the Boston gauge");
-          '
-
-      - name: Compare packaged tide predictions with observed NOAA water levels
-        working-directory: packages/database
-        run: SLACKWATER_TCDB="$GITHUB_WORKSPACE/release/slackwater-${ASSET_DATE}.tcdb" npm exec --offline -- vitest run test/observed-heights.test.ts
+          engine=$(mktemp -d)
+          npm pack --ignore-scripts --pack-destination "$engine" ./node_modules/@slackwater/engine
+          npm run test:pair -- "$engine"/*.tgz "$GITHUB_WORKSPACE"/release/*.tgz
 
       - uses: actions/upload-artifact@v7.0.2
         with:
