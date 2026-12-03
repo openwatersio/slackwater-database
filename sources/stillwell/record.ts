@@ -165,7 +165,8 @@ export function fitDatums(row: DatumRow): DatumFields {
     !row.until ||
     row.months === null ||
     row.observed_hours === null ||
-    row.inferred_hours === null
+    row.inferred_hours === null ||
+    !(row.since < row.until)
   )
     throw new Error(
       `${row.id}: observed datums without ${missing.join(", ") || "their window"}`,

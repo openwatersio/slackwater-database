@@ -1,0 +1,171 @@
+{
+  "name": "Stockholm-Skeppsholmen",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 59.3242,
+  "longitude": 18.0817,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "2069",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2069.json",
+    "stillwell": {
+      "series": "smhi/2069",
+      "version": "a3e422d923052620",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166091,
+      "years": 19,
+      "inputs": "025efb8aaafe1cfa",
+      "held_out": {
+        "year": 2025,
+        "hours": 8690,
+        "rms_m": 0.027932763603632546,
+        "variance_explained": 0.17473587751796837,
+        "ratio": 0.9639443585809527
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (CC-BY-4.0); the record takes the more restrictive."
+  },
+  "disclaimers": "Harmonic constants fitted by Stillwell (Open Waters) from the Swedish Meteorological and Hydrological Institute's observed water levels (smhi/2069), 2006-01-01 to 2024-12-31, not constants the agency published. Scored against observations of 2025, which the fit did not see. Mean datums are reduced from observations of 2007-06-01 to 2019-05-31; astronomical extremes are predicted from the constants about the observed mean sea level.",
+  "datums": {
+    "HAT": 0.281,
+    "LAT": -0.001,
+    "MHWS": 0.154,
+    "MLWS": 0.126,
+    "MHHW": 0.195,
+    "MHW": 0.197,
+    "MSL": 0.14,
+    "MTL": 0.155,
+    "MLW": 0.113,
+    "MLLW": 0.106
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.026,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 144,
+    "observed_hours": 104834,
+    "inferred_hours": 358
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.086,
+      "phase": 236.58
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.044,
+      "phase": 218.1
+    },
+    {
+      "name": "Q1",
+      "amplitude": 0.001,
+      "phase": 92.36
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.005,
+      "phase": 84.82
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 48.31
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 351.18
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.007,
+      "phase": 83.27
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.001,
+      "phase": 106.58
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 12.77
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.003,
+      "phase": 142.17
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.001,
+      "phase": 173.73
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.011,
+      "phase": 177.48
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 225.15
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.004,
+      "phase": 171.11
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 6.84
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.002,
+      "phase": 170.09
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.001,
+      "phase": 331.01
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 186.7
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 48.78
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 319.71
+    }
+  ],
+  "datum_epoch": {
+    "start": "2007-06-01",
+    "end": "2019-05-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  }
+}

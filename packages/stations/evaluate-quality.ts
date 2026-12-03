@@ -39,6 +39,7 @@ import {
   epochYears,
   NULL_ISLAND_RADIUS,
   MAX_DEDUP_DISTANCE,
+  MAX_GAUGE_CODE_KM,
   MIN_DEDUP_DISTANCE,
   FALLBACK_DEDUP_DISTANCE,
   MAX_OFFSET_HEIGHT_DELTA,
@@ -64,6 +65,7 @@ import {
 } from "./filtering.ts";
 import type { StationData } from "@slackwater/database";
 import {
+  declaration,
   declaredOriginator,
   hasUhslcMetadata,
 } from "../../sources/ticon/provenance.ts";
@@ -341,6 +343,10 @@ function checkSuperseded(
       : originators.get(gaugeKey(station.source.id)));
   const direct = originator ? stationMap.get(originator) : undefined;
   if (!direct?.harmonic_constituents?.length) return null;
+  // A fit of the operator's series is another analysis of the gauge, not
+  // the operator's own, so the relay stays and the two are ranked as
+  // duplicates.
+  if (!isAuthoritative(direct)) return null;
   if (failures.get(direct.id)!.length > 0) return null;
   const apart = distance(
     station.latitude,
@@ -624,16 +630,22 @@ export function scoreRecency(
   return toFixed(Math.max(0, Math.min(1, 1 - age / 100)));
 }
 
-/** Source confidence: agency authority, TICON provider priority, or the midrank of a fit. */
+/** Source confidence: agency authority, a fit of the originator's own series, TICON provider priority, or the midrank. */
 export function scoreSource(station: Station): number {
   // SOURCE_PRIORITY ranks TICON's providers by the suffix of a TICON id. A
-  // fit of predictions or observations has no gauge-authority claim and no
-  // such suffix, so it takes the midrank whatever its id ends in.
-  const priority = isAuthoritative(station)
-    ? 0
-    : station.id.startsWith("ticon/")
-      ? getSourcePriority(station.source.id)
-      : DEFAULT_PRIORITY;
+  // record that is neither authoritative nor TICON's has no such suffix, so
+  // it takes the midrank whatever its id ends in.
+  // A fit Stillwell made of the originator's own series ranks with the
+  // agencies: TICON's record of the gauge is an analysis of GESLA's copy of
+  // that series. The score's other factors, the length and age of the
+  // record, then decide between the two.
+  const fit = (station.source as { stillwell?: unknown }).stillwell;
+  const priority =
+    isAuthoritative(station) || fit
+      ? 0
+      : station.id.startsWith("ticon/")
+        ? getSourcePriority(station.source.id)
+        : DEFAULT_PRIORITY;
   return toFixed(Math.max(0, 1 - priority / 99));
 }
 
@@ -1068,6 +1080,35 @@ export function deduplicateByGauge(
     if (!id.startsWith("ticon/")) continue;
     const key = gaugeKey(station.source.id);
     (groups.get(key) ?? groups.set(key, []).get(key)!).push(id);
+  }
+  // A fit of the series a relay names is a record of the relay's gauge,
+  // wherever each places it, under the tests the merge report joins them by. An
+  // authoritative record supersedes its relays instead (checkSuperseded).
+  const joined = new Set<string>();
+  for (const id of stationIds) {
+    if (!id.startsWith("ticon/")) continue;
+    const relay = stationMap.get(id)!;
+    const declared = declaration(id);
+    const fit = declared ? stationMap.get(declared.id) : undefined;
+    if (!declared || !fit) continue;
+    if (!stationIds.includes(fit.id) || joined.has(fit.id)) continue;
+    if (isAuthoritative(fit)) continue;
+    const apart = distance(
+      relay.latitude,
+      relay.longitude,
+      fit.latitude,
+      fit.longitude,
+    );
+    if (apart > MAX_PROVENANCE_KM) continue;
+    // As planMerges joins them: a provider's own station number names one
+    // gauge, and anything less needs the two M2 to agree.
+    if (
+      !(declared.unambiguous && apart <= MAX_GAUGE_CODE_KM) &&
+      m2Contradicts(relay, fit)
+    )
+      continue;
+    groups.get(gaugeKey(relay.source.id))!.push(fit.id);
+    joined.add(fit.id);
   }
 
   const order = precedence(stationMap, resultsMap, subordinateCounts);

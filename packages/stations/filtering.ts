@@ -316,6 +316,14 @@ export const RESOLVED_P1 = 0.01;
  *  wrong than the coordinates. */
 export const MAX_PROVENANCE_KM = 10;
 
+/**
+ * The farthest apart two records sharing a gauge code merge without review.
+ * UHSLC's letter suffixes mark a gauge that moved, usually within its harbor;
+ * farther apart, one record's position is likely wrong (Port Stanley's sit
+ * 105.7 km apart).
+ */
+export const MAX_GAUGE_CODE_KM = 2;
+
 /** How far apart two records' M2 can be, as a vector difference relative to
  *  the larger amplitude, and still describe the same tide: about 8.6° of
  *  phase at equal amplitudes, or 15% of amplitude at equal phases. Across 447

@@ -77,4 +77,4 @@ A process killed during source replacement leaves `.dmi-import.lock` and ignored
 
 No sampled prediction series are shipped in the database. Tests run offline using small contract examples, synthetic tides, temporary ZIPs and filesystem fixtures. Full source validation requires the real archives.
 
-The TCD export omits constituent names whose amplitudes are zero in every exported reference station without changing predictions. This snapshot uses 154 nonzero terms, below libtcd's 255-term limit; the compiler rejects an export that exceeds it. The database keeps those measured zero values. Docker tests compare DMI predictions from all three regions through XTide, including both LAT and Baltic MSL height references.
+The TCD export omits constituent names whose amplitudes are zero in every exported reference station without changing predictions. This snapshot uses 197 nonzero terms, below libtcd's 255-term limit; the compiler rejects an export that exceeds it. The database keeps those measured zero values. Docker tests compare DMI predictions from all three regions through XTide, including both LAT and Baltic MSL height references.

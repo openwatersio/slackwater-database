@@ -3,8 +3,7 @@ import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { describe, expect, test } from "vitest";
-import { DATA_DIR } from "@slackwater/stations";
-import { nearbyRecords, planImport, type ImportContext } from "../import.ts";
+import { planImport, type ImportContext } from "../import.ts";
 import { readSource } from "../store.ts";
 
 // Three of SMHI's stations as Stillwell published them on 2 December 2026:
@@ -17,16 +16,7 @@ const context: ImportContext = {
   sourceName: "Swedish Meteorological and Hydrological Institute",
   nodeCorrections: "schureman",
   engine: "1.0.0-beta.17",
-  hasTicon: () => false,
-  nearby: () => [],
 };
-/** A context in which this database holds TICON's records of the gauges. */
-const withTicon: ImportContext = {
-  ...context,
-  hasTicon: (id) =>
-    ["stockholm-2069-swe-smhi", "varberg-2104-swe-smhi"].includes(id),
-};
-
 const ajv = new (Ajv2020 as any)({ allErrors: true, strict: false });
 (addFormats as any)(ajv);
 const validate = ajv.compile(
@@ -69,32 +59,16 @@ describe("readSource", () => {
 });
 
 describe("planImport", () => {
-  test("holds a fit Stillwell links to a series TICON analyzed", () => {
-    const outcomes = planImport("smhi", files, withTicon);
+  test("writes every fit with constants, and reports the ones without", () => {
+    const outcomes = planImport("smhi", files, context);
     expect(outcomes.map((o) => [o.id, o.status])).toEqual([
       ["smhi/2062", "unfitted"],
-      ["smhi/2069", "held"],
-      ["smhi/2104", "held"],
+      ["smhi/2069", "saved"],
+      ["smhi/2104", "saved"],
     ]);
     expect(outcomes[0]!.reason).toBe(
       "no year with half its hours final and scoreable",
     );
-    expect(outcomes[1]!.reason).toBe(
-      "the gauge has ticon/stockholm-2069-swe-smhi, and the held-out verdict decides which ships",
-    );
-  });
-
-  test("holds a fit beside a record Stillwell doesn't link it to", () => {
-    const outcomes = planImport("smhi", files, {
-      ...context,
-      nearby: (latitude) => (latitude > 59 ? ["ticon/somewhere"] : []),
-    });
-    expect(outcomes.map((o) => o.status)).toEqual([
-      "unfitted",
-      "held",
-      "saved",
-    ]);
-    expect(outcomes[1]!.reason).toContain("ticon/somewhere");
   });
 
   test("holds a fit whose station asks for a credit the source's doesn't give", () => {
@@ -152,7 +126,7 @@ describe("planImport", () => {
     );
   });
 
-  test("builds a record from a fit with no record at its gauge", () => {
+  test("builds a record from a fit", () => {
     const { record } = planImport("smhi", files, context)[1]!;
     expect(validate({ id: "smhi/2069", ...record })).toBe(true);
     expect(record).toMatchObject({
@@ -216,15 +190,6 @@ describe("planImport", () => {
       phase: 177.48,
     });
     expect(stored.every((c) => c.amplitude >= 0.001)).toBe(true);
-  });
-
-  test("stops on a bad row of a fit it would hold", () => {
-    const constituents = files.constituents.map((c) =>
-      c.id === "smhi/2069" && c.name === "M2" ? { ...c, amplitude_m: NaN } : c,
-    );
-    expect(() =>
-      planImport("smhi", { ...files, constituents }, withTicon),
-    ).toThrow("smhi/2069: kept M2 has no usable constants");
   });
 
   test("refuses a source whose fits name a family its metadata doesn't", () => {
@@ -291,26 +256,6 @@ describe("planImport", () => {
     );
     expect(() => planImport("smhi", { ...files, stations }, context)).toThrow(
       "its source id can't name a data file",
-    );
-  });
-});
-
-describe("nearbyRecords", () => {
-  // TICON places its SMHI record of Stockholm where Stillwell places the gauge.
-  const nearby = nearbyRecords("smhi", DATA_DIR);
-
-  test("finds this database's records at a position", () => {
-    expect(nearby(59.3242, 18.0817)).toContain("ticon/stockholm-2069-swe-smhi");
-  });
-
-  test("finds none a kilometer away, or with the coordinates swapped", () => {
-    expect(nearby(59.3342, 18.0817)).toEqual([]);
-    expect(nearby(18.0817, 59.3242)).toEqual([]);
-  });
-
-  test("leaves out the source's own records", () => {
-    expect(nearbyRecords("ticon", DATA_DIR)(59.3242, 18.0817)).not.toContain(
-      "ticon/stockholm-2069-swe-smhi",
     );
   });
 });

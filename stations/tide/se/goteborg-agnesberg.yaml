@@ -1,15 +1,37 @@
-# SMHI: https://www.smhi.se/kunskapsbanken/oceanografi/matningar-i-havet/stationslista-vattenstand
-name: Göteborg-Agnesberg
 sources:
+  - smhi/33095
   - ticon/goteborg_agnesberg-33095-swe-smhi
+  - ticon/goteborgagnesberg-got-swe-cmems
+redirect_from:
+  - /tides/se/goteborg-agnesberg-vaestra-goetaland/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/33095:
+      position: [57.7898, 12.0102]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 78
+        factors:
+          epoch: 0.645
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (0.188) > MLW (0.171)
+          - MHWS (0.342) < MHW (0.35)
+          - "Seasonal curve peak (0.111m) exceeds the principal tide M2+S2+K1+O1 (0.101m): the yearly swing exceeds the daily one"
     ticon/goteborg_agnesberg-33095-swe-smhi:
       position: [57.7889, 12.0076]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: smhi/33095
         seasonal_dominant: true
         score: 62
         factors:
@@ -23,3 +45,23 @@ computed:
           - MLWS (0.187) > MLW (0.17)
           - MHWS (0.343) < MHW (0.35)
           - "Seasonal curve peak (0.115m) exceeds the principal tide M2+S2+K1+O1 (0.100m): the yearly swing exceeds the daily one"
+    ticon/goteborgagnesberg-got-swe-cmems:
+      position: [57.7897, 12.01]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/33095
+        seasonal_dominant: true
+        score: 59
+        factors:
+          epoch: 0.671
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (0.187) > MLW (0.151)
+          - MHWS (0.343) < MHW (0.36)
+          - "Seasonal curve peak (0.129m) exceeds the principal tide M2+S2+K1+O1 (0.101m): the yearly swing exceeds the daily one"

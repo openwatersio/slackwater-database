@@ -1,17 +1,11 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import semver from "semver";
 import { parse } from "yaml";
 import type { StationData } from "@slackwater/database";
-import {
-  DATA_DIR,
-  distance,
-  MAX_DEDUP_DISTANCE,
-  normalize,
-  save,
-} from "@slackwater/stations";
+import { DATA_DIR, normalize, save } from "@slackwater/stations";
 import { storedConstituents } from "./constituents.ts";
 import { buildRecord } from "./record.ts";
 import { readSource, type ConstituentRow, type SourceFiles } from "./store.ts";
@@ -39,12 +33,6 @@ export interface ImportContext {
   nodeCorrections: string | undefined;
   /** The `@slackwater/engine` version the database builds with. */
   engine: string;
-  /** Whether `data/ticon/<id>.json` exists. */
-  hasTicon: (id: string) => boolean;
-  /** The ids of this database's records of other sources within the
-   *  farthest distance at which the quality evaluation can call two records
-   *  duplicates. */
-  nearby: (latitude: number, longitude: number) => string[];
 }
 
 export interface Outcome {
@@ -60,15 +48,11 @@ const key = (row: { id: string; version: string | null }) =>
   `${row.id} ${row.version}`;
 
 /**
- * What to do with each of a source's fit rows. A fit at a gauge this
- * database already holds a record of is held: which of the two ships is the
- * held-out verdict's to decide, and until it runs the fit isn't written,
- * since a record in `data/` would be ranked against the other by proximity
- * and quality score. The gauge has a record when Stillwell links the station
- * to a GESLA series TICON analyzed, or when any record lies within the
- * farthest distance at which the quality evaluation can call two records
- * duplicates. A record of the gauge that Stillwell doesn't link and that is
- * placed farther off than that isn't found.
+ * What to do with each of a source's fit rows. Every fit with constants
+ * becomes a record, whatever other records this database holds of the gauge:
+ * which record of a gauge ships is the quality evaluation's to decide. A fit
+ * waits only when its record can't say what the station asks of it, a chart
+ * datum or a credit.
  * Throws on anything the files shouldn't hold, so a bad row stops the
  * import, not one station.
  */
@@ -133,8 +117,6 @@ export function planImport(
         `${fit.id}: fitted with ${fit.engine}, and this database builds with ${context.engine}`,
       );
 
-    // Every fit's rows are read into a record before any is held, so a file
-    // the importer shouldn't see stops the run while its fits are all held.
     const fitKey = `${key(fit)} ${+fit.fitted}`;
     const datumRow = datums.get(fitKey);
     if (!datumRow) throw new Error(`${fit.id}: no row in fits/datums`);
@@ -160,24 +142,6 @@ export function planImport(
         `${fit.id}: its chart datum, ${station.chart_datum}, isn't among its datums`,
       );
 
-    const records = [
-      ...new Set([
-        ...(station.same_as ?? [])
-          .filter((s) => s.startsWith("gesla/"))
-          .map((s) => s.slice("gesla/".length))
-          .filter(context.hasTicon)
-          .map((s) => `ticon/${s}`),
-        ...context.nearby(record.latitude, record.longitude),
-      ]),
-    ].sort();
-    if (records.length) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: `the gauge has ${records.join(", ")}, and the held-out verdict decides which ships`,
-      });
-      continue;
-    }
     // `normalize` gives a record without a chart datum this database's own
     // choice, and the choice is Stillwell's, so the fit waits for it.
     if (station.chart_datum === null) {
@@ -218,42 +182,7 @@ export function importContext(source: string): ImportContext {
     sourceName: metadata.name,
     nodeCorrections: metadata.node_corrections,
     engine,
-    hasTicon: (id) =>
-      URL_SAFE.test(id) && existsSync(join(DATA_DIR, "ticon", `${id}.json`)),
-    nearby: nearbyRecords(source, DATA_DIR),
   };
-}
-
-/** Every record in `dataDir` outside `source`'s own directory, by distance. */
-export function nearbyRecords(
-  source: string,
-  dataDir: string,
-): ImportContext["nearby"] {
-  const records: { id: string; latitude: number; longitude: number }[] = [];
-  for (const dir of readdirSync(dataDir, { withFileTypes: true })) {
-    if (!dir.isDirectory() || dir.name === source) continue;
-    for (const file of readdirSync(join(dataDir, dir.name))) {
-      if (!file.endsWith(".json")) continue;
-      const { latitude, longitude } = JSON.parse(
-        readFileSync(join(dataDir, dir.name, file), "utf8"),
-      ) as { latitude: number; longitude: number };
-      records.push({
-        id: `${dir.name}/${file.slice(0, -".json".length)}`,
-        latitude,
-        longitude,
-      });
-    }
-  }
-  return (latitude, longitude) =>
-    records
-      .filter(
-        (r) =>
-          // A degree of latitude is 111 km, so this skips the far ones.
-          Math.abs(r.latitude - latitude) < 0.01 &&
-          distance(latitude, longitude, r.latitude, r.longitude) <=
-            MAX_DEDUP_DISTANCE,
-      )
-      .map((r) => r.id);
 }
 
 // Usage: npm run import -w sources/stillwell -- <source> [--dir <store copy>]

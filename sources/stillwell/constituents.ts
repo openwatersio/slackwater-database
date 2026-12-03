@@ -24,7 +24,7 @@ export function resolve(row: ConstituentRow): string {
     throw new Error(
       `${row.id}: @slackwater/engine has no definition for ${row.name}`,
     );
-  if (Math.abs(line.speed - row.speed) > SPEED_TOLERANCE)
+  if (!(Math.abs(line.speed - row.speed) <= SPEED_TOLERANCE))
     throw new Error(
       `${row.id}: ${row.name} was fitted at ${row.speed}°/h, and the engine's is ${line.speed}°/h`,
     );

@@ -1,5 +1,6 @@
 sources:
   - ticon/kungsvik-2130-swe-smhi
+  - smhi/2130
   - ticon/kungsvik-kun-swe-cmems
 redirect_from:
   - /tides/se/kungsvik-ostfold/
@@ -21,6 +22,22 @@ computed:
           coverage: 0
         issues:
           - MHWS (0.115) < MHW (0.119)
+    smhi/2130:
+      position: [58.9967, 11.1272]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: constituents
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - "Missing constituents for prediction: K1"
     ticon/kungsvik-kun-swe-cmems:
       position: [58.9967, 11.1272]
       coastline: unverifiable

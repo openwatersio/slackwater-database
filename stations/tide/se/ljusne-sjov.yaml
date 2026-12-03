@@ -1,8 +1,33 @@
 sources:
+  - smhi/35127
   - ticon/ljusne_sjov-35127-swe-smhi
+  - ticon/ljusnelotsstation-lju-swe-cmems
+redirect_from:
+  - /tides/se/ljusne-lotsstation/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/35127:
+      position: [61.2069, 17.1456]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.859
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.198) < MHW (0.201)
+          - MLWS (0.114) > MLW (0.083)
+          - MHWS (0.136) < MHW (0.201)
+          - Modeled tidal range 1.90cm < 2cm threshold
+          - "Seasonal curve peak (0.130m) exceeds the principal tide M2+S2+K1+O1 (0.023m): the yearly swing exceeds the daily one"
     ticon/ljusne_sjov-35127-swe-smhi:
       position: [61.2067, 17.1452]
       coastline: unverifiable
@@ -24,3 +49,24 @@ computed:
           - MHWS (0.136) < MHW (0.201)
           - Modeled tidal range 1.90cm < 2cm threshold
           - "Seasonal curve peak (0.137m) exceeds the principal tide M2+S2+K1+O1 (0.023m): the yearly swing exceeds the daily one"
+    ticon/ljusnelotsstation-lju-swe-cmems:
+      position: [61.206699, 17.145201]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.322
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.265) < MHW (0.269)
+          - MLWS (0.186) > MLW (0.154)
+          - MHWS (0.208) < MHW (0.269)
+          - Modeled tidal range 1.80cm < 2cm threshold
+          - "Seasonal curve peak (0.140m) exceeds the principal tide M2+S2+K1+O1 (0.023m): the yearly swing exceeds the daily one"

@@ -1,0 +1,146 @@
+{
+  "name": "Arkö",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 58.4831,
+  "longitude": 16.9637,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "2545",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2545.json",
+    "stillwell": {
+      "series": "smhi/2545",
+      "version": "cd39ae2f67bdeedb",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 89970,
+      "years": 11,
+      "inputs": "bf4f5db39994cdb4",
+      "held_out": {
+        "year": 2025,
+        "hours": 8690,
+        "rms_m": 0.02529924666454509,
+        "variance_explained": 0.21536948867602235,
+        "ratio": 0.9571083283629729
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (CC-BY-4.0); the record takes the more restrictive."
+  },
+  "disclaimers": "Harmonic constants fitted by Stillwell (Open Waters) from the Swedish Meteorological and Hydrological Institute's observed water levels (smhi/2545), 2014-01-01 to 2024-12-31, not constants the agency published. Scored against observations of 2025, which the fit did not see. Mean datums are reduced from observations of 2020-01-01 to 2025-12-31; astronomical extremes are predicted from the constants about the observed mean sea level.",
+  "datums": {
+    "HAT": 0.281,
+    "LAT": 0.014,
+    "MHWS": 0.15,
+    "MLWS": 0.126,
+    "MHHW": 0.195,
+    "MHW": 0.203,
+    "MSL": 0.138,
+    "MTL": 0.16,
+    "MLW": 0.117,
+    "MLLW": 0.107
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.021,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52592,
+    "inferred_hours": 16
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.06,
+      "phase": 260.34
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.065,
+      "phase": 242.91
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.005,
+      "phase": 80.75
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 47.23
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 357.77
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.008,
+      "phase": 77.21
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 0.93
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.003,
+      "phase": 114.54
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.008,
+      "phase": 133.35
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 217.25
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 123.23
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 344.09
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 112.1
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 197.38
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 349.87
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-01-01",
+    "end": "2025-12-31"
+  },
+  "epoch": {
+    "start": "2014-01-01",
+    "end": "2024-12-31"
+  }
+}

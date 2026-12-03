@@ -1,6 +1,6 @@
 # Fits from Stillwell
 
-[Stillwell](https://github.com/openwatersio/stillwell) holds originator water-level records and fits harmonic constants from them. It publishes every fit with its measurements and sets no threshold. This importer reads those fit files and no observations, decides which fits become records, and writes one record per gauge to `data/<source>/<source id>.json`. The fitting method is Stillwell's [Harmonic fits](https://github.com/openwatersio/stillwell/blob/main/docs/fits.md), and the plan for this side is [docs/plans/stillwell-constituents.md](../../docs/plans/stillwell-constituents.md).
+[Stillwell](https://github.com/openwatersio/stillwell) holds originator water-level records and fits harmonic constants from them. It publishes every fit with its measurements and sets no threshold. This importer reads those fit files and no observations, and writes one record per fit to `data/<source>/<source id>.json`. The fitting method is Stillwell's [Harmonic fits](https://github.com/openwatersio/stillwell/blob/main/docs/fits.md), and the plan for this side is [docs/plans/stillwell-constituents.md](../../docs/plans/stillwell-constituents.md).
 
 ```sh
 npm run import -w sources/stillwell -- smhi
@@ -27,12 +27,12 @@ The store refuses a request without a project's User-Agent, so `store.ts` sends 
 Each fit row ends as one of:
 
 - `unfitted`: Stillwell gives a reason and no constants.
-- `held`: the gauge already has a record here, either a TICON record of a GESLA series Stillwell links the station to, or any record within 500 m, the farthest at which the quality evaluation can call two records duplicates. Which of the two ships is for the held-out verdict to decide, and until the importer has it the fit isn't written. Every SMHI fit is held: each of its 64 gauges with constants has a TICON record. A fit is also held when its station's credit in Stillwell isn't the one `SOURCES` gives its source, since a record carries one credit line per source. And a fit is held when Stillwell gives its station no chart datum, which this database doesn't choose for it.
+- `held`: the record can't say what the station asks of it. Stillwell gives the station no chart datum, which this database doesn't choose for it, or the station's credit in Stillwell isn't the one `SOURCES` gives its source, since a record carries one credit line per source.
 - `saved`: a record in `data/<source>/`.
 
-A saved record goes through the [quality evaluation](../../docs/quality-evaluation.md) like any other. A gauge with no tide to speak of is written and then rejected by the tidal range gate, which judges the range its constants predict.
+Every other fit with constants is saved, whatever other records this database holds of the gauge. A saved record goes through the [quality evaluation](../../docs/quality-evaluation.md) like any other, and the evaluation decides which record of a gauge ships. A fit takes the top source score, since TICON's record of the gauge analyzes GESLA's copy of the same series, and the score's other factors, the length and age of the record, decide between the two. TICON's relay of an originator names the originator's station in its own id, which [sources/ticon/provenance.ts](../ticon/provenance.ts) declares. The evaluation ranks the fit against that relay as one gauge, and `npm run merge -w packages/stations` joins the fit to the relay's station, whose URL redirects when its name changes. Of SMHI's 64 fits with constants, 54 are saved and 43 are accepted, each leading a station that also holds TICON's records. 5 fail the tidal range gate, 5 lack one of M2, S2, K1 and O1, 1 loses to TICON (Varberg's, fitted from 1886 to 1890), and 10 are held for a chart datum.
 
-The import reads every fit's rows into a record before it holds any, and stops, without writing anything, on a file it shouldn't see: fits under more than one family of nodal corrections or a family the source's `metadata.yaml` doesn't declare, a fit from a newer `@slackwater/engine` than the database builds with, a kept constituent with no matching definition or no finite constants, a license with no mapping, a station without a name, position, country or source URL, a chart datum the record's datums don't hold, datums that aren't numbers or are predicted over another epoch than `DATUM_EPOCH`, an empty inventory, or two rows for one fit. It also stops if a file already in `data/<source>/` would no longer be written, since dropping a record retires a published station.
+The import stops, without writing anything, on a file it shouldn't see: fits under more than one family of nodal corrections or a family the source's `metadata.yaml` doesn't declare, a fit from a newer `@slackwater/engine` than the database builds with, a kept constituent with no matching definition or no finite constants, a license with no mapping, a station without a name, position, country or source URL, a chart datum the record's datums don't hold, datums that aren't numbers or are predicted over another epoch than `DATUM_EPOCH`, an empty inventory, or two rows for one fit. It also stops if a file already in `data/<source>/` would no longer be written, since dropping a record retires a published station.
 
 ## The record
 
@@ -44,7 +44,7 @@ The import reads every fit's rows into a record before it holds any, and stops, 
 
 ## Adding a source
 
-A source needs a `sources/<source>/metadata.yaml` with its `name`, credit and `node_corrections`, an entry in `PUBLISHED_PRECISION`, a mapping in `LICENSES` for every license its stations carry, and an entry in `SOURCES` with the credit its stations carry in Stillwell. `kartverket`, `jma` and `dmi` have data directories keyed by the agency's own codes, so fits for them can't be written under those names.
+The source must be the originator of its series: a fit takes the top source score because TICON's record analyzes a copy of that series, which isn't true of a fit of GESLA's or CMEMS's copy, and such a source needs a rule of its own in `scoreSource` first. A source needs a `sources/<source>/metadata.yaml` with its `name`, credit, `node_corrections` and `authoritative: false`, a rule in [sources/ticon/provenance.ts](../ticon/provenance.ts) for how TICON's relays of it name its stations, an entry in `PUBLISHED_PRECISION`, a mapping in `LICENSES` for every license its stations carry, and an entry in `SOURCES` with the credit its stations carry in Stillwell. `kartverket`, `jma` and `dmi` have data directories keyed by the agency's own codes, so fits for them can't be written under those names.
 
 ## Tests
 
@@ -52,7 +52,8 @@ A source needs a `sources/<source>/metadata.yaml` with its `name`, credit and `n
 
 ## Limits
 
-- The hold doesn't find a record of the gauge that Stillwell doesn't link the station to and that this database places more than 500 m away.
+- A fit is ranked against a TICON record of its gauge only where `provenance.ts` declares the link and the two lie within 10 km, or where the two lie within 500 m. Elsewhere both can be accepted until a person merges them.
+- A fit from a short record can lack the annual terms TICON's record has. Stockholm Frihamnen's 2-year fit leads its station without Sa or Ssa, and so without the seasonal label TICON's record carries.
 - The importer can't check a fit's `version` against its constants, since the digest is Stillwell's. A constituents file missing a row would give a record with a constituent short.
 - No test compares a record's predictions with an independent reference. Stillwell scores each fit on its held-out year and calibrates its method against NOAA's and Kartverket's constants; this importer checks that what it stores is what Stillwell published.
 - `harmonic_mean_range` is calculated when a fit is imported, and nothing recalculates it between imports.

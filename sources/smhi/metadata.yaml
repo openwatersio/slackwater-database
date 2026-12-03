@@ -2,7 +2,8 @@
 # fits of SMHI's observed sea levels, read by sources/stillwell.
 name: Swedish Meteorological and Hydrological Institute
 # Stillwell's analysis of SMHI's observations, not constants SMHI published,
-# so these records rank as relays do.
+# so these records don't win duplicates on authority. The quality score ranks
+# them against other records of a gauge.
 authoritative: false
 # SMHI's data is CC BY 4.0 and asks for credit. Stillwell's fits are CC BY
 # 4.0, Open Waters, over each station's own terms.
