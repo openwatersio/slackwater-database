@@ -109,6 +109,49 @@ describe("planImport", () => {
     });
   });
 
+  test("holds a fit whose station has no chart datum in Stillwell", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2104" ? { ...s, chart_datum: null } : s,
+    );
+    const outcomes = planImport("smhi", { ...files, stations }, context);
+    expect(outcomes[2]).toMatchObject({
+      status: "held",
+      reason: "Stillwell gives its station no chart datum",
+    });
+    expect(outcomes[2]!.record).toBeUndefined();
+  });
+
+  test("takes the chart datum Stillwell chose, not this database's for the country", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069" ? { ...s, chart_datum: "LAT" } : s,
+    );
+    const { record } = planImport("smhi", { ...files, stations }, context)[1]!;
+    expect(record!.chart_datum).toBe("LAT");
+  });
+
+  test("refuses a chart datum the record's datums don't hold", () => {
+    const withDatum = (chart_datum: string | undefined) => ({
+      ...files,
+      stations: files.stations.map((s) =>
+        s.id === "smhi/2069" ? { ...s, chart_datum } : s,
+      ) as typeof files.stations,
+    });
+    expect(() => planImport("smhi", withDatum("SKN"), context)).toThrow(
+      "smhi/2069: its chart datum, SKN, isn't among its datums",
+    );
+    // Stillwell predicts TLT, China's datum, for every fit, and a Swedish
+    // record doesn't keep it.
+    expect(
+      files.datums.find((d) => d.id === "smhi/2069")!.predicted,
+    ).toHaveProperty("TLT");
+    expect(() => planImport("smhi", withDatum("TLT"), context)).toThrow(
+      "smhi/2069: its chart datum, TLT, isn't among its datums",
+    );
+    expect(() => planImport("smhi", withDatum(undefined), context)).toThrow(
+      "stations.parquet has no chart_datum column",
+    );
+  });
+
   test("builds a record from a fit with no record at its gauge", () => {
     const { record } = planImport("smhi", files, context)[1]!;
     expect(validate({ id: "smhi/2069", ...record })).toBe(true);

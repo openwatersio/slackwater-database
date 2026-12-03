@@ -16,9 +16,9 @@ Three files per source, and the source's rows of `stations.parquet` ([store.ts](
 - `fits/<source>.parquet`: the window, the nodal corrections, the engine that fitted it and the held-out scores. A row with a `reason` has no constants.
 - `constituents/<source>.parquet`: every candidate of every fit, of which the importer stores the kept ones.
 - `fits/datums/<source>.parquet`: observed and predicted datums, as heights above the station's zero.
-- `stations.parquet`: name, position, country, license, commercial use, credit and the series Stillwell links to the same gauge.
+- `stations.parquet`: name, position, country, chart datum, license, commercial use, credit and the series Stillwell links to the same gauge.
 
-Data flows one way, from Stillwell to this database. The importer doesn't read `fits/references/`, which holds scores of this database's own records, or the `datums`, `datums_source`, `chart_datum`, `frame` and `tide_station` columns of `stations.parquet`, which hold this database's own values.
+Data flows one way, from Stillwell to this database. The importer doesn't read `fits/references/`, which holds scores of this database's own records, or the `datums`, `datums_source`, `frame` and `tide_station` columns of `stations.parquet`, which hold this database's own values. Which datum is a station's chart datum is Stillwell's choice, so the record takes `chart_datum` as Stillwell gives it.
 
 The store refuses a request without a project's User-Agent, so `store.ts` sends one.
 
@@ -27,12 +27,12 @@ The store refuses a request without a project's User-Agent, so `store.ts` sends 
 Each fit row ends as one of:
 
 - `unfitted`: Stillwell gives a reason and no constants.
-- `held`: the gauge already has a record here, either a TICON record of a GESLA series Stillwell links the station to, or any record within 500 m, the farthest at which the quality evaluation can call two records duplicates. Which of the two ships is for the held-out verdict to decide, and until the importer has it the fit isn't written. Every SMHI fit is held: each of its 64 gauges with constants has a TICON record. A fit is also held when its station's credit in Stillwell isn't the one `SOURCES` gives its source, since a record carries one credit line per source.
+- `held`: the gauge already has a record here, either a TICON record of a GESLA series Stillwell links the station to, or any record within 500 m, the farthest at which the quality evaluation can call two records duplicates. Which of the two ships is for the held-out verdict to decide, and until the importer has it the fit isn't written. Every SMHI fit is held: each of its 64 gauges with constants has a TICON record. A fit is also held when its station's credit in Stillwell isn't the one `SOURCES` gives its source, since a record carries one credit line per source. And a fit is held when Stillwell gives its station no chart datum, which this database doesn't choose for it.
 - `saved`: a record in `data/<source>/`.
 
 A saved record goes through the [quality evaluation](../../docs/quality-evaluation.md) like any other. A gauge with no tide to speak of is written and then rejected by the tidal range gate, which judges the range its constants predict.
 
-The import reads every fit's rows into a record before it holds any, and stops, without writing anything, on a file it shouldn't see: fits under more than one family of nodal corrections or a family the source's `metadata.yaml` doesn't declare, a fit from a newer `@slackwater/engine` than the database builds with, a kept constituent with no matching definition or no finite constants, a license with no mapping, a station without a name, position or source URL, datums that aren't numbers or are predicted over another epoch than `DATUM_EPOCH`, an empty inventory, or two rows for one fit. It also stops if a file already in `data/<source>/` would no longer be written, since dropping a record retires a published station.
+The import reads every fit's rows into a record before it holds any, and stops, without writing anything, on a file it shouldn't see: fits under more than one family of nodal corrections or a family the source's `metadata.yaml` doesn't declare, a fit from a newer `@slackwater/engine` than the database builds with, a kept constituent with no matching definition or no finite constants, a license with no mapping, a station without a name, position, country or source URL, a chart datum the record's datums don't hold, datums that aren't numbers or are predicted over another epoch than `DATUM_EPOCH`, an empty inventory, or two rows for one fit. It also stops if a file already in `data/<source>/` would no longer be written, since dropping a record retires a published station.
 
 ## The record
 

@@ -292,6 +292,11 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     ].join(" "),
     harmonic_constituents: input.constituents,
     ...datums,
+    // Which datum is the chart datum is Stillwell's choice. A station
+    // without one gets none here, and the importer holds its fit.
+    ...(station.chart_datum === null
+      ? {}
+      : { chart_datum: station.chart_datum }),
     ...(modeled === undefined ? {} : { harmonic_mean_range: modeled }),
     epoch: { start, end },
   };

@@ -113,6 +113,8 @@ export function planImport(
     ids.add(fit.id);
     const station = stations.get(fit.id);
     if (!station) throw new Error(`${fit.id}: no row in stations.parquet`);
+    if (station.chart_datum === undefined)
+      throw new Error(`${fit.id}: stations.parquet has no chart_datum column`);
     if (
       fit.id !== `${source}/${station.source_id}` ||
       !URL_SAFE.test(station.source_id) ||
@@ -148,6 +150,15 @@ export function planImport(
         constituents: stored,
       }),
     );
+    // Checked on the normalized record: `normalize` drops another country's
+    // national datums, and keeps a chart datum it is given.
+    if (
+      station.chart_datum !== null &&
+      !Object.hasOwn(record.datums ?? {}, station.chart_datum)
+    )
+      throw new Error(
+        `${fit.id}: its chart datum, ${station.chart_datum}, isn't among its datums`,
+      );
 
     const records = [
       ...new Set([
@@ -164,6 +175,16 @@ export function planImport(
         id: fit.id,
         status: "held",
         reason: `the gauge has ${records.join(", ")}, and the held-out verdict decides which ships`,
+      });
+      continue;
+    }
+    // `normalize` gives a record without a chart datum this database's own
+    // choice, and the choice is Stillwell's, so the fit waits for it.
+    if (station.chart_datum === null) {
+      outcomes.push({
+        id: fit.id,
+        status: "held",
+        reason: "Stillwell gives its station no chart datum",
       });
       continue;
     }

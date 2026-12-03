@@ -77,8 +77,8 @@ export interface DatumRow {
 }
 
 /** A station's row in `stations.parquet`, with only the columns the importer
- *  reads. `datums`, `datums_source` and `tide_station` hold this repo's own
- *  values, and are left out so nothing here is built from them. */
+ *  reads. `datums`, `datums_source`, `frame` and `tide_station` are left
+ *  out: the record's datums come from the fit's own row in `fits/datums/`. */
 export interface StationRow {
   id: string;
   source: string;
@@ -93,6 +93,8 @@ export interface StationRow {
   /** Series Stillwell links to the same gauge, such as `gesla/<id>`. */
   same_as: string[] | null;
   source_url: string | null;
+  /** The datum Stillwell chooses for the station's charts, by its country. */
+  chart_datum: string | null;
 }
 
 export interface SourceFiles {
@@ -115,6 +117,7 @@ const STATION_COLUMNS = [
   "attribution",
   "same_as",
   "source_url",
+  "chart_datum",
 ];
 
 /** A file's bytes: from `dir` when given, a copy of the store laid out as the
