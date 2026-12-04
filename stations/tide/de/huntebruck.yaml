@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/4960070
+  - ticon/huntebrck-4960070-deu-wsv
+redirect_from:
+  - /tides/de/huntebrck/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/4960070:
+      position: [53.200283, 8.447393]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/huntebrck-4960070-deu-wsv:
+      position: [53.201799, 8.448375]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4960070
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

@@ -1,13 +1,33 @@
 sources:
+  - pegelonline/9610010
   - ticon/flensburg-9610010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9610010:
+      position: [54.795057, 9.433018]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.215) < MHHW (5.22)
+          - MLWS (4.978) > MLW (4.92)
+          - MHWS (5.129) < MHW (5.189)
     ticon/flensburg-9610010-deu-wsv:
       position: [54.795049, 9.433011]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610010
         score: 81
         factors:
           epoch: 1
@@ -15,7 +35,7 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.002
+          coverage: 0
         issues:
           - MLWS (4.989) > MLW (4.941)
           - MHWS (5.133) < MHW (5.182)

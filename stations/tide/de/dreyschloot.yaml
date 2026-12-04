@@ -1,8 +1,22 @@
 sources:
+  - pegelonline/3880010
   - ticon/dreyschloot-3880010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/3880010:
+      position: [53.177994, 7.66914]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 89
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.273
     ticon/dreyschloot-3880010-deu-wsv:
       position: [53.179502, 7.669994]
       coastline: unverifiable
@@ -16,6 +30,6 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.273
+          coverage: 0.004
         issues:
           - "P1 amplitude (0.0120) exceeds K1 (0.0080): inconsistent with the gravitational tide"

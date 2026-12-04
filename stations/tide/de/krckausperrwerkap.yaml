@@ -1,5 +1,6 @@
 sources:
   - ticon/krckausperrwerkap-5970024-deu-wsv
+  - pegelonline/5970024
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -15,4 +16,21 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.001
+          coverage: 0
+    pegelonline/5970024:
+      position: [53.716141, 9.526337]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: ticon/krckausperrwerkap-5970024-deu-wsv
+        score: 72
+        factors:
+          epoch: 0.43
+          recency: 0.81
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (3.818) > MLW (3.758)

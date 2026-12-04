@@ -1,3 +1,8 @@
+import {
+  CHART_SURFACE_MAX_FROM_LAT,
+  FIT_DATUMS,
+} from "../../../sources/stillwell/record.ts";
+import { SOURCES } from "../../../sources/stillwell/import.ts";
 import { describe, test, expect } from "vitest";
 import { computeDatums } from "@slackwater/datums";
 import { isBaltic } from "@slackwater/datum-data";
@@ -220,6 +225,10 @@ describe("normalize — subordinate stations without datums", () => {
 //     is a theoretical datum that its fitted constituents don't reach.
 //
 // Listed so a NEW gross violation fails the build instead of joining the noise.
+/** A record read from Stillwell whose chart datum is an agency's surface. */
+const isAgencySurface = (s: { id: string; chart_datum: string }): boolean =>
+  Object.hasOwn(SOURCES, s.id.split("/")[0]!) && !FIT_DATUMS.has(s.chart_datum);
+
 const LAT_ABOVE_CHART_DATUM = new Set([
   // Kartverket publishes these LAT values 0.2–0.3 m above CD. Keep the
   // provider values visible until its datum convention is clarified.
@@ -304,6 +313,19 @@ describe("astronomical extremes across the database", () => {
     expect(inverted.map((s) => s.id)).toEqual([]);
   });
 
+  test("an agency's chart surface lies near the fit's LAT", () => {
+    const surfaces = references.filter(isAgencySurface);
+    expect(surfaces.length).toBeGreaterThan(0);
+    expect(
+      surfaces
+        .map((s) => ({
+          id: s.id,
+          gap: s.datums[s.chart_datum]! - s.datums["LAT"]!,
+        }))
+        .filter((s) => !(Math.abs(s.gap) <= CHART_SURFACE_MAX_FROM_LAT)),
+    ).toEqual([]);
+  });
+
   test("LAT above chart datum requires a known provider exception or rejected observed means", () => {
     const offenders = references
       .filter((s) => s.datums[s.chart_datum] !== undefined)
@@ -314,6 +336,13 @@ describe("astronomical extremes across the database", () => {
       }))
       .filter((s) => s.over > DATUM_ROUNDING_M)
       .filter((s) => !LAT_ABOVE_CHART_DATUM.has(s.id))
+      // An agency's fixed chart surface isn't a datum of the record's own
+      // constants, and the importer holds a fit whose surface is farther
+      // from its LAT than this (sources/stillwell).
+      .filter(
+        (s) =>
+          !(isAgencySurface(s.station) && s.over <= CHART_SURFACE_MAX_FROM_LAT),
+      )
       .filter(
         (s) => !(s.id.startsWith("linz/") && s.over <= LINZ_LAT_ABOVE_CD_M),
       )

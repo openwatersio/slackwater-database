@@ -1,0 +1,18 @@
+# Must match `source.name` on every record this source writes: Stillwell's
+# fits of the water levels PEGELONLINE serves, read by sources/stillwell.
+name: German Federal Waterways and Shipping Administration
+# Stillwell's analysis of the administration's observations, not constants an
+# agency published, so these records don't win duplicates on authority. The
+# quality score ranks them against other records of a gauge.
+authoritative: false
+# PEGELONLINE's data is under Data licence Germany, Zero, which asks for no
+# credit. Stillwell's fits are CC BY 4.0, Open Waters, over each station's own
+# terms. The Hamburg gauges are the port authority's, served through the
+# administration. SKN, the chart datum of most North Sea gauges, is the
+# surface BSH fixes for each gauge, which Stillwell carries with this credit.
+credit: "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE, https://www.pegelonline.wsv.de; Hamburg Port Authority, via WSV, https://www.kuestendaten.de; chart datum (SKN): Gezeitenvorausberechnungen ©, Bundesamt für Seeschifffahrt und Hydrographie (BSH), https://www.bsh.de; harmonic analysis by Stillwell, Open Waters, https://stillwell.openwaters.io"
+license: https://creativecommons.org/licenses/by/4.0/
+modifications: Harmonic constants and datums fitted by Stillwell from the water levels PEGELONLINE serves; amplitudes stored to 1 mm and phases to 0.01 degrees.
+# Stillwell fits with Schureman's nodal corrections (its docs/fits.md). The
+# importer refuses a fit row that names another family.
+node_corrections: schureman

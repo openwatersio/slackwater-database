@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/9430030
   - ticon/schillig-9430030-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9430030:
+      position: [53.699004, 8.047073]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/schillig-9430030-deu-wsv:
       position: [53.700578, 8.047995]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 68
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9430030
+        score: 66
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 0
           amplitude: 1
-          coverage: 0.149
+          coverage: 0.004

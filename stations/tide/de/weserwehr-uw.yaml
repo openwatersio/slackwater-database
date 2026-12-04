@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/4910040
+  - ticon/weserwehruw-4910040-deu-wsv
+redirect_from:
+  - /tides/de/weserwehruw/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/4910040:
+      position: [53.060246, 8.854803]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/weserwehruw-4910040-deu-wsv:
+      position: [53.061745, 8.855848]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4910040
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

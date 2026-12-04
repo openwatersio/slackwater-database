@@ -1,13 +1,29 @@
 sources:
+  - pegelonline/9510010
   - ticon/zehnerloch-9510010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9510010:
+      position: [53.955509, 8.65823]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/zehnerloch-9510010-deu-wsv:
       position: [53.95711, 8.659252]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9510010
         score: 81
         factors:
           epoch: 1
@@ -15,4 +31,4 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.042
+          coverage: 0.004

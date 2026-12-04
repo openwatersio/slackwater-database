@@ -1,22 +1,36 @@
-# PEGELONLINE: https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=4960040
-name: Reithörne
 sources:
+  - pegelonline/4960040
   - ticon/reithrne-4960040-deu-wsv
 redirect_from:
   - /tides/de/reithrne/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/4960040:
+      position: [53.161207, 8.322516]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/reithrne-4960040-deu-wsv:
       position: [53.162718, 8.323478]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4960040
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.076
+          coverage: 0.004

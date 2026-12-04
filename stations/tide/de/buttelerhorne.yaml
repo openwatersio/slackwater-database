@@ -1,22 +1,36 @@
-# PEGELONLINE: https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=4960060
-name: Buttelerhörne
 sources:
+  - pegelonline/4960060
   - ticon/buttelerhrne-4960060-deu-wsv
 redirect_from:
   - /tides/de/buttelerhrne/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/4960060:
+      position: [53.179899, 8.41261]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/buttelerhrne-4960060-deu-wsv:
       position: [53.181412, 8.413586]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4960060
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.052
+          coverage: 0.004

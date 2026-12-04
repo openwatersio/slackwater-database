@@ -1,20 +1,36 @@
 sources:
+  - pegelonline/5930070
   - ticon/altengamme-5930070-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5930070:
+      position: [53.430844, 10.29679]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
     ticon/altengamme-5930070-deu-wsv:
       position: [53.430842, 10.296788]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5930070
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.054
+          coverage: 0
         issues:
           - MHWS (7.607) < MHW (7.633)

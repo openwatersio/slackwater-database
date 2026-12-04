@@ -77,8 +77,9 @@ export interface DatumRow {
 }
 
 /** A station's row in `stations.parquet`, with only the columns the importer
- *  reads. `datums`, `datums_source`, `frame` and `tide_station` are left
- *  out: the record's datums come from the fit's own row in `<source>/datums.parquet`. */
+ *  reads. `frame` and `tide_station` are left out, and of `datums` the
+ *  importer takes one entry, the chart datum's: the record's tidal datums
+ *  come from the fit's own row in `<source>/datums.parquet`. */
 export interface StationRow {
   id: string;
   source: string;
@@ -93,8 +94,16 @@ export interface StationRow {
   /** Series Stillwell links to the same gauge, such as `gesla/<id>`. */
   same_as: string[] | null;
   source_url: string | null;
-  /** The datum Stillwell chooses for the station's charts, by its country. */
+  /** The datum Stillwell chooses for the station's charts. */
   chart_datum: string | null;
+  /** The zero the station's levels are on, such as `PNP`, a gauge zero. */
+  datum: string | null;
+  /** What to add to a level on `datum` to put it on each named datum, in
+   *  meters: the negative of that datum's height above the station's zero. */
+  datums: Record<string, number> | null;
+  /** Where each entry of `datums` came from: `source`, `computed` or
+   *  `slackwater-database`. */
+  datums_source: Record<string, string> | null;
 }
 
 export interface SourceFiles {
@@ -118,6 +127,9 @@ const STATION_COLUMNS = [
   "same_as",
   "source_url",
   "chart_datum",
+  "datum",
+  "datums",
+  "datums_source",
 ];
 
 /** A file's bytes: from `dir` when given, a copy of the store laid out as the

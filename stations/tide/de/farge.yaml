@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/4950020
   - ticon/farge-4950020-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/4950020:
+      position: [53.204709, 8.510193]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/farge-4950020-deu-wsv:
       position: [53.206225, 8.511185]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4950020
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.076
+          coverage: 0.004

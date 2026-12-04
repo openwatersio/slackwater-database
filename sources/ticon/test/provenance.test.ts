@@ -192,3 +192,9 @@ test("UHSLC declares JMA's two-character gauge codes", () => {
     }),
   ).toBeUndefined();
 });
+
+test("a TICON WSV relay names the PEGELONLINE gauge number", () => {
+  expect(declaredOriginator("ticon/papenburg-3790010-deu-wsv")).toBe(
+    "pegelonline/3790010",
+  );
+});

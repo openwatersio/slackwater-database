@@ -71,9 +71,16 @@ export async function measure(year: number) {
     );
     if (!reference.length) continue;
     published++;
-    const predicted = createTidePredictor(
-      station.harmonic_constituents,
-    ).getExtremesPrediction({
+    // Each record predicts under the corrections its constants were
+    // analyzed with: IHO's for TICON's, Schureman's for a Stillwell fit.
+    const latitude = station.node_corrections_latitude;
+    const predicted = createTidePredictor(station.harmonic_constituents, {
+      nodeCorrections: station.node_corrections,
+      ...(station.constituent_definitions
+        ? { definitions: station.constituent_definitions }
+        : {}),
+      ...(latitude !== undefined ? { latitude } : {}),
+    }).getExtremesPrediction({
       start: new Date(Date.UTC(year, 0, 1) - 86_400_000),
       end: new Date(Date.UTC(year + 1, 0, 1) + 86_400_000),
     });

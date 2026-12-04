@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/4960050
   - ticon/hollersiel-4960050-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/4960050:
+      position: [53.168144, 8.378497]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/hollersiel-4960050-deu-wsv:
       position: [53.169656, 8.379468]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4960050
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.052
+          coverage: 0.004

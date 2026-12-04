@@ -1,0 +1,38 @@
+sources:
+  - pegelonline/5970026
+  - ticon/grauerortreede-5970026-deu-wsv
+redirect_from:
+  - /tides/de/grauerortreede/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5970026:
+      position: [53.67915, 9.494796]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 69
+        factors:
+          epoch: 0.215
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (3.76) > MLW (3.725)
+    ticon/grauerortreede-5970026-deu-wsv:
+      position: [53.680707, 9.495942]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5970026
+        score: 66
+        factors:
+          epoch: 0.274
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

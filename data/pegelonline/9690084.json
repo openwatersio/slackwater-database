@@ -1,0 +1,116 @@
+{
+  "name": "Karnin",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.843665,
+  "longitude": 13.858494,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9690084",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9690084",
+    "stillwell": {
+      "series": "pegelonline/9690084",
+      "version": "c5a06196117440fa",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "91c88b24f7cf2a0b",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.037486029025614244,
+        "variance_explained": 0.021097299557589655,
+        "ratio": 0.991513560401775
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (DL-DE-ZERO-2.0); the record takes the more restrictive."
+  },
+  "disclaimers": "Harmonic constants fitted by Stillwell (Open Waters) from the German Federal Waterways and Shipping Administration's observed water levels (pegelonline/9690084), 2005-01-01 to 2023-12-31, not constants the agency published. Scored against observations of 2024, which the fit did not see. Mean datums are reduced from observations of 2006-01-01 to 2024-12-31; astronomical extremes are predicted from the constants about the observed mean sea level.",
+  "datums": {
+    "HAT": 5.204,
+    "LAT": 5.08,
+    "MHWS": 5.157,
+    "MLWS": 5.148,
+    "MHHW": 5.219,
+    "MHW": 5.214,
+    "MSL": 5.153,
+    "MTL": 5.131,
+    "MLW": 5.048,
+    "MLLW": 5.049
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.011,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.032,
+      "phase": 205.57
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.027,
+      "phase": 239.98
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.004,
+      "phase": 238.98
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 120.22
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 134.55
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 191.66
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 63.21
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.003,
+      "phase": 92.25
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 167.07
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

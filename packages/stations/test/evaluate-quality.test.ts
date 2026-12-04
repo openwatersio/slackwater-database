@@ -11,6 +11,7 @@ import {
   scoreRecency,
   scoreSource,
   tideConflict,
+  deduplicate,
   deduplicateByGauge,
 } from "../evaluate-quality.ts";
 import { exceeds, seasonalTerms } from "../filtering.ts";
@@ -532,6 +533,45 @@ test("a fit of the series a relay names is ranked against the relay by score", (
     );
     expect(results.get(relay.id)!.accepted).toBe(true);
   }
+});
+
+test("two fits of one source meet only at their own positions", () => {
+  const WSV = "German Federal Waterways and Shipping Administration";
+  const at = (latitude: number, s: Station) =>
+    ({ ...s, latitude, longitude: 7.89 }) as Station;
+  const fit = (latitude: number, id: string) =>
+    at(latitude, {
+      ...station(BASE, `pegelonline/${id}`),
+      source: { id, name: WSV, stillwell: {} },
+    } as unknown as Station);
+  // Helgoland's two harbor gauges are 520 m apart, and TICON places its
+  // record of the southern one 190 m toward the northern.
+  const north = fit(54.1789, "9510070");
+  const south = fit(54.1742, "9510075");
+  const relay = at(54.1759, station(BASE, "ticon/sued-9510075-deu-wsv"));
+  const run = (a: Station, b: Station, positions: Map<string, Station[]>) => {
+    const results = new Map(
+      [a, b].map((s, i) => [
+        s.id,
+        { id: s.id, accepted: true, score: 85 - i, issues: [] },
+      ]),
+    );
+    deduplicate(
+      [a.id, b.id],
+      new Map([a, b].map((s) => [s.id, s])),
+      results as any,
+      new Map(),
+      positions,
+    );
+    return results.get(b.id)!.accepted;
+  };
+  const pooled = new Map([[south.id, [south, relay]]]);
+  expect(run(north, south, pooled)).toBe(true);
+  // Their own positions still make two fits duplicates.
+  expect(run(north, fit(54.1787, "9510075"), new Map())).toBe(false);
+  // A record that isn't a fit still meets through a pooled position.
+  const other = at(54.1742, station(BASE, "ticon/sued-xyz-deu-cmems"));
+  expect(run(north, other, new Map([[other.id, [other, relay]]]))).toBe(false);
 });
 
 test("a relay with its own UHSLC metadata does not inherit a sibling operator", () => {

@@ -1,8 +1,32 @@
 sources:
+  - pegelonline/9690084
   - ticon/karnin-9690084-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9690084:
+      position: [53.843665, 13.858494]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.517
+        issues:
+          - MLW (5.048) < LAT (5.08)
+          - HAT (5.204) < MHHW (5.219)
+          - MLW (5.048) < MLLW (5.049)
+          - MLWS (5.148) > MLW (5.048)
+          - MHWS (5.157) < MHW (5.214)
+          - Modeled tidal range 1.10cm < 2cm threshold
+          - "Seasonal curve peak (0.059m) exceeds the principal tide M2+S2+K1+O1 (0.010m): the yearly swing exceeds the daily one"
     ticon/karnin-9690084-deu-wsv:
       position: [53.843664, 13.85849]
       coastline: unverifiable

@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/5980010
+  - ticon/bremervrdeuw-5980010-deu-wsv
+redirect_from:
+  - /tides/de/bremervrdeuw/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5980010:
+      position: [53.484121, 9.15478]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/bremervrdeuw-5980010-deu-wsv:
+      position: [53.485666, 9.155876]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5980010
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

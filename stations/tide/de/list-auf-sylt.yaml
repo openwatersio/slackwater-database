@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/9570070
+  - ticon/listaufsylt-9570070-deu-wsv
+redirect_from:
+  - /tides/de/listaufsylt/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/9570070:
+      position: [55.016544, 8.440409]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.001
+    ticon/listaufsylt-9570070-deu-wsv:
+      position: [55.018268, 8.441405]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9570070
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.003

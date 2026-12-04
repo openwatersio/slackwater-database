@@ -44,13 +44,29 @@ function modulus(a: number, b: number): number {
 // Build master constituent list
 // ---------------------------------------------------------------------------
 
+/** libtcd holds this many constituents across a whole TCD file. */
+export const TCD_MAX_CONSTITUENTS = 255;
+
 /**
  * Build the master constituent list from station data.
  * Returns constituents in the order defined by tide-predictor.
  * Throws on a name the engine doesn't know, which XTide couldn't predict.
+ *
+ * libtcd's table holds `limit` constituents for the whole file. Where the
+ * stations use more, the list keeps the ones with the largest amplitude at
+ * any station, so every line left out is smaller everywhere than every line
+ * kept is somewhere. A station's amplitude for a line left out isn't
+ * written, and its record says how many it lost. Tide amplitudes are in
+ * meters and current amplitudes in knots, and the ranking takes each as it
+ * is stored. `tcdConstituents` in packages/stations/tcd-limit.ts makes the
+ * same selection for `npm run validate`, which bounds what a station loses.
  */
-export function buildConstituentList(stations: StationData[]): string[] {
-  const usedConstituents = new Set<string>();
+export function buildConstituentList(
+  stations: StationData[],
+  limit = TCD_MAX_CONSTITUENTS,
+): string[] {
+  /** Each used constituent's largest amplitude at any station. */
+  const largest = new Map<string, number>();
   const unknown = new Set<string>();
 
   // Scan all reference stations to find which constituents are used
@@ -60,7 +76,11 @@ export function buildConstituentList(stations: StationData[]): string[] {
         const constituent = constituents[hc.name];
         if (!constituent) unknown.add(hc.name);
         // Zero-only terms change no prediction and waste libtcd's 255 constituent slots.
-        else if (hc.amplitude !== 0) usedConstituents.add(constituent.name);
+        else if (hc.amplitude !== 0)
+          largest.set(
+            constituent.name,
+            Math.max(largest.get(constituent.name) ?? 0, hc.amplitude),
+          );
       }
     }
   }
@@ -68,6 +88,13 @@ export function buildConstituentList(stations: StationData[]): string[] {
     throw new Error(
       `Constituents @slackwater/engine doesn't know: ${[...unknown].sort().join(", ")}`,
     );
+
+  const usedConstituents = new Set(
+    [...largest]
+      .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1))
+      .slice(0, limit)
+      .map(([name]) => name),
+  );
 
   // Return constituents in the order they're defined in tide-predictor
   const names: string[] = [];
@@ -442,6 +469,9 @@ ${NUM_YEARS}`);
     if (station.country) {
       lines.push(`# country: ${station.country}`);
     }
+    const leftOut = station.harmonic_constituents.filter(
+      (hc) => hc.amplitude !== 0 && !resolveConstituentName(hc.name, masterSet),
+    ).length;
     // Licensed stations carry their attribution, since the TCD has no field for it
     const notes = [
       station.disclaimers,
@@ -451,6 +481,9 @@ ${NUM_YEARS}`);
       station.datum_frame ? `Datum frame: ${station.datum_frame}.` : "",
       station.datum_coverage
         ? `Observed mean-datum coverage: ${station.datum_coverage.months} months; ${station.datum_coverage.observed_hours} measured hourly bins; ${station.datum_coverage.inferred_hours} model-assisted inferred hourly bins.`
+        : "",
+      leftOut > 0
+        ? `${leftOut} of this station's ${station.harmonic_constituents.length} constituents are left out, those smallest across all stations: a TCD file holds ${TCD_MAX_CONSTITUENTS} constituents for all its stations.`
         : "",
       station.license.type === "public domain" ? "" : station.attribution,
     ];

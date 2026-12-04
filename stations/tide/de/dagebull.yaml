@@ -1,0 +1,40 @@
+sources:
+  - pegelonline/9570040
+  - ticon/dagebll-9570040-deu-wsv
+redirect_from:
+  - /tides/de/dagebll/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/9570040:
+      position: [54.730507, 8.686973]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.001
+        issues:
+          - MLWS (3.496) > MLW (3.446)
+    ticon/dagebll-9570040-deu-wsv:
+      position: [54.732197, 8.688007]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9570040
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.003
+        issues:
+          - MLWS (3.513) > MLW (3.494)

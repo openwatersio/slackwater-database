@@ -1,17 +1,34 @@
-# PEGELONLINE: https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9610025
-name: Schleimünde SP
 sources:
+  - pegelonline/9610025
   - ticon/schleimndesp-9610025-deu-wsv
 redirect_from:
   - /tides/de/schleimndesp/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9610025:
+      position: [54.672736, 10.036689]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (4.99) > MLW (4.936)
+          - MHWS (5.116) < MHW (5.17)
     ticon/schleimndesp-9610025-deu-wsv:
       position: [54.672734, 10.036674]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610025
         score: 81
         factors:
           epoch: 1
@@ -19,7 +36,7 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.003
+          coverage: 0
         issues:
           - MLWS (4.998) > MLW (4.944)
           - MHWS (5.116) < MHW (5.169)
