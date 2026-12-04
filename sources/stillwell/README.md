@@ -13,12 +13,12 @@ A run takes one source from `SOURCES` in [import.ts](import.ts). `--dir` reads a
 
 Three files per source, and the source's rows of `stations.parquet` ([store.ts](store.ts)):
 
-- `fits/<source>.parquet`: the window, the nodal corrections, the engine that fitted it and the held-out scores. A row with a `reason` has no constants.
-- `constituents/<source>.parquet`: every candidate of every fit, of which the importer stores the kept ones.
-- `fits/datums/<source>.parquet`: observed and predicted datums, as heights above the station's zero.
+- `<source>/fits.parquet`: the window, the nodal corrections, the engine that fitted it and the held-out scores. A row with a `reason` has no constants.
+- `<source>/constituents.parquet`: every candidate of every fit, of which the importer stores the kept ones.
+- `<source>/datums.parquet`: observed and predicted datums, as heights above the station's zero.
 - `stations.parquet`: name, position, country, chart datum, license, commercial use, credit and the series Stillwell links to the same gauge.
 
-Data flows one way, from Stillwell to this database. The importer doesn't read `fits/references/`, which holds scores of this database's own records, or the `datums`, `datums_source`, `frame` and `tide_station` columns of `stations.parquet`, which hold this database's own values. Which datum is a station's chart datum is Stillwell's choice, so the record takes `chart_datum` as Stillwell gives it.
+Data flows one way, from Stillwell to this database. The importer doesn't read `<source>/references.parquet`, which holds scores of this database's own records, or the `datums`, `datums_source`, `frame` and `tide_station` columns of `stations.parquet`, which hold this database's own values. Which datum is a station's chart datum is Stillwell's choice, so the record takes `chart_datum` as Stillwell gives it.
 
 The store refuses a request without a project's User-Agent, so `store.ts` sends one.
 

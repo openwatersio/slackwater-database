@@ -119,7 +119,7 @@ export function planImport(
 
     const fitKey = `${key(fit)} ${+fit.fitted}`;
     const datumRow = datums.get(fitKey);
-    if (!datumRow) throw new Error(`${fit.id}: no row in fits/datums`);
+    if (!datumRow) throw new Error(`${fit.id}: no row in datums.parquet`);
     const stored = storedConstituents(source, constituents.get(key(fit)) ?? []);
     if (!stored.length) throw new Error(`${fit.id}: no kept constituents`);
     const record = normalize(

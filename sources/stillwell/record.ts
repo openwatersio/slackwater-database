@@ -119,7 +119,7 @@ type DatumFields = Pick<
 > & { notice: string };
 
 /**
- * A record's datums from its fit's row in `fits/datums/`, as heights above
+ * A record's datums from its fit's row in `<source>/datums.parquet`, as heights above
  * the station's zero. With observed datums the means are the observed ones,
  * and the astronomical extremes are the predicted ones moved onto the
  * observed mean sea level: the prediction stands on the fit's mean level,

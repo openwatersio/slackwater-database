@@ -230,7 +230,7 @@ describe("planImport", () => {
       ),
     ).toThrow("smhi/2069: no row in stations.parquet");
     expect(() => planImport("smhi", { ...files, datums: [] }, context)).toThrow(
-      "smhi/2069: no row in fits/datums",
+      "smhi/2069: no row in datums.parquet",
     );
   });
 

@@ -11,7 +11,7 @@ export const STORE_URL = "https://stillwell.openwaters.io/";
 export const USER_AGENT =
   "slackwater-database/1 (https://github.com/openwatersio/slackwater-database)";
 
-/** One row of `fits/<source>.parquet`: a station Stillwell tried to fit. A
+/** One row of `<source>/fits.parquet`: a station Stillwell tried to fit. A
  *  row with a `reason` has no constants, and its fit columns are null. */
 export interface FitRow {
   id: string;
@@ -36,7 +36,7 @@ export interface FitRow {
   inputs: string;
 }
 
-/** One row of `constituents/<source>.parquet`: a candidate of one fit. */
+/** One row of `<source>/constituents.parquet`: a candidate of one fit. */
 export interface ConstituentRow {
   id: string;
   version: string;
@@ -54,7 +54,7 @@ export interface ConstituentRow {
   phase_deg: number | null;
 }
 
-/** One row of `fits/datums/<source>.parquet`: the datums of one fit with
+/** One row of `<source>/datums.parquet`: the datums of one fit with
  *  constants, as heights above the station's zero in its current epoch. A
  *  row with a `reason` has no observed datums. */
 export interface DatumRow {
@@ -78,7 +78,7 @@ export interface DatumRow {
 
 /** A station's row in `stations.parquet`, with only the columns the importer
  *  reads. `datums`, `datums_source`, `frame` and `tide_station` are left
- *  out: the record's datums come from the fit's own row in `fits/datums/`. */
+ *  out: the record's datums come from the fit's own row in `<source>/datums.parquet`. */
 export interface StationRow {
   id: string;
   source: string;
@@ -152,7 +152,7 @@ async function rows<T>(
 }
 
 /** Stillwell's fit files for one source, and that source's stations.
- *  `fits/references/` isn't among them: it holds scores of this database's
+ *  `<source>/references.parquet` isn't among them: it holds scores of this database's
  *  own records, which nothing here is built from. */
 export async function readSource(
   source: string,
@@ -161,9 +161,9 @@ export async function readSource(
   if (!/^[a-z0-9_-]+$/.test(source))
     throw new Error(`not a Stillwell source: ${source}`);
   const [fits, constituents, datums, stations] = await Promise.all([
-    rows<FitRow>(`fits/${source}.parquet`, dir),
-    rows<ConstituentRow>(`constituents/${source}.parquet`, dir),
-    rows<DatumRow>(`fits/datums/${source}.parquet`, dir),
+    rows<FitRow>(`${source}/fits.parquet`, dir),
+    rows<ConstituentRow>(`${source}/constituents.parquet`, dir),
+    rows<DatumRow>(`${source}/datums.parquet`, dir),
     rows<StationRow>("stations.parquet", dir, STATION_COLUMNS),
   ]);
   return {
