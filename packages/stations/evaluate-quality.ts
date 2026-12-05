@@ -933,6 +933,9 @@ export function deduplicate(
       const idB = ranked[j]!;
       if (rejected.has(idB)) continue;
       const stationB = stationMap.get(idB)!;
+      // Which of its stations are one gauge is Stillwell's call, so two fits
+      // read from it are never duplicates by position.
+      if (isFit(stationA) && isFit(stationB)) continue;
 
       const own = distance(
         stationA.latitude,
@@ -954,15 +957,6 @@ export function deduplicate(
               distance(a.latitude, a.longitude, b.latitude, b.longitude),
             );
         if (dist === own) continue;
-        // Two fits of one source are two gauges its operator numbers
-        // apart, so only their own positions make them duplicates: a relay's
-        // position for one, placed 200 m off, doesn't bring it to the other.
-        if (
-          isFit(stationA) &&
-          isFit(stationB) &&
-          idA.split("/")[0] === idB.split("/")[0]
-        )
-          continue;
         if (!areDuplicates(stationA, stationB, dist, hasSubs)) continue;
         if (
           stationA.type === "reference" &&

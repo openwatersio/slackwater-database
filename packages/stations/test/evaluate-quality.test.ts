@@ -571,7 +571,7 @@ test("a fit is ranked by score against the relays Stillwell links to its gauge",
   expect([...alone.values()].every((r) => r.accepted)).toBe(true);
 });
 
-test("two fits of one source meet only at their own positions", () => {
+test("two fits read from Stillwell are never duplicates by position", () => {
   const WSV = "German Federal Waterways and Shipping Administration";
   const at = (latitude: number, s: Station) =>
     ({ ...s, latitude, longitude: 7.89 }) as Station;
@@ -603,8 +603,8 @@ test("two fits of one source meet only at their own positions", () => {
   };
   const pooled = new Map([[south.id, [south, relay]]]);
   expect(run(north, south, pooled)).toBe(true);
-  // Their own positions still make two fits duplicates.
-  expect(run(north, fit(54.1787, "9510075"), new Map())).toBe(false);
+  // Not even side by side: Stillwell numbers them as two stations.
+  expect(run(north, fit(54.1787, "9510075"), new Map())).toBe(true);
   // A record that isn't a fit still meets through a pooled position.
   const other = at(54.1742, station(BASE, "ticon/sued-xyz-deu-cmems"));
   expect(run(north, other, new Map([[other.id, [other, relay]]]))).toBe(false);
