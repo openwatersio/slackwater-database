@@ -8,9 +8,7 @@ export const TCD_MAX_CONSTITUENTS = 255;
  * squares of its amplitudes for the constituents left out, in the station's
  * unit (meters for a tide, knots for a current). `npm run validate` fails
  * past it, so leaving out lines a prediction would miss is a decision and
- * not a side effect of a new source. The bound is this database's own. The
- * most any station loses today is 0.018 m, at Papenburg on the Ems, 1% of
- * the same measure over all its constants.
+ * not a side effect of a new source. The bound is this database's own.
  */
 export const TCD_MAX_STATION_LOSS = 0.025;
 

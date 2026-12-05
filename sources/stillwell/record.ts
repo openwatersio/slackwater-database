@@ -141,7 +141,7 @@ const lastDay = (until: Date) => day(new Date(+until - 1));
 type DatumFields = Pick<
   PartialStationData,
   "datums" | "datums_source" | "datum_frame" | "datum_epoch" | "datum_coverage"
-> & { notice: string };
+>;
 
 /**
  * A record's datums from its fit's row in `<source>/datums.parquet`, as heights above
@@ -179,7 +179,6 @@ export function fitDatums(row: DatumRow): DatumFields {
       datums: { ...predicted },
       datums_source: "harmonic",
       datum_frame: "gauge",
-      notice: `Datums are predicted from the constants: ${row.reason}.`,
     };
   }
   const missing = OBSERVED_MEANS.filter((k) => !Number.isFinite(observed?.[k]));
@@ -218,7 +217,6 @@ export function fitDatums(row: DatumRow): DatumFields {
       observed_hours: row.observed_hours,
       inferred_hours: row.inferred_hours,
     },
-    notice: `Mean datums are reduced from observations of ${day(row.since)} to ${lastDay(row.until)}; astronomical extremes are predicted from the constants about the observed mean sea level.`,
   };
 }
 
@@ -333,7 +331,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   const inputs = (JSON.parse(fit.inputs) as { digest?: unknown }).digest;
   if (typeof inputs !== "string" || !inputs)
     throw new Error(`${fit.id}: its inputs have no digest`);
-  const { notice, ...datums } = fitDatums(input.datums);
+  const datums = fitDatums(input.datums);
   // A chart datum the fit's own set holds is the fit's. Any other is the
   // agency's surface, at the height Stillwell carries for the station.
   const chart = station.chart_datum;
@@ -391,16 +389,6 @@ export function buildRecord(input: RecordInputs): PartialStationData {
       stillwell: provenance,
     } as StationData["source"],
     license: fitLicense(station),
-    disclaimers: [
-      `Harmonic constants fitted by Stillwell (Open Waters) from the ${input.sourceName}'s observed water levels (${station.id}), ${start} to ${end}, not constants the agency published.`,
-      `Scored against observations of ${fit.held_out}, which the fit did not see.`,
-      notice,
-      ...(surface === undefined
-        ? []
-        : [
-            `The chart datum, ${chart}, is the agency's own surface at the height Stillwell gives for the gauge, not a datum of this fit.`,
-          ]),
-    ].join(" "),
     harmonic_constituents: input.constituents,
     ...datums,
     // Which datum is the chart datum is Stillwell's choice. A station

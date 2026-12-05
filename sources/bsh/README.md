@@ -33,9 +33,7 @@ CI does not run it, because it needs the network. Responses are cached under `tm
 
 ## Findings
 
-For 2026, 103 gauges match, 93 of them a fit Stillwell made from the gauge's own PEGELONLINE record and 10 a TICON record. Our stations predict earlier than BSH at 91 of them; the median bias is −6.3 minutes and the median scatter is 8.1 minutes. Coastal and island gauges are within a few minutes, such as Helgoland at −1.3 ± 3.6 minutes and Cuxhaven at 0.6 ± 4.7. Upper estuary gauges are worse, and mostly at low water: St. Pauli is −8.2 ± 9.6 minutes, and Herbrum on the Ems is −26.5 ± 23.2 with low waters 41 minutes early on average. At Herbrum, Papenburg and Elmshorn the fits predict more turning points than BSH lists, up to 9% more at Elmshorn, where shallow-water terms put a second low in a tide. These are differences from another prediction, not from observations.
-
-At the 86 gauges that moved from a TICON record to a fit, the median scatter in time fell from 15.2 to 7.4 minutes and in height from 0.14 to 0.09 m, with the time scatter smaller at 85 of them.
+Our stations predict earlier than BSH at most gauges. Coastal and island gauges agree within a few minutes. Upper estuary gauges are worse, mostly at low water, and at some of them a fit predicts more turning points than BSH lists, where shallow-water terms put a second low in a tide. These are differences from another prediction, not from observations. [validation.json](validation.json) holds each gauge's figures, and `--update` writes it.
 
 ## Terms
 
