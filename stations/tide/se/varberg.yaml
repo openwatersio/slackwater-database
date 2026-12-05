@@ -1,5 +1,6 @@
 sources:
   - ticon/varberg-2104-swe-smhi
+  - smhi/2104
   - ticon/varberg1-var-swe-cmems
 redirect_from:
   - /tides/se/varberg-halland/
@@ -24,6 +25,26 @@ computed:
           - MLWS (0.005) > MLW (-0.027)
           - MHWS (0.111) < MHW (0.115)
           - "Seasonal curve peak (0.123m) exceeds the principal tide M2+S2+K1+O1 (0.079m): the yearly swing exceeds the daily one"
+    smhi/2104:
+      position: [57.1, 12.2167]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: ticon/varberg-2104-swe-smhi
+        seasonal_dominant: true
+        score: 60
+        factors:
+          epoch: 0.268
+          recency: 0
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (0.084) > MLW (0.05)
+          - MHWS (0.19) < MHW (0.192)
+          - "Seasonal curve peak (0.108m) exceeds the principal tide M2+S2+K1+O1 (0.080m): the yearly swing exceeds the daily one"
     ticon/varberg1-var-swe-cmems:
       position: [57.099998, 12.2167]
       coastline: unverifiable

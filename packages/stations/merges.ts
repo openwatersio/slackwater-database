@@ -35,20 +35,15 @@ import {
   gaugeKey,
   isAuthoritative,
   m2Contradicts,
+  MAX_GAUGE_CODE_KM,
   MAX_PROVENANCE_KM,
 } from "./filtering.ts";
 import { toSlug } from "./routes.ts";
 import type { ResolvedStation } from "./metadata.ts";
 
 /** The farthest a relay may sit from the originator it declares. */
-export { MAX_PROVENANCE_KM };
-/**
- * The farthest apart two records sharing a gauge code merge without review.
- * UHSLC's letter suffixes mark a gauge that moved, usually within its harbor;
- * farther apart, one record's position is likely wrong (Port Stanley's sit
- * 105.7 km apart).
- */
-export const MAX_GAUGE_CODE_KM = 2;
+export { MAX_GAUGE_CODE_KM, MAX_PROVENANCE_KM };
+
 /**
  * The farthest a CMEMS record may sit from the record it copies. CMEMS
  * relays European agencies' gauges under a code cut from the place name, so

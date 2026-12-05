@@ -139,6 +139,92 @@
           "type": "string",
           "format": "uri",
           "description": "URL to this station's data or information in the source's website"
+        },
+        "stillwell": {
+          "type": "object",
+          "description": "For a fit read from Stillwell (sources/stillwell): which fit the record holds and how it scored. Kept in the data file only; the database doesn't carry it.",
+          "additionalProperties": false,
+          "required": [
+            "series",
+            "version",
+            "fitted",
+            "engine",
+            "node_corrections",
+            "hours",
+            "years",
+            "inputs",
+            "held_out"
+          ],
+          "properties": {
+            "series": {
+              "type": "string",
+              "description": "The Stillwell series the constants were fitted from, `<source>/<source id>`."
+            },
+            "version": {
+              "type": "string",
+              "description": "Stillwell's digest of the fit's window and kept constants. Re-reading this version gives the same constants."
+            },
+            "fitted": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When Stillwell ran the fit."
+            },
+            "engine": {
+              "type": "string",
+              "description": "The engine that fitted it, as `@slackwater/engine@<version>`."
+            },
+            "node_corrections": {
+              "enum": ["iho", "schureman", "foreman"],
+              "description": "The nodal corrections the constants were fitted with."
+            },
+            "hours": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hours of observations in the fit's window; `epoch` is the window."
+            },
+            "years": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Years the window spans."
+            },
+            "inputs": {
+              "type": "string",
+              "description": "Stillwell's digest of the year files, epochs and errata the fit read."
+            },
+            "held_out": {
+              "type": "object",
+              "description": "The year the fit didn't see, and how its predictions scored on it.",
+              "additionalProperties": false,
+              "required": [
+                "year",
+                "hours",
+                "rms_m",
+                "variance_explained",
+                "ratio"
+              ],
+              "properties": {
+                "year": {
+                  "type": "integer"
+                },
+                "hours": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rms_m": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Residual RMS in the tidal band, in metres."
+                },
+                "variance_explained": {
+                  "type": "number"
+                },
+                "ratio": {
+                  "type": ["number", "null"],
+                  "description": "`rms_m` over the same RMS on the fitted years."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -217,7 +303,7 @@
     "harmonic_mean_range": {
       "type": "number",
       "minimum": 0,
-      "description": "Modeled MHW minus MLW in metres for TICON records with observed datums. Used for prediction eligibility."
+      "description": "Modeled MHW minus MLW in metres for TICON records and Stillwell fits with observed datums. Used for prediction eligibility."
     },
     "datum_frame": {
       "type": "string",

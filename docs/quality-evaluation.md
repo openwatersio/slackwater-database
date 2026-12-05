@@ -16,16 +16,17 @@ This database collects tidal harmonic constants and datums for several thousand 
 
 ## Sources
 
-| Source                                    | Role                                                                                                                                                                                                            |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NOAA CO-OPS (United States)               | Authoritative. Reference stations with harmonic constants, and subordinate stations.                                                                                                                            |
-| Toitū Te Whenua LINZ (New Zealand)        | Authoritative. Reference stations.                                                                                                                                                                              |
-| Kartverket, Hydrographic Service (Norway) | Authoritative. Reference stations.                                                                                                                                                                              |
-| Japan Coast Guard JHOD (Japan)            | Authoritative. Reference stations.                                                                                                                                                                              |
-| Japan Meteorological Agency (Japan)       | Authoritative. Published harmonic constants; published tide-table CD reference.                                                                                                                                 |
-| Danish Meteorological Institute           | Fits of astronomical predictions. No gauge-authority claim; source priority 50 (confidence 0.495), an engineering ranking independent of TICON's DMI relay priority. No original observation epoch is inferred. |
-| TICON-4                                   | Relay. Constants computed from GESLA-4 sea-level records supplied by many agencies.                                                                                                                             |
-| Canadian Hydrographic Service             | Station identity only. No harmonic constants, so not evaluated.                                                                                                                                                 |
+| Source                                    | Role                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NOAA CO-OPS (United States)               | Authoritative. Reference stations with harmonic constants, and subordinate stations.                                                                                                                                                                                                   |
+| Toitū Te Whenua LINZ (New Zealand)        | Authoritative. Reference stations.                                                                                                                                                                                                                                                     |
+| Kartverket, Hydrographic Service (Norway) | Authoritative. Reference stations.                                                                                                                                                                                                                                                     |
+| Japan Coast Guard JHOD (Japan)            | Authoritative. Reference stations.                                                                                                                                                                                                                                                     |
+| Japan Meteorological Agency (Japan)       | Authoritative. Published harmonic constants; published tide-table CD reference.                                                                                                                                                                                                        |
+| Danish Meteorological Institute           | Fits of astronomical predictions. No gauge-authority claim; source priority 50 (confidence 0.495), an engineering ranking independent of TICON's DMI relay priority. No original observation epoch is inferred.                                                                        |
+| Fits read from Stillwell                  | Stillwell's fits of an originator's own observed series, read by [sources/stillwell](../sources/stillwell/README.md). Not the agency's published constants, so no authority; source priority 0 (confidence 1), since TICON's record of the gauge analyzes GESLA's copy of that series. |
+| TICON-4                                   | Relay. Constants computed from GESLA-4 sea-level records supplied by many agencies.                                                                                                                                                                                                    |
+| Canadian Hydrographic Service             | Station identity only. No harmonic constants, so not evaluated.                                                                                                                                                                                                                        |
 
 TICON-4 (Hart-Davis et al., 2025) analyzes the records in GESLA-4, which collects sea-level data from national and regional agencies (Haigh et al., 2023, describes the GESLA-3 compilation that version 4 extends). Each TICON record names the agency that supplied the data, and that agency matters to several of the checks below.
 
@@ -41,15 +42,15 @@ A reference station has its own harmonic constants. A subordinate (secondary) st
 
 These checks are pass or fail. A record that fails any of them is rejected and gets a score of 0. When a record fails more than one, the first failure in the order below is its `reason`, and every failure is listed in its `issues`.
 
-| Check                  | Rejects a record when                                        | Basis                    |
-| ---------------------- | ------------------------------------------------------------ | ------------------------ |
-| Position               | it sits at the (0°, 0°) placeholder                          | Engineering choice       |
-| Clock error            | its source's times are off by a measured amount              | Measured on this data    |
-| Datum consistency      | its datums contradict their definitions                      | NOAA and IHO definitions |
-| Tidal range            | its mean range is under 2 cm, modeled for observed TICON     | Engineering choice       |
-| Superseded relay       | it relays a gauge whose operator publishes its own constants | Editorial choice         |
-| Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1       | Equilibrium tide         |
-| Seasonal contamination | its annual term is five times that of comparable neighbors   | Seasonal cycle physics   |
+| Check                  | Rejects a record when                                                                                 | Basis                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------ |
+| Position               | it sits at the (0°, 0°) placeholder                                                                   | Engineering choice       |
+| Clock error            | its source's times are off by a measured amount                                                       | Measured on this data    |
+| Datum consistency      | its datums contradict their definitions                                                               | NOAA and IHO definitions |
+| Tidal range            | its mean range is under 2 cm, modeled for TICON records with observed datums and others that store it | Engineering choice       |
+| Superseded relay       | it relays a gauge whose operator publishes its own constants                                          | Editorial choice         |
+| Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1                                                | Equilibrium tide         |
+| Seasonal contamination | its annual term is five times that of comparable neighbors                                            | Seasonal cycle physics   |
 
 ### Position
 
@@ -101,7 +102,7 @@ NOAA’s published mean datums receive the observed-mean bound allowance even wh
 
 **Threshold.** A mean range under 2 cm. This is an engineering choice, twice the 10 mm accuracy that GLOSS asks of a tide gauge (IOC, 2002). The IHO treats a range under about 0.30 m as negligible for charting, which calls for mean sea level as the datum rather than for rejecting the record (IHO, M-3, Resolution 3/1919).
 
-For TICON records with observed datums, the gate uses `harmonic_mean_range`, the difference between modeled MHW and MLW over the fixed harmonic prediction period (`DATUM_EPOCH`). Both modeled levels are rounded to the millimetre before subtraction, so the range can differ from the unrounded result by up to 1 mm. Wind and other non-tidal effects can widen the observed range at weak-tide stations. The station still publishes its observed MHW and MLW. Older records without the cached range calculate it from their stored constituents.
+For TICON records with observed datums, and for [Stillwell's fits](../sources/stillwell/README.md) with them, the gate uses `harmonic_mean_range`, the difference between modeled MHW and MLW over the fixed harmonic prediction period (`DATUM_EPOCH`). Both modeled levels are rounded to the millimetre before subtraction, so the range can differ from the unrounded result by up to 1 mm. Wind and other non-tidal effects can widen the observed range at weak-tide stations. The station still publishes its observed MHW and MLW. Older TICON records without the cached range calculate it from their stored constituents. A Stillwell fit's range is calculated from its stored constants when it is imported.
 
 **Limitations.** In strongly diurnal water the great diurnal range (MHHW − MLLW) is the more natural measure, though the two converge there. A subordinate is judged on its reference station's range, so a subordinate with a small height ratio can pass on its reference's range. A large seasonal swing can coexist with a modeled tide above the floor. The seasonal label below measures that swing separately.
 
@@ -184,7 +185,7 @@ The score falls linearly from 1 for a record ending in 2026 to 0 for one ending 
 
 ### Source
 
-Authoritative agencies score 1. Each agency that supplies data to TICON is ranked, and the score falls with rank:
+Authoritative agencies score 1, and so does a fit Stillwell made of an originator's own series. Each agency that supplies data to TICON is ranked, and the score falls with rank:
 
 | Tier | Agencies                                                                                                                      | Score     |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------- | --------- |
@@ -236,6 +237,8 @@ Only records that pass every rejection check are compared. Two kinds of evidence
 TICON names each record by place, the supplying agency's station code, and country. When two TICON records share the place, the code (ignoring a letter that marks a record segment, as in 217 and 217a) and the country, they are the same gauge: a fast-delivery and a research-quality series, consecutive segments of one record, or one gauge relayed by two agencies. All such records are merged into one, however far apart their positions are, because older sources round positions to 0.1° and different providers survey different points. This rule is this project's own; TICON does not define a gauge identifier.
 
 **Limitations.** Merging at any distance trusts the identifier over the coordinates, and the two can disagree a lot. The three Port Stanley (Falkland Islands) records from UHSLC share an identifier, but the 1964–1974 segment is placed at 52.70° S and the other two at 51.75° S, about 105 km apart. One record is kept and the others are discarded without checking which position is right or whether the old segment was at a different site. A gauge moved and kept its code is treated as one gauge. Records of one gauge whose place names differ are not matched here and fall to the position rule.
+
+A fit read from Stillwell joins the gauge of a relay whose id names its series, as [sources/ticon/provenance.ts](../sources/ticon/provenance.ts) declares for each originator, wherever each places the gauge, when the two lie within 10 km and, beyond 2 km, their M2 amplitudes don't contradict, as the merge report joins them. The record that ranks first under [Choosing the record to keep](#choosing-the-record-to-keep) is kept, which between two reference stations is the better-scored: a long recent fit replaces TICON's record, and a short or century-old one leaves it in place. A fit isn't its operator's own record, so it doesn't supersede the relay outright.
 
 An accepted segment without its own UHSLC metadata follows a superseded sibling to the gauge’s operator, regardless of its distance from the operator or disagreement in M2. The quality result retains the disagreement as an issue. A segment with its own UHSLC metadata keeps its own declaration. Conflicting operator targets stop evaluation. This applies to every TICON gauge group with a superseded sibling, including LINZ and Kartverket matches, not just JMA.
 
@@ -319,33 +322,33 @@ npm run report:quality -w packages/stations
 
 ### Constants
 
-| Constant                              | Value                                                              | Used by                                             |
-| ------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
-| `NULL_ISLAND_RADIUS`                  | 0.05°                                                              | Position                                            |
-| `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                              | Low chart datums below LAT                          |
-| `MIN_TIDAL_RANGE`                     | 0.02 m                                                             | Tidal range                                         |
-| `SUPERSEDED_SOURCES`                  | `rws_hist`                                                         | Superseded relay                                    |
-| `ESSENTIAL_CONSTITUENTS`              | M2, S2, K1, O1                                                     | Essential constituents                              |
-| `SEASONAL_OUTLIER_MIN_SA`             | 0.5 m                                                              | Seasonal contamination                              |
-| `SEASONAL_OUTLIER_RADIUS`             | 25 km                                                              | Seasonal contamination                              |
-| `SEASONAL_OUTLIER_RATIO`              | 5                                                                  | Seasonal contamination                              |
-| `OBSERVED_BOUND_ALLOWANCE`            | 0.05 m                                                             | Cross-period observed means against harmonic bounds |
-| `AMPLITUDE_TOLERANCE`                 | 0.003 m                                                            | Every amplitude comparison                          |
-| `RESOLVED_P1`                         | 0.01 m                                                             | Essential constituents                              |
-| `MIN_AMPLITUDE_RATIO`                 | 0.9                                                                | Seasonal contamination, duplicates                  |
-| `PRINCIPAL_TIDAL_CONSTITUENTS`        | M2, S2, K1, O1                                                     | Seasonal label, amplitudes                          |
-| `SEASONAL_DOMINANCE_RATIO`            | 1                                                                  | Seasonal label                                      |
-| `WEIGHTS`                             | 20, 10, 20, 15, 20, 15                                             | Score                                               |
-| `SOURCE_PRIORITY`, `DEFAULT_PRIORITY` | 0–99 per TICON source suffix; DMI fits and unlisted sources use 50 | Source factor, as 1 − priority/99                   |
-| `MIN_DEDUP_DISTANCE`                  | 50 m                                                               | Duplicates                                          |
-| `FALLBACK_DEDUP_DISTANCE`             | 100 m                                                              | Duplicates                                          |
-| `MAX_DEDUP_DISTANCE`                  | 500 m                                                              | Duplicates                                          |
-| `MAX_OFFSET_HEIGHT_DELTA`             | 0.1                                                                | Duplicate subordinates                              |
-| `MAX_OFFSET_TIME_DELTA`               | 10 min                                                             | Duplicate subordinates                              |
-| `MAX_PROVENANCE_KM`                   | 10 km                                                              | Superseded relay, merge report                      |
-| `CLOCK_ERROR_SOURCES`                 | `hct`                                                              | Clock error                                         |
-| `jurisdiction` (in `metadata.yaml`)   | NOAA: US and its territories                                       | Choosing the record to keep                         |
-| `SAME_GAUGE_M2_DIFFERENCE`            | 0.15                                                               | Disagreeing duplicates                              |
+| Constant                              | Value                                                                                     | Used by                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `NULL_ISLAND_RADIUS`                  | 0.05°                                                                                     | Position                                                |
+| `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                                                     | Low chart datums below LAT                              |
+| `MIN_TIDAL_RANGE`                     | 0.02 m                                                                                    | Tidal range                                             |
+| `SUPERSEDED_SOURCES`                  | `rws_hist`                                                                                | Superseded relay                                        |
+| `ESSENTIAL_CONSTITUENTS`              | M2, S2, K1, O1                                                                            | Essential constituents                                  |
+| `SEASONAL_OUTLIER_MIN_SA`             | 0.5 m                                                                                     | Seasonal contamination                                  |
+| `SEASONAL_OUTLIER_RADIUS`             | 25 km                                                                                     | Seasonal contamination                                  |
+| `SEASONAL_OUTLIER_RATIO`              | 5                                                                                         | Seasonal contamination                                  |
+| `OBSERVED_BOUND_ALLOWANCE`            | 0.05 m                                                                                    | Cross-period observed means against harmonic bounds     |
+| `AMPLITUDE_TOLERANCE`                 | 0.003 m                                                                                   | Every amplitude comparison                              |
+| `RESOLVED_P1`                         | 0.01 m                                                                                    | Essential constituents                                  |
+| `MIN_AMPLITUDE_RATIO`                 | 0.9                                                                                       | Seasonal contamination, duplicates                      |
+| `PRINCIPAL_TIDAL_CONSTITUENTS`        | M2, S2, K1, O1                                                                            | Seasonal label, amplitudes                              |
+| `SEASONAL_DOMINANCE_RATIO`            | 1                                                                                         | Seasonal label                                          |
+| `WEIGHTS`                             | 20, 10, 20, 15, 20, 15                                                                    | Score                                                   |
+| `SOURCE_PRIORITY`, `DEFAULT_PRIORITY` | 0–99 per TICON source suffix; Stillwell's fits use 0, other fits and unlisted suffixes 50 | Source factor, as 1 − priority/99                       |
+| `MIN_DEDUP_DISTANCE`                  | 50 m                                                                                      | Duplicates                                              |
+| `FALLBACK_DEDUP_DISTANCE`             | 100 m                                                                                     | Duplicates                                              |
+| `MAX_DEDUP_DISTANCE`                  | 500 m                                                                                     | Duplicates                                              |
+| `MAX_OFFSET_HEIGHT_DELTA`             | 0.1                                                                                       | Duplicate subordinates                                  |
+| `MAX_OFFSET_TIME_DELTA`               | 10 min                                                                                    | Duplicate subordinates                                  |
+| `MAX_PROVENANCE_KM`                   | 10 km                                                                                     | Superseded relay, fit of a relay's series, merge report |
+| `CLOCK_ERROR_SOURCES`                 | `hct`                                                                                     | Clock error                                             |
+| `jurisdiction` (in `metadata.yaml`)   | NOAA: US and its territories                                                              | Choosing the record to keep                             |
+| `SAME_GAUGE_M2_DIFFERENCE`            | 0.15                                                                                      | Disagreeing duplicates                                  |
 
 The recency reference year, `RECENCY_YEAR`, is the UTC year of `DATUM_EPOCH.end`, 2026. Distances use the haversine formula on a sphere of radius 6371 km (Sinnott, 1984). Position precision is the smaller of the decimal-place counts of latitude and longitude. The quality factor matches the text "quality control issues" in a record's `disclaimers`, which the TICON import fills from TICON's `record_quality` field.
 

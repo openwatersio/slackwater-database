@@ -1,0 +1,46 @@
+sources:
+  - smhi/35112
+  - ticon/nynas_fiskehamn-35112-swe-smhi
+redirect_from:
+  - /tides/se/nynas-fiskehamn/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    smhi/35112:
+      position: [58.9006, 17.9536]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 71
+        factors:
+          epoch: 0.322
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (0.109) > MLW (0.098)
+          - MHWS (0.134) < MHW (0.179)
+          - "Seasonal curve peak (0.132m) exceeds the principal tide M2+S2+K1+O1 (0.024m): the yearly swing exceeds the daily one"
+    ticon/nynas_fiskehamn-35112-swe-smhi:
+      position: [58.9, 17.95]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/35112
+        seasonal_dominant: true
+        score: 70
+        factors:
+          epoch: 0.337
+          recency: 0.99
+          source: 0.919
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (0.108) > MLW (0.098)
+          - MHWS (0.134) < MHW (0.179)
+          - "Seasonal curve peak (0.128m) exceeds the principal tide M2+S2+K1+O1 (0.024m): the yearly swing exceeds the daily one"

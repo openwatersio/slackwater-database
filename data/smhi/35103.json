@@ -1,0 +1,105 @@
+{
+  "name": "Kalix-Karlsborg",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 65.7893,
+  "longitude": 23.3006,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "35103",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35103.json",
+    "stillwell": {
+      "series": "smhi/35103",
+      "version": "c3ceda6b19187f02",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 124541,
+      "years": 15,
+      "inputs": "a13d39a3e36457e1",
+      "held_out": {
+        "year": 2025,
+        "hours": 8657,
+        "rms_m": 0.055340468890719356,
+        "variance_explained": 0.0598870720852982,
+        "ratio": 0.9951965951945951
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (CC-BY-4.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 0.301,
+    "LAT": 0.023,
+    "MHWS": 0.159,
+    "MLWS": 0.155,
+    "MHHW": 0.292,
+    "MHW": 0.297,
+    "MSL": 0.157,
+    "MTL": 0.195,
+    "MLW": 0.092,
+    "MLLW": 0.089
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.025,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.114,
+      "phase": 234.85
+    },
+    {
+      "name": "Q1",
+      "amplitude": 0.002,
+      "phase": 269.76
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.008,
+      "phase": 255.97
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 291.51
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 124.11
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.011,
+      "phase": 286.41
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.002,
+      "phase": 136.48
+    }
+  ],
+  "datum_epoch": {
+    "start": "2024-12-01",
+    "end": "2025-11-30"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2024-12-31"
+  }
+}

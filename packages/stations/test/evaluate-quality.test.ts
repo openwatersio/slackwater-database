@@ -147,6 +147,19 @@ describe("checkTidalRange", () => {
     expect(checkTidalRange(s, new Map())).toBeNull();
   });
 
+  test("judges any record that stores a modeled range with observed datums on it", () => {
+    const s = station(BASE);
+    s.id = "smhi/2056";
+    s.datums_source = "observed";
+    s.datums = { MHW: 0.3, MLW: 0.1 };
+    s.harmonic_mean_range = 0.013;
+    expect(checkTidalRange(s, new Map())).toBe(
+      "Modeled tidal range 1.30cm < 2cm threshold",
+    );
+    s.datums_source = "harmonic";
+    expect(checkTidalRange(s, new Map())).toBeNull();
+  });
+
   test.each([
     [0.142, 0.122],
     [0.036, 0.016],
@@ -164,7 +177,7 @@ describe("checkTidalRange", () => {
   });
 });
 
-test("DMI prediction fits use a fixed source rank regardless of station ID spelling", () => {
+test("fits use a fixed source rank regardless of station ID spelling", () => {
   for (const id of ["25149", "future-dmi"])
     expect(
       scoreSource({
@@ -172,6 +185,13 @@ test("DMI prediction fits use a fixed source rank regardless of station ID spell
         source: { id, name: "Danish Meteorological Institute" },
       } as Station),
     ).toBe(0.495);
+  // `wsv` is a TICON provider suffix with a rank of its own.
+  expect(
+    scoreSource({
+      id: "dmi/gauge-wsv",
+      source: { id: "gauge-wsv", name: "Danish Meteorological Institute" },
+    } as Station),
+  ).toBe(0.495);
 });
 
 describe("exceeds", () => {
@@ -417,7 +437,10 @@ test("a superseded research-quality sibling keeps a conflicting fast-delivery re
     ...station({ ...BASE, M2: 0.8 }, "ticon/minamitorishima-049-jpn-uhslc_fd"),
     source: { id: "minamitorishima-049-jpn-uhslc_fd", name: "TICON-4" },
   } as Station;
-  const direct = station(BASE, "jma/MC");
+  const direct = {
+    ...station(BASE, "jma/MC"),
+    source: { id: "MC", name: "Japan Meteorological Agency" },
+  } as Station;
   const results = new Map([
     [
       rq.id,
@@ -445,6 +468,70 @@ test("a superseded research-quality sibling keeps a conflicting fast-delivery re
     redundant: direct.id,
   });
   expect(results.get(direct.id)!.accepted).toBe(true);
+});
+
+test("a fit of the series a relay names is ranked against the relay by score", () => {
+  const SMHI = "Swedish Meteorological and Hydrological Institute";
+  const at = (latitude: number, s: Station) =>
+    ({ ...s, latitude, longitude: 12.84 }) as Station;
+  // Stillwell and GESLA place Halmstad 600 m apart, beyond proximity.
+  const relay = at(56.6488, {
+    ...station(BASE, "ticon/halmstad_sjov-35115-swe-smhi"),
+    source: { id: "halmstad_sjov-35115-swe-smhi", name: "TICON-4" },
+  } as Station);
+  const fit = at(56.6542, {
+    ...station(BASE, "smhi/35115"),
+    source: { id: "35115", name: SMHI, stillwell: {} },
+  } as unknown as Station);
+  const rank = (fitScore: number, relayScore: number) => {
+    const results = new Map([
+      [
+        relay.id,
+        { id: relay.id, accepted: true, score: relayScore, issues: [] },
+      ],
+      [fit.id, { id: fit.id, accepted: true, score: fitScore, issues: [] }],
+    ]);
+    deduplicateByGauge(
+      [relay.id, fit.id],
+      new Map([relay, fit].map((s) => [s.id, s])),
+      results as any,
+      new Map(),
+    );
+    return results;
+  };
+  expect(rank(82, 70).get(relay.id)).toMatchObject({
+    accepted: false,
+    reason: "duplicate",
+    redundant: fit.id,
+  });
+  // A short or century-old fit scores below the relay and loses to it.
+  expect(rank(60, 79).get(fit.id)).toMatchObject({
+    accepted: false,
+    reason: "duplicate",
+    redundant: relay.id,
+  });
+  expect(scoreSource(fit)).toBe(1);
+  // Not one gauge: placed 15 km off, or 5 km off with twice the M2.
+  for (const other of [
+    at(56.79, fit),
+    at(56.7, {
+      ...fit,
+      ...station({ ...BASE, M2: 1 }, fit.id),
+      source: fit.source,
+    } as Station),
+  ]) {
+    const results = new Map([
+      [relay.id, { id: relay.id, accepted: true, score: 70, issues: [] }],
+      [other.id, { id: other.id, accepted: true, score: 82, issues: [] }],
+    ]);
+    deduplicateByGauge(
+      [relay.id, other.id],
+      new Map([relay, other].map((s) => [s.id, s])),
+      results as any,
+      new Map(),
+    );
+    expect(results.get(relay.id)!.accepted).toBe(true);
+  }
 });
 
 test("a relay with its own UHSLC metadata does not inherit a sibling operator", () => {

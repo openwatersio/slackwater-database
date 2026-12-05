@@ -1,0 +1,220 @@
+{
+  "name": "Skanör",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 55.4168,
+  "longitude": 12.8296,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "30488",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/30488.json",
+    "stillwell": {
+      "series": "smhi/30488",
+      "version": "3f9de53ff230728a",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166299,
+      "years": 19,
+      "inputs": "fea06c347f4bd452",
+      "held_out": {
+        "year": 2025,
+        "hours": 8690,
+        "rms_m": 0.08073423982544368,
+        "variance_explained": 0.12869327850533252,
+        "ratio": 0.9146760632729796
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (CC-BY-4.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 0.318,
+    "LAT": 0.024,
+    "MHWS": 0.225,
+    "MLWS": 0.131,
+    "MHHW": 0.309,
+    "MHW": 0.259,
+    "MSL": 0.178,
+    "MTL": 0.175,
+    "MLW": 0.092,
+    "MLLW": 0.039
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.076,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96409,
+    "inferred_hours": 23
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.058,
+      "phase": 216.96
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.025,
+      "phase": 230.02
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.015,
+      "phase": 125.67
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.006,
+      "phase": 142.25
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 16.94
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.018,
+      "phase": 135.31
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.003,
+      "phase": 23.57
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.007,
+      "phase": 158.07
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.002,
+      "phase": 193.57
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.033,
+      "phase": 184
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.001,
+      "phase": 288.66
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.002,
+      "phase": 218.85
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.014,
+      "phase": 177.39
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.004,
+      "phase": 153.88
+    },
+    {
+      "name": "MSN2",
+      "amplitude": 0.001,
+      "phase": 259.17
+    },
+    {
+      "name": "MO3",
+      "amplitude": 0.001,
+      "phase": 225.43
+    },
+    {
+      "name": "M3",
+      "amplitude": 0.002,
+      "phase": 283.94
+    },
+    {
+      "name": "SK3",
+      "amplitude": 0.001,
+      "phase": 197.83
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.001,
+      "phase": 315.52
+    },
+    {
+      "name": "M6",
+      "amplitude": 0.001,
+      "phase": 121.86
+    },
+    {
+      "name": "2MS6",
+      "amplitude": 0.001,
+      "phase": 199.37
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.002,
+      "phase": 276.55
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 357.79
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 97.3
+    },
+    {
+      "name": "NO3",
+      "amplitude": 0.001,
+      "phase": 194.47
+    },
+    {
+      "name": "3MS4",
+      "amplitude": 0.001,
+      "phase": 72.12
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.001,
+      "phase": 31.54
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.002,
+      "phase": 284.5
+    },
+    {
+      "name": "2MRS4",
+      "amplitude": 0.001,
+      "phase": 5.71
+    },
+    {
+      "name": "3M2S2",
+      "amplitude": 0.001,
+      "phase": 125.69
+    }
+  ],
+  "datum_epoch": {
+    "start": "2007-09-01",
+    "end": "2018-08-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  }
+}
