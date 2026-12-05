@@ -163,6 +163,9 @@ export function fitDatums(row: DatumRow): DatumFields {
     missing.length ||
     !row.since ||
     !row.until ||
+    row.months === null ||
+    row.observed_hours === null ||
+    row.inferred_hours === null ||
     ![row.months, row.observed_hours, row.inferred_hours].every(
       Number.isFinite,
     ) ||
