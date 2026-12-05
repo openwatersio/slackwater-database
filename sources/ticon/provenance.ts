@@ -173,6 +173,9 @@ export function originatorInId(ticonId: string): string | undefined {
   // record Stillwell fits from SMHI's own series.
   if (parts.at(-1) === "smhi" && parts.at(-2) === "swe")
     return `smhi/${parts.at(-3)}`;
+  // Its WSV relays carry the PEGELONLINE gauge number, likewise.
+  if (parts.at(-1) === "wsv" && parts.at(-2) === "deu")
+    return `pegelonline/${parts.at(-3)}`;
   return undefined;
 }
 

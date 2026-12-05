@@ -206,6 +206,7 @@ export const PUBLISHED_PRECISION: Record<
   // Stillwell's unrounded fits of SMHI's observations (sources/stillwell),
   // stored as mm and 0.01 degrees.
   smhi: { amplitude: 3, phase: 2 },
+  pegelonline: { amplitude: 3, phase: 2 },
 };
 
 /** Round constituents to the source's published precision. Phases stay as

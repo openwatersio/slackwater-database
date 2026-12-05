@@ -1,0 +1,235 @@
+{
+  "name": "NOK Kiel Aussen",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.364856,
+  "longitude": 10.144527,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5650068",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5650068",
+    "stillwell": {
+      "series": "pegelonline/5650068",
+      "version": "b4437b1ef3d3d248",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 72843,
+      "years": 8,
+      "inputs": "7b4a49f5c3402958",
+      "held_out": {
+        "year": 2024,
+        "hours": 8634,
+        "rms_m": 0.11259674250506765,
+        "variance_explained": 0.10138586759439805,
+        "ratio": 0.9453301035891601
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (DL-DE-ZERO-2.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 5.295,
+    "LAT": 4.986,
+    "MHWS": 5.211,
+    "MLWS": 5.086,
+    "MHHW": 5.292,
+    "MHW": 5.265,
+    "MSL": 5.148,
+    "MTL": 5.141,
+    "MLW": 5.017,
+    "MLLW": 4.989
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.112,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.042,
+      "phase": 163.4
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.019,
+      "phase": 108.93
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.009,
+      "phase": 241.42
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 155.61
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.021,
+      "phase": 206.68
+    },
+    {
+      "name": "eps2",
+      "amplitude": 0.002,
+      "phase": 232.14
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.002,
+      "phase": 22.8
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.012,
+      "phase": 276.15
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.014,
+      "phase": 56.63
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.006,
+      "phase": 95.24
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.05,
+      "phase": 109.46
+    },
+    {
+      "name": "MKS2",
+      "amplitude": 0.002,
+      "phase": 351.78
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.004,
+      "phase": 197.05
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.002,
+      "phase": 64.62
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.013,
+      "phase": 52.45
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.003,
+      "phase": 29.92
+    },
+    {
+      "name": "MSN2",
+      "amplitude": 0.001,
+      "phase": 147.72
+    },
+    {
+      "name": "MO3",
+      "amplitude": 0.001,
+      "phase": 123.21
+    },
+    {
+      "name": "SO3",
+      "amplitude": 0.001,
+      "phase": 235.25
+    },
+    {
+      "name": "MK3",
+      "amplitude": 0.001,
+      "phase": 295.65
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.002,
+      "phase": 192.13
+    },
+    {
+      "name": "MS4",
+      "amplitude": 0.001,
+      "phase": 342.36
+    },
+    {
+      "name": "2MS6",
+      "amplitude": 0.001,
+      "phase": 3.31
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.006,
+      "phase": 107.27
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.006,
+      "phase": 270.86
+    },
+    {
+      "name": "3MS4",
+      "amplitude": 0.001,
+      "phase": 291.99
+    },
+    {
+      "name": "MnuS2",
+      "amplitude": 0.002,
+      "phase": 227.19
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.004,
+      "phase": 269.54
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.005,
+      "phase": 208.84
+    },
+    {
+      "name": "3MN4",
+      "amplitude": 0.001,
+      "phase": 74.19
+    },
+    {
+      "name": "2MN2S2",
+      "amplitude": 0.001,
+      "phase": 300.79
+    },
+    {
+      "name": "3M(SK)2",
+      "amplitude": 0.002,
+      "phase": 8.2
+    },
+    {
+      "name": "3M2S2",
+      "amplitude": 0.003,
+      "phase": 336.03
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-06-01",
+    "end": "2024-05-31"
+  },
+  "epoch": {
+    "start": "2015-01-01",
+    "end": "2023-12-31"
+  }
+}

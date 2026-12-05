@@ -1,6 +1,11 @@
 import { DATUM_EPOCH } from "@slackwater/datums";
 import { describe, expect, test } from "vitest";
-import { fitDatums, fitLicense } from "../record.ts";
+import {
+  chartDatumHeight,
+  fitDatums,
+  fitLicense,
+  stationName,
+} from "../record.ts";
 import type { DatumRow } from "../store.ts";
 
 const predicted = {
@@ -141,5 +146,82 @@ describe("fitLicense", () => {
     expect(() => fitLicense({ ...station, commercial_use: false })).toThrow(
       "commercial_use is false under CC-BY-4.0",
     );
+  });
+});
+
+describe("fitLicense, under terms that ask nothing", () => {
+  test("takes Stillwell's own license over Data licence Germany, Zero", () => {
+    const license = fitLicense({
+      id: "pegelonline/1",
+      license: "DL-DE-ZERO-2.0",
+      commercial_use: true,
+    });
+    expect(license.type).toBe("cc-by-4.0");
+    expect(license.notes).toContain("DL-DE-ZERO-2.0");
+  });
+});
+
+describe("chartDatumHeight", () => {
+  const station = {
+    id: "pegelonline/1",
+    chart_datum: "SKN",
+    datum: "PNP",
+    datums: { NHN: -5.06, SKN: -2.77, MSL: -5.381 },
+    datums_source: { NHN: "source", SKN: "computed", MSL: "computed" },
+  };
+
+  test("is the negative of Stillwell's offset from the station's zero", () => {
+    expect(chartDatumHeight(station)).toBe(2.77);
+  });
+
+  test("is zero where the station's levels are on its chart datum", () => {
+    expect(chartDatumHeight({ ...station, datum: "SKN", datums: {} })).toBe(0);
+    expect(
+      Object.is(chartDatumHeight({ ...station, datums: { SKN: 0 } }), 0),
+    ).toBe(true);
+  });
+
+  test("is undefined where Stillwell carries no offset", () => {
+    expect(chartDatumHeight({ ...station, datums: { NHN: -5 } })).toBe(
+      undefined,
+    );
+    expect(chartDatumHeight({ ...station, datums: null })).toBe(undefined);
+    expect(chartDatumHeight({ ...station, chart_datum: null })).toBe(undefined);
+  });
+
+  test("refuses an offset Stillwell took from this database", () => {
+    expect(() =>
+      chartDatumHeight({
+        ...station,
+        datums_source: { SKN: "slackwater-database" },
+      }),
+    ).toThrow("its offset to SKN comes from slackwater-database");
+    expect(() => chartDatumHeight({ ...station, datums_source: null })).toThrow(
+      "its offset to SKN comes from nowhere Stillwell names",
+    );
+  });
+
+  test("refuses an offset that isn't a number", () => {
+    expect(() =>
+      chartDatumHeight({ ...station, datums: { SKN: NaN } }),
+    ).toThrow("its offset to SKN isn't a number");
+  });
+});
+
+describe("stationName", () => {
+  test("recases a name written in capitals and keeps gauge abbreviations", () => {
+    expect(stationName("PINNAU-SPERRWERK AP")).toBe("Pinnau-Sperrwerk AP");
+    expect(stationName("BRUNSBÜTTEL MPM")).toBe("Brunsbüttel MPM");
+    expect(stationName("HAMBURG ST. PAULI")).toBe("Hamburg St. Pauli");
+    expect(stationName("NOK KIEL AUSSEN")).toBe("NOK Kiel Aussen");
+    expect(stationName("LIST AUF SYLT")).toBe("List auf Sylt");
+    expect(stationName("BREMEN (WESER)")).toBe("Bremen (Weser)");
+    expect(stationName("ST.PAULI (AP)")).toBe("St.Pauli (AP)");
+    expect(stationName("GROßE STRAßE")).toBe("Große Straße");
+  });
+
+  test("leaves a cased name as the source wrote it", () => {
+    expect(stationName("Stockholm")).toBe("Stockholm");
+    expect(stationName("E4 bron Södertälje")).toBe("E4 bron Södertälje");
   });
 });

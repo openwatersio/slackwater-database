@@ -79,7 +79,7 @@ describe("planImport", () => {
     expect(outcomes[2]).toMatchObject({
       status: "held",
       reason:
-        "its credit, SMHI; Port of Varberg, isn't the one SOURCES gives smhi",
+        "its credit, SMHI; Port of Varberg, isn't one SOURCES lists for smhi",
     });
   });
 
@@ -101,6 +101,75 @@ describe("planImport", () => {
     );
     const { record } = planImport("smhi", { ...files, stations }, context)[1]!;
     expect(record!.chart_datum).toBe("LAT");
+  });
+
+  test("takes an agency's chart datum at the height Stillwell carries", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069"
+        ? {
+            ...s,
+            chart_datum: "SKN",
+            datums: { ...s.datums, SKN: 0.25 },
+            datums_source: { ...s.datums_source, SKN: "computed" },
+          }
+        : s,
+    );
+    const { record } = planImport("smhi", { ...files, stations }, context)[1]!;
+    expect(record!.chart_datum).toBe("SKN");
+    expect(record!.datums!["SKN"]).toBe(-0.25);
+    expect(validate({ id: "smhi/2069", ...record })).toBe(true);
+  });
+
+  test("holds a fit whose agency surface is far from its LAT", () => {
+    const withSurface = (offset: number) =>
+      planImport(
+        "smhi",
+        {
+          ...files,
+          stations: files.stations.map((s) =>
+            s.id === "smhi/2069"
+              ? {
+                  ...s,
+                  chart_datum: "SKN",
+                  datums: { SKN: offset },
+                  datums_source: { SKN: "source" },
+                }
+              : s,
+          ),
+        },
+        context,
+      )[1]!;
+    const lat = withSurface(0).record!.datums!["LAT"]!;
+    expect(withSurface(-(lat + 0.49)).status).toBe("saved");
+    expect(withSurface(-(lat + 1.98))).toEqual({
+      id: "smhi/2069",
+      status: "held",
+      reason: "its chart datum, SKN, is 1.98 m above the fit's LAT",
+    });
+    expect(withSurface(-(lat - 4.89)).reason).toBe(
+      "its chart datum, SKN, is 4.89 m below the fit's LAT",
+    );
+  });
+
+  test("holds a station without a chart datum before reading its datums", () => {
+    const outcomes = planImport(
+      "smhi",
+      {
+        ...files,
+        stations: files.stations.map((s) =>
+          s.id === "smhi/2069" ? { ...s, chart_datum: null } : s,
+        ),
+        datums: files.datums.map((d) =>
+          d.id === "smhi/2069" ? { ...d, predicted: null } : d,
+        ),
+      },
+      context,
+    );
+    expect(outcomes[1]).toEqual({
+      id: "smhi/2069",
+      status: "held",
+      reason: "Stillwell gives its station no chart datum",
+    });
   });
 
   test("refuses a chart datum the record's datums don't hold", () => {

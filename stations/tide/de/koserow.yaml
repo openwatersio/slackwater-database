@@ -1,10 +1,11 @@
 sources:
+  - pegelonline/9690093
   - ticon/koserow-9690093-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
-    ticon/koserow-9690093-deu-wsv:
-      position: [54.060377, 14.000819]
+    pegelonline/9690093:
+      position: [54.060378, 14.000823]
       coastline: unverifiable
       quality:
         accepted: true
@@ -12,11 +13,31 @@ computed:
         score: 85
         factors:
           epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (5.107) > MLW (5.032)
+          - MHWS (5.138) < MHW (5.207)
+          - "Seasonal curve peak (0.080m) exceeds the principal tide M2+S2+K1+O1 (0.035m): the yearly swing exceeds the daily one"
+    ticon/koserow-9690093-deu-wsv:
+      position: [54.060377, 14.000819]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9690093
+        seasonal_dominant: true
+        score: 81
+        factors:
+          epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.273
+          coverage: 0
         issues:
           - MLWS (5.112) > MLW (5.05)
           - MHWS (5.142) < MHW (5.2)

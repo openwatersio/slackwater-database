@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/9520060
+  - ticon/friedrichstadtstrassenbrcke-9520060-deu-wsv
+redirect_from:
+  - /tides/de/friedrichstadtstrassenbrcke/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/9520060:
+      position: [54.368469, 9.094603]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/friedrichstadtstrassenbrcke-9520060-deu-wsv:
+      position: [54.370116, 9.095699]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9520060
+        score: 66
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 0
+          amplitude: 1
+          coverage: 0.004

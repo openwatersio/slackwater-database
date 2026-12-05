@@ -25,6 +25,13 @@ export const LICENSES: Record<string, LicenseTerms> = {
     commercial_use: true,
     rank: 1,
   },
+  // Data licence Germany, Zero: no conditions, so Stillwell's own terms bind.
+  "DL-DE-ZERO-2.0": {
+    type: "dl-de-zero-2.0",
+    url: "https://www.govdata.de/dl-de/zero-2-0",
+    commercial_use: true,
+    rank: 0,
+  },
 };
 
 /** Stillwell's own data is CC BY 4.0, Open Waters, over each station's terms
@@ -108,6 +115,24 @@ const PREDICTED_ONLY = [
   "TLT",
 ];
 const OBSERVED_MEANS = ["MHHW", "MHW", "MSL", "MTL", "MLW", "MLLW"];
+
+/** The datums a fit's own row can give. A chart datum of any other name is
+ *  an agency's fixed surface. */
+export const FIT_DATUMS: ReadonlySet<string> = new Set([
+  ...PREDICTED_ONLY,
+  ...OBSERVED_MEANS,
+]);
+
+/**
+ * How far an agency's chart surface may sit from the fit's LAT, in meters,
+ * before the fit is held. A chart is drawn on a low-water surface, and
+ * PEGELONLINE's 98 fall into two groups: 88 within 0.39 m of the fit's LAT,
+ * the farthest Hamburg St. Pauli, and 10 from 0.52 m to 4.9 m away, where BSH
+ * gives NHN as SKN at an upriver gauge outside chart coverage or Stillwell
+ * carried the surface from a gauge across a weir. The bound is this
+ * database's own, set between the two groups.
+ */
+export const CHART_SURFACE_MAX_FROM_LAT = 0.5;
 
 const day = (date: Date) => date.toISOString().slice(0, 10);
 /** The last day of a period whose end is exclusive. */
@@ -195,6 +220,69 @@ export function fitDatums(row: DatumRow): DatumFields {
   };
 }
 
+/**
+ * The height of a station's chart datum above its zero, in meters, where the
+ * fit's own datums don't hold that datum: an agency's fixed surface, such as
+ * Germany's SKN, which no reduction of the series gives. Stillwell carries it
+ * in the station's `datums`, as the offset from the station's zero.
+ * Undefined when Stillwell gives none. An offset Stillwell took from this
+ * database is refused: the record would be built from the database's own
+ * value.
+ */
+export function chartDatumHeight(
+  station: Pick<
+    StationRow,
+    "id" | "chart_datum" | "datum" | "datums" | "datums_source"
+  >,
+): number | undefined {
+  const name = station.chart_datum;
+  if (name === null) return undefined;
+  if (station.datum === name) return 0;
+  const offset = station.datums?.[name];
+  if (offset === undefined || offset === null) return undefined;
+  if (typeof offset !== "number" || !Number.isFinite(offset))
+    throw new Error(`${station.id}: its offset to ${name} isn't a number`);
+  const origin = station.datums_source?.[name];
+  if (origin !== "source" && origin !== "computed")
+    throw new Error(
+      `${station.id}: its offset to ${name} comes from ${origin ?? "nowhere Stillwell names"}`,
+    );
+  // `+ 0` keeps a datum at the station's zero from being stored as -0.
+  return Number((-offset).toFixed(3)) + 0;
+}
+
+/** Abbreviations German gauge names carry, kept as written: outer and inner
+ *  gauges of a barrier (AP, BP), upstream and downstream of a lock or weir
+ *  (OP, UP, OW, UW), a bank (UF), a measuring pile (MPM), a barrier (SP), a
+ *  lighthouse (LT), the Kiel Canal (NOK), Bremerhaven and Wilhelmshaven. */
+const KEPT_UPPER = new Set(
+  "AP BP OP UP OW UW UF MPM SP LT NOK BHV WHV".split(" "),
+);
+
+/** German words a name writes in lowercase after its first word. */
+const KEPT_LOWER = new Set("AUF AM AN BEI IM IN DER VON ZU".split(" "));
+
+/**
+ * A station's name as the record carries it. A source that writes its names
+ * in capitals throughout, as PEGELONLINE does, gets each word capitalized
+ * and its gauge abbreviations kept, so the station catalog's cleanup reads
+ * "Pinnau-Sperrwerk AP" as a cased name with an acronym. Any other name is
+ * the source's own. The source's spelling stays: PEGELONLINE writes "SS" for
+ * "ß" in capitals, and "GROSSE" comes out "Grosse".
+ */
+export function stationName(name: string): string {
+  // "ß" has no capital of its own, so a name in capitals can still hold one.
+  if (/\p{Ll}/u.test(name.replaceAll("ß", ""))) return name;
+  let first = true;
+  return name.replace(/[\p{L}\p{N}]+/gu, (word) => {
+    const start = first;
+    first = false;
+    if (KEPT_UPPER.has(word)) return word;
+    if (!start && KEPT_LOWER.has(word)) return word.toLowerCase();
+    return word.charAt(0) + word.slice(1).toLowerCase();
+  });
+}
+
 export interface RecordInputs {
   /** The data directory and id prefix, Stillwell's source. */
   source: string;
@@ -244,6 +332,15 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   if (typeof inputs !== "string" || !inputs)
     throw new Error(`${fit.id}: its inputs have no digest`);
   const datums = fitDatums(input.datums);
+  // A chart datum the fit's own set holds is the fit's. Any other is the
+  // agency's surface, at the height Stillwell carries for the station.
+  const chart = station.chart_datum;
+  const surface =
+    chart !== null && !Object.hasOwn(datums.datums ?? {}, chart)
+      ? chartDatumHeight(station)
+      : undefined;
+  if (surface !== undefined)
+    datums.datums = { ...datums.datums, [chart!]: surface };
   // The tidal range gate judges the tide the stored constants make, so the
   // range comes from them as stored, not from Stillwell's unrounded ones.
   const modeled =
@@ -278,7 +375,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   const start = day(fit.since);
   const end = lastDay(fit.until);
   return {
-    name: station.name,
+    name: stationName(station.name),
     country: station.country_code,
     country_code: station.country_code,
     latitude: station.lat,

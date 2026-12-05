@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/5950010
   - ticon/over-5950010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5950010:
+      position: [53.428692, 10.10112]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
     ticon/over-5950010-deu-wsv:
       position: [53.428689, 10.101116]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 83
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5950010
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.129
+          coverage: 0

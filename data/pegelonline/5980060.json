@@ -1,0 +1,1250 @@
+{
+  "name": "Belum",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.822765,
+  "longitude": 9.037131,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5980060",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5980060",
+    "stillwell": {
+      "series": "pegelonline/5980060",
+      "version": "53891e7b0ab301d2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 164788,
+      "years": 19,
+      "inputs": "741c8f4184dcc9de",
+      "held_out": {
+        "year": 2024,
+        "hours": 8428,
+        "rms_m": 0.15876082365732472,
+        "variance_explained": 0.9709321308166,
+        "ratio": 1.0281536846351231
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (DL-DE-ZERO-2.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 7.06,
+    "LAT": 3.356,
+    "MHWS": 6.785,
+    "MLWS": 3.814,
+    "MHHW": 6.706,
+    "MHW": 6.561,
+    "MSL": 5.3,
+    "MTL": 5.226,
+    "MLW": 3.89,
+    "MLLW": 3.797
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 2.675,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52584,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.083,
+      "phase": 214.92
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.036,
+      "phase": 205.38
+    },
+    {
+      "name": "MSf",
+      "amplitude": 0.051,
+      "phase": 57.71
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.005,
+      "phase": 151.39
+    },
+    {
+      "name": "sigma1",
+      "amplitude": 0.002,
+      "phase": 59.08
+    },
+    {
+      "name": "Q1",
+      "amplitude": 0.027,
+      "phase": 207.97
+    },
+    {
+      "name": "rho1",
+      "amplitude": 0.006,
+      "phase": 224.65
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.087,
+      "phase": 269.31
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.028,
+      "phase": 62.55
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.013,
+      "phase": 59.23
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.069,
+      "phase": 63.59
+    },
+    {
+      "name": "J1",
+      "amplitude": 0.004,
+      "phase": 196.38
+    },
+    {
+      "name": "SO1",
+      "amplitude": 0.003,
+      "phase": 213.88
+    },
+    {
+      "name": "OO1",
+      "amplitude": 0.003,
+      "phase": 214.54
+    },
+    {
+      "name": "eps2",
+      "amplitude": 0.028,
+      "phase": 74.31
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.02,
+      "phase": 316.59
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.138,
+      "phase": 100.48
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.182,
+      "phase": 343.48
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.076,
+      "phase": 327.94
+    },
+    {
+      "name": "gamma2",
+      "amplitude": 0.005,
+      "phase": 340.09
+    },
+    {
+      "name": "M2",
+      "amplitude": 1.194,
+      "phase": 9.2
+    },
+    {
+      "name": "MKS2",
+      "amplitude": 0.015,
+      "phase": 171.4
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.045,
+      "phase": 24.19
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.016,
+      "phase": 71.74
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.292,
+      "phase": 79.47
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.006,
+      "phase": 75.74
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.087,
+      "phase": 78.59
+    },
+    {
+      "name": "MSN2",
+      "amplitude": 0.022,
+      "phase": 275.09
+    },
+    {
+      "name": "MO3",
+      "amplitude": 0.016,
+      "phase": 188.11
+    },
+    {
+      "name": "M3",
+      "amplitude": 0.004,
+      "phase": 217.24
+    },
+    {
+      "name": "SO3",
+      "amplitude": 0.007,
+      "phase": 272.99
+    },
+    {
+      "name": "MK3",
+      "amplitude": 0.01,
+      "phase": 332.84
+    },
+    {
+      "name": "SK3",
+      "amplitude": 0.004,
+      "phase": 51.27
+    },
+    {
+      "name": "MN4",
+      "amplitude": 0.041,
+      "phase": 251.24
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.12,
+      "phase": 273.79
+    },
+    {
+      "name": "SN4",
+      "amplitude": 0.008,
+      "phase": 29.99
+    },
+    {
+      "name": "MS4",
+      "amplitude": 0.071,
+      "phase": 341.25
+    },
+    {
+      "name": "MK4",
+      "amplitude": 0.022,
+      "phase": 339.66
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.006,
+      "phase": 102.22
+    },
+    {
+      "name": "SK4",
+      "amplitude": 0.004,
+      "phase": 91.98
+    },
+    {
+      "name": "2MK5",
+      "amplitude": 0.003,
+      "phase": 123.15
+    },
+    {
+      "name": "2MN6",
+      "amplitude": 0.034,
+      "phase": 87.54
+    },
+    {
+      "name": "M6",
+      "amplitude": 0.069,
+      "phase": 116.84
+    },
+    {
+      "name": "2MS6",
+      "amplitude": 0.066,
+      "phase": 185.02
+    },
+    {
+      "name": "2MK6",
+      "amplitude": 0.018,
+      "phase": 186.97
+    },
+    {
+      "name": "2SM6",
+      "amplitude": 0.01,
+      "phase": 279.17
+    },
+    {
+      "name": "MSK6",
+      "amplitude": 0.007,
+      "phase": 278.08
+    },
+    {
+      "name": "3MK7",
+      "amplitude": 0.005,
+      "phase": 59.13
+    },
+    {
+      "name": "M8",
+      "amplitude": 0.024,
+      "phase": 40.13
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.001,
+      "phase": 144.76
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.029,
+      "phase": 307.99
+    },
+    {
+      "name": "N4",
+      "amplitude": 0.008,
+      "phase": 224.59
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.023,
+      "phase": 313.54
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.028,
+      "phase": 78.52
+    },
+    {
+      "name": "3N2",
+      "amplitude": 0.003,
+      "phase": 23.02
+    },
+    {
+      "name": "2MO5",
+      "amplitude": 0.003,
+      "phase": 54.73
+    },
+    {
+      "name": "3MS8",
+      "amplitude": 0.035,
+      "phase": 98.27
+    },
+    {
+      "name": "NO3",
+      "amplitude": 0.006,
+      "phase": 145.48
+    },
+    {
+      "name": "3MS4",
+      "amplitude": 0.026,
+      "phase": 345.6
+    },
+    {
+      "name": "4MS10",
+      "amplitude": 0.015,
+      "phase": 323.25
+    },
+    {
+      "name": "3MN8",
+      "amplitude": 0.018,
+      "phase": 7.09
+    },
+    {
+      "name": "MSKO7",
+      "amplitude": 0.004,
+      "phase": 305.25
+    },
+    {
+      "name": "MSK5",
+      "amplitude": 0.001,
+      "phase": 225.57
+    },
+    {
+      "name": "2MP5",
+      "amplitude": 0.003,
+      "phase": 130.13
+    },
+    {
+      "name": "MSN6",
+      "amplitude": 0.011,
+      "phase": 191.37
+    },
+    {
+      "name": "2MSO7",
+      "amplitude": 0.006,
+      "phase": 359.01
+    },
+    {
+      "name": "OQ2",
+      "amplitude": 0.012,
+      "phase": 258.58
+    },
+    {
+      "name": "SKM2",
+      "amplitude": 0.016,
+      "phase": 303.38
+    },
+    {
+      "name": "2MSN8",
+      "amplitude": 0.012,
+      "phase": 86.53
+    },
+    {
+      "name": "2(MS)8",
+      "amplitude": 0.011,
+      "phase": 175.22
+    },
+    {
+      "name": "3MP5",
+      "amplitude": 0.002,
+      "phase": 222
+    },
+    {
+      "name": "2NM6",
+      "amplitude": 0.01,
+      "phase": 60.94
+    },
+    {
+      "name": "2MSL8",
+      "amplitude": 0.013,
+      "phase": 113.46
+    },
+    {
+      "name": "3MSN10",
+      "amplitude": 0.008,
+      "phase": 306.87
+    },
+    {
+      "name": "MNO5",
+      "amplitude": 0.002,
+      "phase": 16.18
+    },
+    {
+      "name": "3M2S10",
+      "amplitude": 0.008,
+      "phase": 37.94
+    },
+    {
+      "name": "5MS12",
+      "amplitude": 0.009,
+      "phase": 214.93
+    },
+    {
+      "name": "M10",
+      "amplitude": 0.007,
+      "phase": 277.99
+    },
+    {
+      "name": "4MN10",
+      "amplitude": 0.006,
+      "phase": 234.86
+    },
+    {
+      "name": "2MNO7",
+      "amplitude": 0.004,
+      "phase": 238.34
+    },
+    {
+      "name": "3MK8",
+      "amplitude": 0.009,
+      "phase": 104.78
+    },
+    {
+      "name": "2MSK8",
+      "amplitude": 0.007,
+      "phase": 177.14
+    },
+    {
+      "name": "3MSK9",
+      "amplitude": 0.002,
+      "phase": 27.11
+    },
+    {
+      "name": "4MSN12",
+      "amplitude": 0.007,
+      "phase": 189.64
+    },
+    {
+      "name": "4M2S12",
+      "amplitude": 0.006,
+      "phase": 281.57
+    },
+    {
+      "name": "3MSL10",
+      "amplitude": 0.008,
+      "phase": 332.67
+    },
+    {
+      "name": "2(MN)8",
+      "amplitude": 0.007,
+      "phase": 336.47
+    },
+    {
+      "name": "3KM5",
+      "amplitude": 0.001,
+      "phase": 215.28
+    },
+    {
+      "name": "4MK9",
+      "amplitude": 0.001,
+      "phase": 327.42
+    },
+    {
+      "name": "4MSK11",
+      "amplitude": 0.002,
+      "phase": 257.47
+    },
+    {
+      "name": "3ML8",
+      "amplitude": 0.005,
+      "phase": 46.95
+    },
+    {
+      "name": "6MSN12",
+      "amplitude": 0.005,
+      "phase": 41.51
+    },
+    {
+      "name": "OP2",
+      "amplitude": 0.016,
+      "phase": 342.43
+    },
+    {
+      "name": "3MNK9",
+      "amplitude": 0.001,
+      "phase": 301.87
+    },
+    {
+      "name": "2NMK7",
+      "amplitude": 0.001,
+      "phase": 6.06
+    },
+    {
+      "name": "M1C",
+      "amplitude": 0.009,
+      "phase": 233.44
+    },
+    {
+      "name": "NA2",
+      "amplitude": 0.004,
+      "phase": 278.28
+    },
+    {
+      "name": "4MS4",
+      "amplitude": 0.008,
+      "phase": 92.44
+    },
+    {
+      "name": "MA4",
+      "amplitude": 0.007,
+      "phase": 250.82
+    },
+    {
+      "name": "2MS5",
+      "amplitude": 0.001,
+      "phase": 237.32
+    },
+    {
+      "name": "NSK5",
+      "amplitude": 0.001,
+      "phase": 112.74
+    },
+    {
+      "name": "MA6",
+      "amplitude": 0.001,
+      "phase": 144.04
+    },
+    {
+      "name": "MA8",
+      "amplitude": 0.001,
+      "phase": 33.53
+    },
+    {
+      "name": "4MSN8",
+      "amplitude": 0.002,
+      "phase": 288.94
+    },
+    {
+      "name": "5MSN10",
+      "amplitude": 0.001,
+      "phase": 137.62
+    },
+    {
+      "name": "4M2SN10",
+      "amplitude": 0.002,
+      "phase": 235.42
+    },
+    {
+      "name": "4ML12",
+      "amplitude": 0.001,
+      "phase": 294.43
+    },
+    {
+      "name": "K3",
+      "amplitude": 0.001,
+      "phase": 34.58
+    },
+    {
+      "name": "NK3",
+      "amplitude": 0.002,
+      "phase": 333.44
+    },
+    {
+      "name": "Mnu4",
+      "amplitude": 0.017,
+      "phase": 217.97
+    },
+    {
+      "name": "KN4",
+      "amplitude": 0.004,
+      "phase": 331.79
+    },
+    {
+      "name": "MT4",
+      "amplitude": 0.006,
+      "phase": 299
+    },
+    {
+      "name": "MR4",
+      "amplitude": 0.002,
+      "phase": 288.58
+    },
+    {
+      "name": "M5",
+      "amplitude": 0.001,
+      "phase": 39.44
+    },
+    {
+      "name": "MnuS2",
+      "amplitude": 0.023,
+      "phase": 70.14
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.044,
+      "phase": 109.27
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.109,
+      "phase": 28.35
+    },
+    {
+      "name": "NKM2",
+      "amplitude": 0.004,
+      "phase": 144.13
+    },
+    {
+      "name": "MSnu2",
+      "amplitude": 0.004,
+      "phase": 74.85
+    },
+    {
+      "name": "2MQ3",
+      "amplitude": 0.002,
+      "phase": 101.01
+    },
+    {
+      "name": "NSO5",
+      "amplitude": 0.001,
+      "phase": 127.97
+    },
+    {
+      "name": "N6",
+      "amplitude": 0.002,
+      "phase": 32.46
+    },
+    {
+      "name": "2Mnu6",
+      "amplitude": 0.018,
+      "phase": 62.55
+    },
+    {
+      "name": "MTN6",
+      "amplitude": 0.001,
+      "phase": 156.57
+    },
+    {
+      "name": "MKN6",
+      "amplitude": 0.006,
+      "phase": 166.51
+    },
+    {
+      "name": "MKnu6",
+      "amplitude": 0.005,
+      "phase": 127.66
+    },
+    {
+      "name": "2MT6",
+      "amplitude": 0.006,
+      "phase": 169
+    },
+    {
+      "name": "2SN6",
+      "amplitude": 0.005,
+      "phase": 23.79
+    },
+    {
+      "name": "NSK6",
+      "amplitude": 0.002,
+      "phase": 358.4
+    },
+    {
+      "name": "2KM6",
+      "amplitude": 0.001,
+      "phase": 279.32
+    },
+    {
+      "name": "M7",
+      "amplitude": 0.001,
+      "phase": 327.57
+    },
+    {
+      "name": "2MNK4",
+      "amplitude": 0.004,
+      "phase": 334.67
+    },
+    {
+      "name": "3NM4",
+      "amplitude": 0.002,
+      "phase": 181.01
+    },
+    {
+      "name": "2MNS4",
+      "amplitude": 0.011,
+      "phase": 325.84
+    },
+    {
+      "name": "2MnuS4",
+      "amplitude": 0.007,
+      "phase": 307.88
+    },
+    {
+      "name": "3MK4",
+      "amplitude": 0.007,
+      "phase": 1.14
+    },
+    {
+      "name": "2MSK4",
+      "amplitude": 0.007,
+      "phase": 56.23
+    },
+    {
+      "name": "2MRS4",
+      "amplitude": 0.003,
+      "phase": 209.48
+    },
+    {
+      "name": "2MKS4",
+      "amplitude": 0.005,
+      "phase": 65.41
+    },
+    {
+      "name": "3MN4",
+      "amplitude": 0.018,
+      "phase": 98.64
+    },
+    {
+      "name": "2SMK4",
+      "amplitude": 0.002,
+      "phase": 119.51
+    },
+    {
+      "name": "2SNM4",
+      "amplitude": 0.003,
+      "phase": 195.08
+    },
+    {
+      "name": "2MSN4",
+      "amplitude": 0.013,
+      "phase": 168.61
+    },
+    {
+      "name": "2MKN4",
+      "amplitude": 0.003,
+      "phase": 159.3
+    },
+    {
+      "name": "3MQ5",
+      "amplitude": 0.001,
+      "phase": 319.71
+    },
+    {
+      "name": "MNSO7",
+      "amplitude": 0.002,
+      "phase": 339.31
+    },
+    {
+      "name": "2MNK7",
+      "amplitude": 0.003,
+      "phase": 31.82
+    },
+    {
+      "name": "3Mnu8",
+      "amplitude": 0.009,
+      "phase": 341.37
+    },
+    {
+      "name": "2MNK8",
+      "amplitude": 0.004,
+      "phase": 87.14
+    },
+    {
+      "name": "2(NS)8",
+      "amplitude": 0.001,
+      "phase": 272.91
+    },
+    {
+      "name": "3MT8",
+      "amplitude": 0.004,
+      "phase": 66.33
+    },
+    {
+      "name": "2SNM8",
+      "amplitude": 0.003,
+      "phase": 269.49
+    },
+    {
+      "name": "MSNK8",
+      "amplitude": 0.004,
+      "phase": 271.88
+    },
+    {
+      "name": "2MST8",
+      "amplitude": 0.002,
+      "phase": 164.74
+    },
+    {
+      "name": "2(MK)8",
+      "amplitude": 0.001,
+      "phase": 186.45
+    },
+    {
+      "name": "3SN8",
+      "amplitude": 0.001,
+      "phase": 32.89
+    },
+    {
+      "name": "2SKN8",
+      "amplitude": 0.002,
+      "phase": 18.43
+    },
+    {
+      "name": "3SM8",
+      "amplitude": 0.001,
+      "phase": 334.08
+    },
+    {
+      "name": "2SMK8",
+      "amplitude": 0.001,
+      "phase": 305.29
+    },
+    {
+      "name": "2MN2S2",
+      "amplitude": 0.009,
+      "phase": 185.97
+    },
+    {
+      "name": "3M(SK)2",
+      "amplitude": 0.019,
+      "phase": 217.27
+    },
+    {
+      "name": "3M2S2",
+      "amplitude": 0.034,
+      "phase": 213.51
+    },
+    {
+      "name": "3S2M2",
+      "amplitude": 0.006,
+      "phase": 195.29
+    },
+    {
+      "name": "2SK2M2",
+      "amplitude": 0.006,
+      "phase": 186.57
+    },
+    {
+      "name": "2(MN)K6",
+      "amplitude": 0.002,
+      "phase": 163.27
+    },
+    {
+      "name": "2(MN)S6",
+      "amplitude": 0.005,
+      "phase": 159.36
+    },
+    {
+      "name": "3MNK6",
+      "amplitude": 0.005,
+      "phase": 188.48
+    },
+    {
+      "name": "3MNS6",
+      "amplitude": 0.014,
+      "phase": 180.38
+    },
+    {
+      "name": "3MnuS6",
+      "amplitude": 0.009,
+      "phase": 159.5
+    },
+    {
+      "name": "4MK6",
+      "amplitude": 0.006,
+      "phase": 222.04
+    },
+    {
+      "name": "4MS6",
+      "amplitude": 0.023,
+      "phase": 202.29
+    },
+    {
+      "name": "2MSNK6",
+      "amplitude": 0.002,
+      "phase": 280.13
+    },
+    {
+      "name": "2MNKS6",
+      "amplitude": 0.003,
+      "phase": 256.69
+    },
+    {
+      "name": "3MSK6",
+      "amplitude": 0.008,
+      "phase": 279.76
+    },
+    {
+      "name": "3MKS6",
+      "amplitude": 0.008,
+      "phase": 277.14
+    },
+    {
+      "name": "4MN6",
+      "amplitude": 0.016,
+      "phase": 303.91
+    },
+    {
+      "name": "2(MS)K6",
+      "amplitude": 0.002,
+      "phase": 354.31
+    },
+    {
+      "name": "3MTN6",
+      "amplitude": 0.002,
+      "phase": 10.99
+    },
+    {
+      "name": "3MSN6",
+      "amplitude": 0.02,
+      "phase": 22.26
+    },
+    {
+      "name": "3MKN6",
+      "amplitude": 0.004,
+      "phase": 13.6
+    },
+    {
+      "name": "2MSTN6",
+      "amplitude": 0.001,
+      "phase": 126.35
+    },
+    {
+      "name": "2(MS)N6",
+      "amplitude": 0.003,
+      "phase": 120.31
+    },
+    {
+      "name": "2MSKN6",
+      "amplitude": 0.002,
+      "phase": 114.38
+    },
+    {
+      "name": "4MK7",
+      "amplitude": 0.005,
+      "phase": 277.7
+    },
+    {
+      "name": "3MNO9",
+      "amplitude": 0.002,
+      "phase": 146.91
+    },
+    {
+      "name": "3M2N10",
+      "amplitude": 0.003,
+      "phase": 198.32
+    },
+    {
+      "name": "4Mnu10",
+      "amplitude": 0.004,
+      "phase": 195.67
+    },
+    {
+      "name": "3MNK10",
+      "amplitude": 0.003,
+      "phase": 302.57
+    },
+    {
+      "name": "2(SN)M10",
+      "amplitude": 0.001,
+      "phase": 114.34
+    },
+    {
+      "name": "4MK10",
+      "amplitude": 0.003,
+      "phase": 339.36
+    },
+    {
+      "name": "2(MS)N10",
+      "amplitude": 0.002,
+      "phase": 87.73
+    },
+    {
+      "name": "2MNSK10",
+      "amplitude": 0.002,
+      "phase": 108.43
+    },
+    {
+      "name": "3MSK10",
+      "amplitude": 0.005,
+      "phase": 42.45
+    },
+    {
+      "name": "3SMN10",
+      "amplitude": 0.001,
+      "phase": 237.19
+    },
+    {
+      "name": "2SMKN10",
+      "amplitude": 0.001,
+      "phase": 214.22
+    },
+    {
+      "name": "3S2M10",
+      "amplitude": 0.001,
+      "phase": 147.26
+    },
+    {
+      "name": "2(MS)K10",
+      "amplitude": 0.001,
+      "phase": 149.47
+    },
+    {
+      "name": "3M2NS8",
+      "amplitude": 0.004,
+      "phase": 72.32
+    },
+    {
+      "name": "4MNS8",
+      "amplitude": 0.009,
+      "phase": 94.68
+    },
+    {
+      "name": "5MK8",
+      "amplitude": 0.002,
+      "phase": 155.99
+    },
+    {
+      "name": "5MS8",
+      "amplitude": 0.009,
+      "phase": 117.86
+    },
+    {
+      "name": "2(MN)KS8",
+      "amplitude": 0.001,
+      "phase": 145.51
+    },
+    {
+      "name": "3MSNK8",
+      "amplitude": 0.003,
+      "phase": 173.63
+    },
+    {
+      "name": "3MNKS8",
+      "amplitude": 0.003,
+      "phase": 166.3
+    },
+    {
+      "name": "4MSK8",
+      "amplitude": 0.005,
+      "phase": 192.18
+    },
+    {
+      "name": "4MKS8",
+      "amplitude": 0.005,
+      "phase": 190.28
+    },
+    {
+      "name": "3M2SK8",
+      "amplitude": 0.002,
+      "phase": 246.96
+    },
+    {
+      "name": "3(MN)12",
+      "amplitude": 0.001,
+      "phase": 49.46
+    },
+    {
+      "name": "4M2N12",
+      "amplitude": 0.002,
+      "phase": 90.91
+    },
+    {
+      "name": "5MN12",
+      "amplitude": 0.003,
+      "phase": 134.74
+    },
+    {
+      "name": "5Mnu12",
+      "amplitude": 0.002,
+      "phase": 90.07
+    },
+    {
+      "name": "M12",
+      "amplitude": 0.004,
+      "phase": 177.68
+    },
+    {
+      "name": "4MNK12",
+      "amplitude": 0.002,
+      "phase": 193.56
+    },
+    {
+      "name": "2(MSN)12",
+      "amplitude": 0.001,
+      "phase": 329.76
+    },
+    {
+      "name": "5MK12",
+      "amplitude": 0.001,
+      "phase": 244.2
+    },
+    {
+      "name": "3M2SN12",
+      "amplitude": 0.002,
+      "phase": 292.48
+    },
+    {
+      "name": "3MNKS12",
+      "amplitude": 0.002,
+      "phase": 275.57
+    },
+    {
+      "name": "4MSK12",
+      "amplitude": 0.003,
+      "phase": 287.33
+    },
+    {
+      "name": "3(MS)12",
+      "amplitude": 0.002,
+      "phase": 7.32
+    },
+    {
+      "name": "3M2SK12",
+      "amplitude": 0.002,
+      "phase": 12.35
+    },
+    {
+      "name": "5MKS6",
+      "amplitude": 0.004,
+      "phase": 309.8
+    },
+    {
+      "name": "5M2S6",
+      "amplitude": 0.007,
+      "phase": 300.7
+    },
+    {
+      "name": "5MNS10",
+      "amplitude": 0.005,
+      "phase": 313.45
+    },
+    {
+      "name": "6MS10",
+      "amplitude": 0.003,
+      "phase": 336.68
+    },
+    {
+      "name": "3M2NKS10",
+      "amplitude": 0.001,
+      "phase": 5.66
+    },
+    {
+      "name": "4MSNK10",
+      "amplitude": 0.002,
+      "phase": 42.57
+    },
+    {
+      "name": "5MSK10",
+      "amplitude": 0.003,
+      "phase": 57.81
+    },
+    {
+      "name": "5MKS10",
+      "amplitude": 0.002,
+      "phase": 49.07
+    },
+    {
+      "name": "5M2NS12",
+      "amplitude": 0.002,
+      "phase": 177.57
+    },
+    {
+      "name": "6MNS12",
+      "amplitude": 0.003,
+      "phase": 201.58
+    },
+    {
+      "name": "7MS12",
+      "amplitude": 0.001,
+      "phase": 225.8
+    },
+    {
+      "name": "4M2NKS12",
+      "amplitude": 0.001,
+      "phase": 248.23
+    },
+    {
+      "name": "5MSNK12",
+      "amplitude": 0.002,
+      "phase": 285.4
+    },
+    {
+      "name": "6MSK12",
+      "amplitude": 0.002,
+      "phase": 311.03
+    },
+    {
+      "name": "2SML8",
+      "amplitude": 0.004,
+      "phase": 195.58
+    },
+    {
+      "name": "MSKL8",
+      "amplitude": 0.002,
+      "phase": 197.2
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-02-01",
+    "end": "2012-01-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

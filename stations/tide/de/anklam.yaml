@@ -1,8 +1,31 @@
 sources:
+  - pegelonline/9660001
   - ticon/anklam-9660001-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9660001:
+      position: [53.862755, 13.704278]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.562
+        issues:
+          - MLW (5.082) < LAT (5.123)
+          - HAT (5.235) < MHHW (5.264)
+          - MLWS (5.187) > MLW (5.082)
+          - MHWS (5.193) < MHW (5.264)
+          - Modeled tidal range 0.80cm < 2cm threshold
+          - "Seasonal curve peak (0.056m) exceeds the principal tide M2+S2+K1+O1 (0.007m): the yearly swing exceeds the daily one"
     ticon/anklam-9660001-deu-wsv:
       position: [53.862754, 13.704277]
       coastline: unverifiable

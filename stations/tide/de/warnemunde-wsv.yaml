@@ -1,17 +1,34 @@
-# PEGELONLINE: https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9640015
-name: Warnemünde
 sources:
+  - pegelonline/9640015
   - ticon/warnemnde-9640015-deu-wsv
 redirect_from:
   - /tides/de/warnemnde/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9640015:
+      position: [54.169731, 12.103388]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (5.022) > MLW (4.982)
+          - MHWS (5.143) < MHW (5.178)
     ticon/warnemnde-9640015-deu-wsv:
       position: [54.169726, 12.103374]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9640015
         score: 81
         factors:
           epoch: 1

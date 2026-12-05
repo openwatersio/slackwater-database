@@ -904,6 +904,10 @@ function countSubordinates(
   return counts;
 }
 
+/** Whether a record is a fit read from Stillwell (sources/stillwell). */
+const isFit = (station: Station): boolean =>
+  Boolean((station.source as { stillwell?: unknown } | undefined)?.stillwell);
+
 /** Proximity deduplication. Records are taken best first (see `precedence`);
  *  each one still accepted absorbs every later record that duplicates it. A
  *  record that has lost never absorbs another, so the outcome does not depend
@@ -912,7 +916,7 @@ function countSubordinates(
  *  Two records are as close as any of the positions recorded for their
  *  gauges: the records of one TICON gauge can place it kilometers apart, and
  *  the one kept is not always the one beside a neighboring record. */
-function deduplicate(
+export function deduplicate(
   stationIds: string[],
   stationMap: Map<string, Station>,
   resultsMap: Map<string, QualityResult>,
@@ -955,6 +959,15 @@ function deduplicate(
               distance(a.latitude, a.longitude, b.latitude, b.longitude),
             );
         if (dist === own) continue;
+        // Two fits of one source are two gauges its operator numbers
+        // apart, so only their own positions make them duplicates: a relay's
+        // position for one, placed 200 m off, doesn't bring it to the other.
+        if (
+          isFit(stationA) &&
+          isFit(stationB) &&
+          idA.split("/")[0] === idB.split("/")[0]
+        )
+          continue;
         if (!areDuplicates(stationA, stationB, dist, hasSubs)) continue;
         if (
           stationA.type === "reference" &&

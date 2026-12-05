@@ -1,0 +1,165 @@
+{
+  "name": "Karlshagen",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.10786,
+  "longitude": 13.807622,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9690085",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9690085",
+    "stillwell": {
+      "series": "pegelonline/9690085",
+      "version": "40e1c141299da3a6",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166485,
+      "years": 19,
+      "inputs": "67183d47ce59fce0",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.051637052715395995,
+        "variance_explained": 0.03196009462575111,
+        "ratio": 0.9731147289120858
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (DL-DE-ZERO-2.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 5.198,
+    "LAT": 5.031,
+    "MHWS": 5.133,
+    "MLWS": 5.113,
+    "MHHW": 5.205,
+    "MHW": 5.203,
+    "MSL": 5.123,
+    "MTL": 5.12,
+    "MLW": 5.038,
+    "MLLW": 5.037
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.021,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.045,
+      "phase": 194.85
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.029,
+      "phase": 232.92
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.009,
+      "phase": 162.7
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 40.65
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.005,
+      "phase": 166.17
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.001,
+      "phase": 284.9
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.002,
+      "phase": 144.7
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.002,
+      "phase": 285.54
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.001,
+      "phase": 315.64
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.008,
+      "phase": 321.05
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 276.1
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 289.78
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 53.08
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 270.9
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.001,
+      "phase": 8.98
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 340.32
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 136.6
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.001,
+      "phase": 142.27
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 68.77
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

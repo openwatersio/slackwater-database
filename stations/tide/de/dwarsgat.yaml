@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/9460020
   - ticon/dwarsgat-9460020-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9460020:
+      position: [53.718636, 8.307616]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/dwarsgat-9460020-deu-wsv:
       position: [53.720212, 8.308579]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 84
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9460020
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.237
+          coverage: 0.004

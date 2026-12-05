@@ -1,13 +1,35 @@
 sources:
+  - pegelonline/9650043
   - ticon/stralsund-9650043-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9650043:
+      position: [54.305682, 13.119015]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.205) < MHHW (5.206)
+          - MLWS (5.089) > MLW (5.011)
+          - MHWS (5.122) < MHW (5.199)
+          - "Seasonal curve peak (0.074m) exceeds the principal tide M2+S2+K1+O1 (0.043m): the yearly swing exceeds the daily one"
     ticon/stralsund-9650043-deu-wsv:
       position: [54.305676, 13.11901]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9650043
         seasonal_dominant: true
         score: 81
         factors:
@@ -16,7 +38,7 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.034
+          coverage: 0
         issues:
           - MLWS (5.094) > MLW (5.022)
           - MHWS (5.126) < MHW (5.198)

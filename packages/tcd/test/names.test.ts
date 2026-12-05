@@ -7,6 +7,7 @@ import {
   generateHarmonicsTxt,
   noteLines,
 } from "../build.ts";
+import { tcdConstituents } from "../../stations/tcd-limit.ts";
 
 const { accepted: stations } = await loadStations();
 
@@ -105,5 +106,50 @@ test("a constituent the engine doesn't know fails the build, even at zero amplit
   });
   expect(() => buildConstituentList([s])).toThrow(
     "Constituents @slackwater/engine doesn't know: NOTALINE",
+  );
+});
+
+test("past the limit, the list keeps the lines with the largest amplitude at any station", () => {
+  const a = station({
+    type: "reference",
+    harmonic_constituents: [
+      { name: "M2", amplitude: 0.5, phase: 0 },
+      { name: "N2", amplitude: 0.004, phase: 0 },
+      { name: "K1", amplitude: 0.002, phase: 0 },
+    ],
+  });
+  const b = station({
+    type: "reference",
+    harmonic_constituents: [
+      { name: "K1", amplitude: 0.3, phase: 0 },
+      { name: "O1", amplitude: 0.004, phase: 0 },
+    ],
+  });
+  expect(new Set(buildConstituentList([a, b], 3))).toEqual(
+    new Set(["M2", "K1", "N2"]),
+  );
+});
+
+test("the build and npm run validate select the same constituents", () => {
+  const { kept, dropped } = tcdConstituents(stations);
+  expect(dropped.size).toBeGreaterThan(0);
+  expect(new Set(buildConstituentList(stations))).toEqual(new Set(kept.keys()));
+});
+
+test("a record that loses constituents to the limit says so", () => {
+  const s = {
+    ...stations.find((s) => s.id === "jhod/0154")!,
+    harmonic_constituents: [
+      { name: "M2", amplitude: 0.5, phase: 0 },
+      { name: "N2", amplitude: 0.004, phase: 0 },
+      { name: "K1", amplitude: 0, phase: 0 },
+    ],
+  } as Station;
+  const names = buildStationNames([s]);
+  expect(generateHarmonicsTxt([s], names, ["M2"])).toContain(
+    "1 of this station's 3 constituents are left out, those smallest across all stations",
+  );
+  expect(generateHarmonicsTxt([s], names, ["M2", "N2"])).not.toContain(
+    "left out",
   );
 });

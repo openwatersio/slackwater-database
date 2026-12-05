@@ -7,19 +7,26 @@ import { parse } from "yaml";
 import type { StationData } from "@slackwater/database";
 import { DATA_DIR, normalize, save } from "@slackwater/stations";
 import { storedConstituents } from "./constituents.ts";
-import { buildRecord } from "./record.ts";
+import { buildRecord, CHART_SURFACE_MAX_FROM_LAT } from "./record.ts";
 import { readSource, type ConstituentRow, type SourceFiles } from "./store.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
 /** The Stillwell sources whose fits this importer writes, each to
- *  `data/<source>/`, with the credit its stations carry in Stillwell
- *  (`attribution`), which the source's one credit line in its metadata.yaml
- *  covers. A source with a data directory keyed by the agency's own codes
- *  (`kartverket`, `jma`, `dmi`) can't be added: its fits would collide with
- *  those records. */
-export const SOURCES: Record<string, { attribution: string }> = {
-  smhi: { attribution: "SMHI" },
+ *  `data/<source>/`, with the credits its stations carry in Stillwell
+ *  (`attribution`), every one of which the source's one credit line in its
+ *  metadata.yaml names. A source with a data directory keyed by the agency's
+ *  own codes (`kartverket`, `jma`, `dmi`) can't be added: its fits would
+ *  collide with those records. */
+export const SOURCES: Record<string, { attributions: string[] }> = {
+  smhi: { attributions: ["SMHI"] },
+  pegelonline: {
+    attributions: [
+      "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE",
+      // The Hamburg gauges, which the port authority runs.
+      "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE; Hamburg Port Authority, via Wasserstraßen- und Schifffahrtsverwaltung des Bundes, www.kuestendaten.de",
+    ],
+  },
 };
 
 /** Stillwell holds a source id as it is in paths only when it is made of
@@ -117,6 +124,19 @@ export function planImport(
         `${fit.id}: fitted with ${fit.engine}, and this database builds with ${context.engine}`,
       );
 
+    // `normalize` gives a record without a chart datum this database's own
+    // choice, and the choice is Stillwell's, so the fit waits for it. Most
+    // such stations are river gauges above the tide, whose fits needn't
+    // make a record at all, so the hold comes before one is built.
+    if (station.chart_datum === null) {
+      outcomes.push({
+        id: fit.id,
+        status: "held",
+        reason: "Stillwell gives its station no chart datum",
+      });
+      continue;
+    }
+
     const fitKey = `${key(fit)} ${+fit.fitted}`;
     const datumRow = datums.get(fitKey);
     if (!datumRow) throw new Error(`${fit.id}: no row in datums.parquet`);
@@ -134,31 +154,34 @@ export function planImport(
     );
     // Checked on the normalized record: `normalize` drops another country's
     // national datums, and keeps a chart datum it is given.
-    if (
-      station.chart_datum !== null &&
-      !Object.hasOwn(record.datums ?? {}, station.chart_datum)
-    )
+    if (!Object.hasOwn(record.datums ?? {}, station.chart_datum))
       throw new Error(
         `${fit.id}: its chart datum, ${station.chart_datum}, isn't among its datums`,
       );
 
-    // `normalize` gives a record without a chart datum this database's own
-    // choice, and the choice is Stillwell's, so the fit waits for it.
-    if (station.chart_datum === null) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: "Stillwell gives its station no chart datum",
-      });
-      continue;
+    // An agency's chart surface far from the fit's own LAT isn't a low-water
+    // surface of this gauge: a land-survey level given where no chart is
+    // drawn, or a surface carried from another gauge.
+    // The fit's own row holds the chart datum, or the height is the agency's.
+    const own = { ...datumRow.predicted, ...datumRow.observed };
+    if (!Object.hasOwn(own, station.chart_datum)) {
+      const gap = record.datums![station.chart_datum]! - record.datums!["LAT"]!;
+      if (!(Math.abs(gap) <= CHART_SURFACE_MAX_FROM_LAT)) {
+        outcomes.push({
+          id: fit.id,
+          status: "held",
+          reason: `its chart datum, ${station.chart_datum}, is ${Math.abs(gap).toFixed(2)} m ${gap > 0 ? "above" : "below"} the fit's LAT`,
+        });
+        continue;
+      }
     }
     // One credit line per source is all a record carries, so a station that
-    // asks for another waits for a credit of its own.
-    if (station.attribution !== profile.attribution) {
+    // asks for a credit the line doesn't name waits for one of its own.
+    if (!profile.attributions.includes(station.attribution ?? "")) {
       outcomes.push({
         id: fit.id,
         status: "held",
-        reason: `its credit, ${station.attribution}, isn't the one SOURCES gives ${source}`,
+        reason: `its credit, ${station.attribution}, isn't one SOURCES lists for ${source}`,
       });
       continue;
     }

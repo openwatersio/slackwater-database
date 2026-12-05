@@ -1,0 +1,130 @@
+{
+  "name": "Neuendorf Hafen",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.524494,
+  "longitude": 13.093555,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9670046",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9670046",
+    "stillwell": {
+      "series": "pegelonline/9670046",
+      "version": "84bd1541583dabc5",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "b0999c28594c51b8",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.06374841670849458,
+        "variance_explained": 0.027503180916848335,
+        "ratio": 0.9936930893410675
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notes": "Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (DL-DE-ZERO-2.0); the record takes the more restrictive."
+  },
+  "datums": {
+    "HAT": 5.185,
+    "LAT": 5.006,
+    "MHWS": 5.118,
+    "MLWS": 5.105,
+    "MHHW": 5.21,
+    "MHW": 5.21,
+    "MSL": 5.111,
+    "MTL": 5.118,
+    "MLW": 5.025,
+    "MLLW": 5.023
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.026,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.055,
+      "phase": 204.78
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.027,
+      "phase": 229.61
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.013,
+      "phase": 188.05
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 200.96
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 96.96
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.009,
+      "phase": 206.94
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 216.57
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 335.98
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.004,
+      "phase": 355.54
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 319.52
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 332.23
+    },
+    {
+      "name": "2MN2S2",
+      "amplitude": 0.001,
+      "phase": 198.25
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

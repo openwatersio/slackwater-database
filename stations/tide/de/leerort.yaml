@@ -1,18 +1,36 @@
 sources:
+  - pegelonline/3910010
   - ticon/leerort-3910010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/3910010:
+      position: [53.215335, 7.426191]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (3.401) > MLW (3.301)
     ticon/leerort-3910010-deu-wsv:
       position: [53.216855, 7.427005]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/3910010
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.063
+          coverage: 0.004

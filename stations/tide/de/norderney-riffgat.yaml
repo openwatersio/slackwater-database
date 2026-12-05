@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/9360010
+  - ticon/norderneyriffgat-9360010-deu-wsv
+redirect_from:
+  - /tides/de/norderneyriffgat/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/9360010:
+      position: [53.696499, 7.157759]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/norderneyriffgat-9360010-deu-wsv:
+      position: [53.698067, 7.158526]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9360010
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

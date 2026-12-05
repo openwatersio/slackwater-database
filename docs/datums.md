@@ -126,7 +126,7 @@ TICON source JSON, and that of a fit read from Stillwell, also stores `harmonic_
 
 ## Chart datum by country
 
-A record read from Stillwell is the exception to this section: it carries the chart datum Stillwell chose for its station ([sources/stillwell](../sources/stillwell/README.md)).
+A record read from Stillwell is the exception to this section: it carries the chart datum Stillwell chose for its station ([sources/stillwell](../sources/stillwell/README.md)). Where that is an agency's fixed surface and not a tidal datum, the record's `datums` hold it under that name at the height Stillwell gives for the gauge.
 
 The per-country mapping follows the IHO Resolution (adopt **Lowest Astronomical
 Tide (LAT)**, _or a datum as closely equivalent as is practical_, as chart
