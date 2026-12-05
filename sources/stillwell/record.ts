@@ -163,9 +163,9 @@ export function fitDatums(row: DatumRow): DatumFields {
     missing.length ||
     !row.since ||
     !row.until ||
-    row.months === null ||
-    row.observed_hours === null ||
-    row.inferred_hours === null ||
+    ![row.months, row.observed_hours, row.inferred_hours].every(
+      Number.isFinite,
+    ) ||
     !(row.since < row.until)
   )
     throw new Error(
@@ -230,6 +230,11 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     fit.variance_explained === null
   )
     throw new Error(`${fit.id}: a fit with constants lacks its measurements`);
+  if (
+    !(fit.since < fit.until) ||
+    ![fit.hours, fit.years, fit.held_out_hours].every(Number.isFinite)
+  )
+    throw new Error(`${fit.id}: its window or its hours aren't in order`);
   const scores = [fit.held_out_rms_m, fit.variance_explained];
   if (fit.held_out_ratio !== null) scores.push(fit.held_out_ratio);
   if (scores.some((n) => !Number.isFinite(n)))

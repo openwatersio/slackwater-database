@@ -234,6 +234,24 @@ describe("planImport", () => {
     );
   });
 
+  test("refuses a fit whose window is reversed or whose hours aren't numbers", () => {
+    const withFit = (fields: object) => ({
+      ...files,
+      fits: files.fits.map((fit) =>
+        fit.id === "smhi/2069" ? { ...fit, ...fields } : fit,
+      ),
+    });
+    const { since, until } = files.fits.find((f) => f.id === "smhi/2069")!;
+    for (const fields of [
+      { since: until, until: since },
+      { hours: NaN },
+      { years: Infinity },
+    ])
+      expect(() => planImport("smhi", withFit(fields), context)).toThrow(
+        "smhi/2069: its window or its hours aren't in order",
+      );
+  });
+
   test("refuses an empty or doubled inventory", () => {
     expect(() => planImport("smhi", { ...files, fits: [] }, context)).toThrow(
       "smhi: no fit rows",
