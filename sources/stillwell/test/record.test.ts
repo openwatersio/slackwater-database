@@ -157,7 +157,7 @@ describe("fitLicense, under terms that ask nothing", () => {
       commercial_use: true,
     });
     expect(license.type).toBe("cc-by-4.0");
-    expect(license.notes).toContain("DL-DE-ZERO-2.0");
+    expect(license).not.toHaveProperty("notes");
   });
 });
 
