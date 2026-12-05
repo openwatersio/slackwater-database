@@ -108,6 +108,13 @@ describe("fitDatums", () => {
     );
   });
 
+  test("refuses observed datums whose coverage isn't a number", () => {
+    for (const field of ["months", "observed_hours", "inferred_hours"])
+      expect(() => fitDatums(datumRow({ [field]: NaN }))).toThrow(
+        "observed datums without their window",
+      );
+  });
+
   test("refuses observed datums that lack a mean", () => {
     expect(() =>
       fitDatums(datumRow({ observed: { MHW: 0.5, MLW: -0.5 } })),
