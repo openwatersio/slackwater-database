@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .mise.toml
 
@@ -61,7 +61,7 @@ jobs:
 
       - name: Setup mise (flatc)
         if: steps.decide.outputs.run == 'true'
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.5.0
 
       - name: Check country pin ancestry
         if: steps.decide.outputs.run == 'true'
