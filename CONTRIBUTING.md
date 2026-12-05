@@ -28,7 +28,7 @@ Source records in `data/` retain a validated ISO alpha-2 `country_code`. Preserv
 - `packages/tcd` — the XTide-compatible TCD writer.
 - `packages/swift` — the Swift reader and writer, built on generated FlatBuffers accessors. The generated sources are committed, because SwiftPM consumers cannot run `flatc`.
 - `packages/kotlin` — the generated Kotlin/JVM reader. The generated sources are committed, because Gradle composite-build consumers cannot run `flatc`.
-- `sources/*` — one directory per upstream provider: `bsh`, `chs`, `dmi`, `jhod`, `jma`, `kartverket`, `linz`, `noaa`, `noaa-current`, `rws`, `ticon`. `sources/stillwell` reads the harmonic fits Stillwell publishes for the sources named in its `SOURCES`, each of which has a directory holding its `metadata.yaml`: `smhi`.
+- `sources/*` — one directory per upstream provider: `bsh`, `chs`, `dmi`, `jhod`, `jma`, `kartverket`, `linz`, `noaa`, `noaa-current`, `rws`, `ticon`. `sources/stillwell` reads the harmonic fits Stillwell publishes for the sources named in its `SOURCES`, each of which has a directory holding its `metadata.yaml`.
 - `stations/` — one file per published station: its records, URL, redirects and curated fields. See [stations/README.md](stations/README.md).
 - `data/`, `metadata/`, `schemas/` — downloaded source data, reviewed reference snapshots, and the FlatBuffers schemas.
 

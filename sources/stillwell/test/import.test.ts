@@ -129,6 +129,8 @@ describe("planImport", () => {
   test("builds a record from a fit", () => {
     const { record } = planImport("smhi", files, context)[1]!;
     expect(validate({ id: "smhi/2069", ...record })).toBe(true);
+    // Disclaimers warn of a problem with a record, and a fit has none to give.
+    expect(record).not.toHaveProperty("disclaimers");
     expect(record).toMatchObject({
       name: "Stockholm-Skeppsholmen",
       country_code: "SE",

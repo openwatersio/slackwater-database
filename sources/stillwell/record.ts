@@ -116,7 +116,7 @@ const lastDay = (until: Date) => day(new Date(+until - 1));
 type DatumFields = Pick<
   PartialStationData,
   "datums" | "datums_source" | "datum_frame" | "datum_epoch" | "datum_coverage"
-> & { notice: string };
+>;
 
 /**
  * A record's datums from its fit's row in `<source>/datums.parquet`, as heights above
@@ -154,7 +154,6 @@ export function fitDatums(row: DatumRow): DatumFields {
       datums: { ...predicted },
       datums_source: "harmonic",
       datum_frame: "gauge",
-      notice: `Datums are predicted from the constants: ${row.reason}.`,
     };
   }
   const missing = OBSERVED_MEANS.filter((k) => !Number.isFinite(observed?.[k]));
@@ -193,7 +192,6 @@ export function fitDatums(row: DatumRow): DatumFields {
       observed_hours: row.observed_hours,
       inferred_hours: row.inferred_hours,
     },
-    notice: `Mean datums are reduced from observations of ${day(row.since)} to ${lastDay(row.until)}; astronomical extremes are predicted from the constants about the observed mean sea level.`,
   };
 }
 
@@ -245,7 +243,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   const inputs = (JSON.parse(fit.inputs) as { digest?: unknown }).digest;
   if (typeof inputs !== "string" || !inputs)
     throw new Error(`${fit.id}: its inputs have no digest`);
-  const { notice, ...datums } = fitDatums(input.datums);
+  const datums = fitDatums(input.datums);
   // The tidal range gate judges the tide the stored constants make, so the
   // range comes from them as stored, not from Stillwell's unrounded ones.
   const modeled =
@@ -294,11 +292,6 @@ export function buildRecord(input: RecordInputs): PartialStationData {
       stillwell: provenance,
     } as StationData["source"],
     license: fitLicense(station),
-    disclaimers: [
-      `Harmonic constants fitted by Stillwell (Open Waters) from the ${input.sourceName}'s observed water levels (${station.id}), ${start} to ${end}, not constants the agency published.`,
-      `Scored against observations of ${fit.held_out}, which the fit did not see.`,
-      notice,
-    ].join(" "),
     harmonic_constituents: input.constituents,
     ...datums,
     // Which datum is the chart datum is Stillwell's choice. A station
