@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35120.json",
     "stillwell": {
       "series": "smhi/35120",
+      "same_as": [
+        "cmems/TanguddenGBGHamn",
+        "gesla/tangudden_sjov-35120-swe-smhi",
+        "gesla/tanguddengbghamn-tan-swe-cmems"
+      ],
       "version": "68aa01c11ff06e7d",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

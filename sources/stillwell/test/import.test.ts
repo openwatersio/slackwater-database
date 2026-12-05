@@ -143,6 +143,14 @@ describe("planImport", () => {
         published_harmonics: false,
         stillwell: {
           series: "smhi/2069",
+          same_as: [
+            "cmems/Stockholm",
+            "gesla/stockholm-2069-swe-smhi",
+            "gesla/stockholm-826-swe-uhslc_fd",
+            "gesla/stockholm-826a-swe-uhslc_rq",
+            "gesla/stockholm-sto-swe-cmems",
+            "uhslc/826",
+          ],
           version: "a3e422d923052620",
           engine: "@slackwater/engine@1.0.0-beta.17",
           node_corrections: "schureman",

@@ -33,13 +33,13 @@ import {
   getSourcePriority,
   DEFAULT_PRIORITY,
   gaugeKey,
+  linkedRelays,
   coordinatePrecision,
   isAuthoritative,
   hasQualityIssues,
   epochYears,
   NULL_ISLAND_RADIUS,
   MAX_DEDUP_DISTANCE,
-  MAX_GAUGE_CODE_KM,
   MIN_DEDUP_DISTANCE,
   FALLBACK_DEDUP_DISTANCE,
   MAX_OFFSET_HEIGHT_DELTA,
@@ -65,7 +65,6 @@ import {
 } from "./filtering.ts";
 import type { StationData } from "@slackwater/database";
 import {
-  declaration,
   declaredOriginator,
   hasUhslcMetadata,
 } from "../../sources/ticon/provenance.ts";
@@ -343,10 +342,6 @@ function checkSuperseded(
       : originators.get(gaugeKey(station.source.id)));
   const direct = originator ? stationMap.get(originator) : undefined;
   if (!direct?.harmonic_constituents?.length) return null;
-  // A fit of the operator's series is another analysis of the gauge, not
-  // the operator's own, so the relay stays and the two are ranked as
-  // duplicates.
-  if (!isAuthoritative(direct)) return null;
   if (failures.get(direct.id)!.length > 0) return null;
   const apart = distance(
     station.latitude,
@@ -1067,7 +1062,7 @@ function precedence(
   };
 }
 
-/** Shared TICON gauge IDs unify moved segments (#112); supersession must retain that identity and each relay’s own declaration. */
+/** Shared TICON gauge IDs unify moved segments (#112), and a fit read from Stillwell joins the relays Stillwell links to its gauge; supersession must retain that identity and each relay’s own declaration. */
 export function deduplicateByGauge(
   stationIds: string[],
   stationMap: Map<string, Station>,
@@ -1081,44 +1076,42 @@ export function deduplicateByGauge(
     const key = gaugeKey(station.source.id);
     (groups.get(key) ?? groups.set(key, []).get(key)!).push(id);
   }
-  // A fit of the series a relay names is a record of the relay's gauge,
-  // wherever each places it, under the tests the merge report joins them by. An
-  // authoritative record supersedes its relays instead (checkSuperseded).
-  const joined = new Set<string>();
+  // A fit read from Stillwell is a record of every relay Stillwell links to
+  // its gauge, so their groups become one. Two groups whose relays are
+  // superseded by different operators stay apart, as planMerges refuses to
+  // join two authoritative records.
+  const operatorsOf = (ids: string[]) =>
+    ids
+      .filter((id) => resultsMap.get(id)!.reason === "superseded")
+      .flatMap((id) => resultsMap.get(id)!.redundant ?? []);
+  const listed = new Set(stationIds);
+  const groupOf = new Map<string, string>();
+  for (const [key, ids] of groups) for (const id of ids) groupOf.set(id, key);
   for (const id of stationIds) {
-    if (!id.startsWith("ticon/")) continue;
-    const relay = stationMap.get(id)!;
-    const declared = declaration(id);
-    const fit = declared ? stationMap.get(declared.id) : undefined;
-    if (!declared || !fit) continue;
-    if (!stationIds.includes(fit.id) || joined.has(fit.id)) continue;
-    if (isAuthoritative(fit)) continue;
-    const apart = distance(
-      relay.latitude,
-      relay.longitude,
-      fit.latitude,
-      fit.longitude,
+    const relays = linkedRelays(stationMap.get(id)!).filter((relay) =>
+      listed.has(relay),
     );
-    if (apart > MAX_PROVENANCE_KM) continue;
-    // As planMerges joins them: a provider's own station number names one
-    // gauge, and anything less needs the two M2 to agree.
-    if (
-      !(declared.unambiguous && apart <= MAX_GAUGE_CODE_KM) &&
-      m2Contradicts(relay, fit)
-    )
-      continue;
-    groups.get(gaugeKey(relay.source.id))!.push(fit.id);
-    joined.add(fit.id);
+    const key = relays.length ? groupOf.get(relays[0]!)! : undefined;
+    if (!key) continue;
+    const group = groups.get(key)!;
+    group.push(id);
+    for (const relay of relays) {
+      const other = groupOf.get(relay)!;
+      if (other === key) continue;
+      const operators = [...group, ...groups.get(other)!];
+      if (new Set(operatorsOf(operators)).size > 1) continue;
+      for (const member of groups.get(other)!) {
+        group.push(member);
+        groupOf.set(member, key);
+      }
+      groups.delete(other);
+    }
   }
 
   const order = precedence(stationMap, resultsMap, subordinateCounts);
   for (const ids of groups.values()) {
     const accepted = ids.filter((id) => resultsMap.get(id)!.accepted);
-    const operators = new Set(
-      ids
-        .filter((id) => resultsMap.get(id)!.reason === "superseded")
-        .flatMap((id) => resultsMap.get(id)!.redundant ?? []),
-    );
+    const operators = new Set(operatorsOf(ids));
     if (operators.size > 1)
       throw new Error(
         `Conflicting operators for gauge ${gaugeKey(stationMap.get(ids[0]!)!.source.id)}`,

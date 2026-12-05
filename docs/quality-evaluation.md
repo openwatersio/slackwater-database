@@ -238,7 +238,7 @@ TICON names each record by place, the supplying agency's station code, and count
 
 **Limitations.** Merging at any distance trusts the identifier over the coordinates, and the two can disagree a lot. The three Port Stanley (Falkland Islands) records from UHSLC share an identifier, but the 1964–1974 segment is placed at 52.70° S and the other two at 51.75° S, about 105 km apart. One record is kept and the others are discarded without checking which position is right or whether the old segment was at a different site. A gauge moved and kept its code is treated as one gauge. Records of one gauge whose place names differ are not matched here and fall to the position rule.
 
-A fit read from Stillwell joins the gauge of a relay whose id names its series, as [sources/ticon/provenance.ts](../sources/ticon/provenance.ts) declares for each originator, wherever each places the gauge, when the two lie within 10 km and, beyond 2 km, their M2 amplitudes don't contradict, as the merge report joins them. The record that ranks first under [Choosing the record to keep](#choosing-the-record-to-keep) is kept, which between two reference stations is the better-scored: a long recent fit replaces TICON's record, and a short or century-old one leaves it in place. A fit isn't its operator's own record, so it doesn't supersede the relay outright.
+A fit read from Stillwell joins the gauge of every TICON record Stillwell links to its station. Stillwell lists the series it holds of the gauge, and TICON names each record after the GESLA series it analyzed. No test of distance or tide is applied to the link. The record that ranks first under [Choosing the record to keep](#choosing-the-record-to-keep) is kept, which between two reference stations is the better-scored: a long recent fit replaces TICON's record, and a short or century-old one leaves it in place. A fit isn't its operator's own record, so it doesn't supersede the relay outright.
 
 An accepted segment without its own UHSLC metadata follows a superseded sibling to the gauge’s operator, regardless of its distance from the operator or disagreement in M2. The quality result retains the disagreement as an issue. A segment with its own UHSLC metadata keeps its own declaration. Conflicting operator targets stop evaluation. This applies to every TICON gauge group with a superseded sibling, including LINZ and Kartverket matches, not just JMA.
 
@@ -322,33 +322,33 @@ npm run report:quality -w packages/stations
 
 ### Constants
 
-| Constant                              | Value                                                                                     | Used by                                                 |
-| ------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `NULL_ISLAND_RADIUS`                  | 0.05°                                                                                     | Position                                                |
-| `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                                                     | Low chart datums below LAT                              |
-| `MIN_TIDAL_RANGE`                     | 0.02 m                                                                                    | Tidal range                                             |
-| `SUPERSEDED_SOURCES`                  | `rws_hist`                                                                                | Superseded relay                                        |
-| `ESSENTIAL_CONSTITUENTS`              | M2, S2, K1, O1                                                                            | Essential constituents                                  |
-| `SEASONAL_OUTLIER_MIN_SA`             | 0.5 m                                                                                     | Seasonal contamination                                  |
-| `SEASONAL_OUTLIER_RADIUS`             | 25 km                                                                                     | Seasonal contamination                                  |
-| `SEASONAL_OUTLIER_RATIO`              | 5                                                                                         | Seasonal contamination                                  |
-| `OBSERVED_BOUND_ALLOWANCE`            | 0.05 m                                                                                    | Cross-period observed means against harmonic bounds     |
-| `AMPLITUDE_TOLERANCE`                 | 0.003 m                                                                                   | Every amplitude comparison                              |
-| `RESOLVED_P1`                         | 0.01 m                                                                                    | Essential constituents                                  |
-| `MIN_AMPLITUDE_RATIO`                 | 0.9                                                                                       | Seasonal contamination, duplicates                      |
-| `PRINCIPAL_TIDAL_CONSTITUENTS`        | M2, S2, K1, O1                                                                            | Seasonal label, amplitudes                              |
-| `SEASONAL_DOMINANCE_RATIO`            | 1                                                                                         | Seasonal label                                          |
-| `WEIGHTS`                             | 20, 10, 20, 15, 20, 15                                                                    | Score                                                   |
-| `SOURCE_PRIORITY`, `DEFAULT_PRIORITY` | 0–99 per TICON source suffix; Stillwell's fits use 0, other fits and unlisted suffixes 50 | Source factor, as 1 − priority/99                       |
-| `MIN_DEDUP_DISTANCE`                  | 50 m                                                                                      | Duplicates                                              |
-| `FALLBACK_DEDUP_DISTANCE`             | 100 m                                                                                     | Duplicates                                              |
-| `MAX_DEDUP_DISTANCE`                  | 500 m                                                                                     | Duplicates                                              |
-| `MAX_OFFSET_HEIGHT_DELTA`             | 0.1                                                                                       | Duplicate subordinates                                  |
-| `MAX_OFFSET_TIME_DELTA`               | 10 min                                                                                    | Duplicate subordinates                                  |
-| `MAX_PROVENANCE_KM`                   | 10 km                                                                                     | Superseded relay, fit of a relay's series, merge report |
-| `CLOCK_ERROR_SOURCES`                 | `hct`                                                                                     | Clock error                                             |
-| `jurisdiction` (in `metadata.yaml`)   | NOAA: US and its territories                                                              | Choosing the record to keep                             |
-| `SAME_GAUGE_M2_DIFFERENCE`            | 0.15                                                                                      | Disagreeing duplicates                                  |
+| Constant                              | Value                                                                                     | Used by                                             |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `NULL_ISLAND_RADIUS`                  | 0.05°                                                                                     | Position                                            |
+| `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                                                     | Low chart datums below LAT                          |
+| `MIN_TIDAL_RANGE`                     | 0.02 m                                                                                    | Tidal range                                         |
+| `SUPERSEDED_SOURCES`                  | `rws_hist`                                                                                | Superseded relay                                    |
+| `ESSENTIAL_CONSTITUENTS`              | M2, S2, K1, O1                                                                            | Essential constituents                              |
+| `SEASONAL_OUTLIER_MIN_SA`             | 0.5 m                                                                                     | Seasonal contamination                              |
+| `SEASONAL_OUTLIER_RADIUS`             | 25 km                                                                                     | Seasonal contamination                              |
+| `SEASONAL_OUTLIER_RATIO`              | 5                                                                                         | Seasonal contamination                              |
+| `OBSERVED_BOUND_ALLOWANCE`            | 0.05 m                                                                                    | Cross-period observed means against harmonic bounds |
+| `AMPLITUDE_TOLERANCE`                 | 0.003 m                                                                                   | Every amplitude comparison                          |
+| `RESOLVED_P1`                         | 0.01 m                                                                                    | Essential constituents                              |
+| `MIN_AMPLITUDE_RATIO`                 | 0.9                                                                                       | Seasonal contamination, duplicates                  |
+| `PRINCIPAL_TIDAL_CONSTITUENTS`        | M2, S2, K1, O1                                                                            | Seasonal label, amplitudes                          |
+| `SEASONAL_DOMINANCE_RATIO`            | 1                                                                                         | Seasonal label                                      |
+| `WEIGHTS`                             | 20, 10, 20, 15, 20, 15                                                                    | Score                                               |
+| `SOURCE_PRIORITY`, `DEFAULT_PRIORITY` | 0–99 per TICON source suffix; Stillwell's fits use 0, other fits and unlisted suffixes 50 | Source factor, as 1 − priority/99                   |
+| `MIN_DEDUP_DISTANCE`                  | 50 m                                                                                      | Duplicates                                          |
+| `FALLBACK_DEDUP_DISTANCE`             | 100 m                                                                                     | Duplicates                                          |
+| `MAX_DEDUP_DISTANCE`                  | 500 m                                                                                     | Duplicates                                          |
+| `MAX_OFFSET_HEIGHT_DELTA`             | 0.1                                                                                       | Duplicate subordinates                              |
+| `MAX_OFFSET_TIME_DELTA`               | 10 min                                                                                    | Duplicate subordinates                              |
+| `MAX_PROVENANCE_KM`                   | 10 km                                                                                     | Superseded relay, merge report                      |
+| `CLOCK_ERROR_SOURCES`                 | `hct`                                                                                     | Clock error                                         |
+| `jurisdiction` (in `metadata.yaml`)   | NOAA: US and its territories                                                              | Choosing the record to keep                         |
+| `SAME_GAUGE_M2_DIFFERENCE`            | 0.15                                                                                      | Disagreeing duplicates                              |
 
 The recency reference year, `RECENCY_YEAR`, is the UTC year of `DATUM_EPOCH.end`, 2026. Distances use the haversine formula on a sphere of radius 6371 km (Sinnott, 1984). Position precision is the smaller of the decimal-place counts of latitude and longitude. The quality factor matches the text "quality control issues" in a record's `disclaimers`, which the TICON import fills from TICON's `record_quality` field.
 

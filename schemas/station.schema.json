@@ -146,6 +146,7 @@
           "additionalProperties": false,
           "required": [
             "series",
+            "same_as",
             "version",
             "fitted",
             "engine",
@@ -159,6 +160,11 @@
             "series": {
               "type": "string",
               "description": "The Stillwell series the constants were fitted from, `<source>/<source id>`."
+            },
+            "same_as": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "The series Stillwell links to the same gauge, each as `<source>/<source id>`. The quality evaluation ranks the fit against the records of those series."
             },
             "version": {
               "type": "string",

@@ -317,12 +317,19 @@ export const RESOLVED_P1 = 0.01;
 export const MAX_PROVENANCE_KM = 10;
 
 /**
- * The farthest apart two records sharing a gauge code merge without review.
- * UHSLC's letter suffixes mark a gauge that moved, usually within its harbor;
- * farther apart, one record's position is likely wrong (Port Stanley's sit
- * 105.7 km apart).
+ * The TICON records of a fit's gauge, as Stillwell links them. Stillwell lists
+ * the series it holds of the fit's gauge, GESLA's among them, and TICON names
+ * each record after the GESLA series it analyzed. Which series are one gauge
+ * is Stillwell's call, so no distance or tide test is applied here.
  */
-export const MAX_GAUGE_CODE_KM = 2;
+export function linkedRelays(station: { source?: object }): string[] {
+  const source = station.source as
+    { stillwell?: { same_as?: string[] } } | undefined;
+  const links = source?.stillwell?.same_as ?? [];
+  return links
+    .filter((link) => link.startsWith("gesla/"))
+    .map((link) => `ticon/${link.slice("gesla/".length)}`);
+}
 
 /** How far apart two records' M2 can be, as a vector difference relative to
  *  the larger amplitude, and still describe the same tide: about 8.6° of

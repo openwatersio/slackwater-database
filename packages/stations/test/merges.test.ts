@@ -405,6 +405,66 @@ describe("planMerges", () => {
     expect(plan.refused.map(({ id }) => id)).toEqual([records[2]!.id]);
   });
 
+  test("a fit joins the relays Stillwell links to its gauge", () => {
+    const fit = (same_as: string[]) =>
+      ({
+        ...station("smhi/1", 32.5, 0.1),
+        source: {
+          name: "Swedish Meteorological and Hydrological Institute",
+          id: "1",
+          stillwell: { same_as },
+        },
+      }) as unknown as ResolvedStation;
+    const route = { slug: "fit", station_ids: ["smhi/1"] };
+    // 14 km from the relay with a third of its M2: the link is Stillwell's.
+    const linked = fit(["gesla/bermuda-259-gbr-uhslc_fd", "uhslc/259"]);
+    const relay = stations[2]!;
+    const plan = planMerges(
+      [relay, linked],
+      { tide: [routes.tide[2]!, route], current: [] },
+      new Map([accepted(relay.id), accepted("smhi/1")].map((q) => [q.id, q])),
+      { confident: true },
+    );
+    expect(plan.groups.map(({ slugs }) => slugs.sort())).toEqual([
+      ["bermuda", "fit"],
+    ]);
+    expect(plan.refused).toEqual([]);
+    // Relays of two authoritative records stay two stations.
+    const both = planMerges(
+      [...stations, fit(["gesla/ferry_reach-2695535-usa-noaa"])],
+      { tide: [...routes.tide, route], current: [] },
+      new Map([...quality, ["smhi/1", accepted("smhi/1")]]),
+    );
+    expect(both.groups.flatMap(({ slugs }) => slugs)).toContain("fit");
+    const second = station("ticon/st_georges-2695540-usa-noaa", 32.3734, 0.367);
+    const split = planMerges(
+      [
+        ...stations,
+        second,
+        fit([
+          "gesla/ferry_reach-2695535-usa-noaa",
+          "gesla/st_georges-2695540-usa-noaa",
+        ]),
+      ],
+      {
+        tide: [
+          ...routes.tide,
+          route,
+          { slug: "st-georges-ticon", station_ids: [second.id] },
+        ],
+        current: [],
+      },
+      new Map([
+        ...quality,
+        ["smhi/1", accepted("smhi/1")],
+        [second.id, accepted(second.id)],
+      ]),
+    );
+    expect(split.refused.map(({ reason }) => reason)).toContain(
+      "would join noaa/2695535 and noaa/2695540",
+    );
+  });
+
   test("refuses a link that would join two authoritative records", () => {
     // One route holding both relays would join St George's and Ferry Reach.
     const shared = {

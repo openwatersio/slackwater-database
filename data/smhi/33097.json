@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/33097.json",
     "stillwell": {
       "series": "smhi/33097",
+      "same_as": [
+        "cmems/GoteborgHisingsbron",
+        "gesla/goteborg_hisingsbron-33097-swe-smhi",
+        "gesla/goteborghisingsbron-got-swe-cmems"
+      ],
       "version": "91239e93db70aa00",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

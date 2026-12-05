@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/33094.json",
     "stillwell": {
       "series": "smhi/33094",
+      "same_as": [
+        "cmems/GoteborgLarjeholm",
+        "gesla/goteborg_larjeholm-33094-swe-smhi",
+        "gesla/goteborglarjeholm-got-swe-cmems"
+      ],
       "version": "86020126b4f7dec0",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",
