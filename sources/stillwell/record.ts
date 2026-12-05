@@ -61,7 +61,6 @@ export function fitLicense(
     type: terms.type,
     commercial_use: terms.commercial_use,
     url: terms.url,
-    notes: `Fitted by Stillwell (CC BY 4.0, Open Waters) from observations under the station's own terms (${station.license}); the record takes the more restrictive.`,
   };
 }
 
