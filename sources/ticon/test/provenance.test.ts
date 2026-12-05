@@ -25,12 +25,6 @@ test("a TICON NOAA relay names its station in its id", () => {
   );
 });
 
-test("a TICON SMHI relay names SMHI's station number", () => {
-  expect(declaredOriginator("ticon/stockholm-2069-swe-smhi")).toBe("smhi/2069");
-  // CMEMS codes come from the place name.
-  expect(declaredOriginator("ticon/stockholm-sto-swe-cmems")).toBeUndefined();
-});
-
 test("a TICON Norwegian Hydrographic Service relay names its Kartverket code", () => {
   expect(declaredOriginator("ticon/bergen-bgo-nor-nhs")).toBe("kartverket/BGO");
 });
@@ -191,10 +185,4 @@ test("UHSLC declares JMA's two-character gauge codes", () => {
       "360A": meta("Other agency", "WN"),
     }),
   ).toBeUndefined();
-});
-
-test("a TICON WSV relay names the PEGELONLINE gauge number", () => {
-  expect(declaredOriginator("ticon/papenburg-3790010-deu-wsv")).toBe(
-    "pegelonline/3790010",
-  );
 });

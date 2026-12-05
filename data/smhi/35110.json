@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35110.json",
     "stillwell": {
       "series": "smhi/35110",
+      "same_as": [
+        "cmems/Helsingborg",
+        "gesla/helsingborg-hel-swe-cmems",
+        "gesla/helsingborg_sjov-35110-swe-smhi"
+      ],
       "version": "9b9cf5778444ed37",
       "fitted": "2026-12-02T01:31:08.452Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

@@ -1,8 +1,11 @@
 sources:
   - pegelonline/9610080
   - ticon/neustadt-9610080-deu-wsv
+  - ticon/neustadttg-neu-deu-cmems
 redirect_from:
   - /tides/de/neustadt-bay-of-lubeck/
+  - /tides/de/neustadt-neustadter-bucht/
+  - /tides/de/neustadt-schleswig-holstein/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -42,3 +45,22 @@ computed:
           - HAT (5.253) < MHHW (5.261)
           - MLWS (5.02) > MLW (4.992)
           - MHWS (5.16) < MHW (5.197)
+    ticon/neustadttg-neu-deu-cmems:
+      position: [54.087002, 10.813]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610080
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.024
+        issues:
+          - HAT (0.319) < MHHW (0.324)
+          - MLWS (0.055) > MLW (0.017)
+          - MHWS (0.197) < MHW (0.251)

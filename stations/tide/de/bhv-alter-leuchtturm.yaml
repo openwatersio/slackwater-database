@@ -1,8 +1,10 @@
 sources:
   - pegelonline/4990010
   - ticon/bhvalterleuchtturm-4990010-deu-wsv
+  - ticon/bremerhaventg-bre-deu-cmems
 redirect_from:
   - /tides/de/bhvalterleuchtturm/
+  - /tides/de/bremerhaven/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -34,3 +36,18 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.004
+    ticon/bremerhaventg-bre-deu-cmems:
+      position: [53.544998, 8.568]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4990010
+        score: 43
+        factors:
+          epoch: 0.617
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0

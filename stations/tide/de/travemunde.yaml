@@ -3,9 +3,11 @@
 sources:
   - pegelonline/9620085
   - ticon/travemnde-9620085-deu-wsv
+  - ticon/travemuendetg-tra-deu-cmems
   - ticon/travemunde-tra-deu-bfg
 redirect_from:
   - /tides/de/travemnde/
+  - /tides/de/travemuende/
   - /tides/de/travemunde-wsv/
 # Written by `npm run stations`. Do not edit.
 computed:
@@ -46,6 +48,24 @@ computed:
           - HAT (5.266) < MHHW (5.269)
           - MLWS (5.024) > MLW (4.999)
           - MHWS (5.172) < MHW (5.207)
+    ticon/travemuendetg-tra-deu-cmems:
+      position: [53.963001, 10.873]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9620085
+        score: 58
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0.011
+        issues:
+          - MLWS (0.083) > MLW (0.048)
+          - MHWS (0.231) < MHW (0.275)
     ticon/travemunde-tra-deu-bfg:
       position: [53.958024, 10.872182]
       coastline: unverifiable

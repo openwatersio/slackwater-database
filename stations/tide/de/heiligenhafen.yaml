@@ -1,6 +1,9 @@
 sources:
   - pegelonline/9610070
   - ticon/heiligenhafen-9610070-deu-wsv
+  - ticon/heiligenhafentg-hei-deu-cmems
+redirect_from:
+  - /tides/de/heiligenhafen-schleswig-holstein/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -38,3 +41,21 @@ computed:
         issues:
           - MLWS (5.014) > MLW (4.964)
           - MHWS (5.124) < MHW (5.169)
+    ticon/heiligenhafentg-hei-deu-cmems:
+      position: [54.374001, 11.007]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610070
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.003
+        issues:
+          - MLWS (0.048) > MLW (-0.016)
+          - MHWS (0.16) < MHW (0.214)

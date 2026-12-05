@@ -1,6 +1,10 @@
 sources:
   - pegelonline/9650043
   - ticon/stralsund-9650043-deu-wsv
+  - ticon/stralsundtg-str-deu-cmems
+redirect_from:
+  - /tides/de/stralsund-mecklenburg-vorpommern/
+  - /tides/de/stralsund-ticon-stralsundtg-str-deu-cmems/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -43,3 +47,23 @@ computed:
           - MLWS (5.094) > MLW (5.022)
           - MHWS (5.126) < MHW (5.198)
           - "Seasonal curve peak (0.068m) exceeds the principal tide M2+S2+K1+O1 (0.041m): the yearly swing exceeds the daily one"
+    ticon/stralsundtg-str-deu-cmems:
+      position: [54.315331, 13.099]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9650043
+        seasonal_dominant: true
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.034
+        issues:
+          - MLWS (0.109) > MLW (0.042)
+          - MHWS (0.143) < MHW (0.211)
+          - "Seasonal curve peak (0.071m) exceeds the principal tide M2+S2+K1+O1 (0.041m): the yearly swing exceeds the daily one"

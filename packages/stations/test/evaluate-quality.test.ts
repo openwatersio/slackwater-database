@@ -471,68 +471,104 @@ test("a superseded research-quality sibling keeps a conflicting fast-delivery re
   expect(results.get(direct.id)!.accepted).toBe(true);
 });
 
-test("a fit of the series a relay names is ranked against the relay by score", () => {
+test("a fit is ranked by score against the relays Stillwell links to its gauge", () => {
   const SMHI = "Swedish Meteorological and Hydrological Institute";
   const at = (latitude: number, s: Station) =>
     ({ ...s, latitude, longitude: 12.84 }) as Station;
-  // Stillwell and GESLA place Halmstad 600 m apart, beyond proximity.
   const relay = at(56.6488, {
     ...station(BASE, "ticon/halmstad_sjov-35115-swe-smhi"),
     source: { id: "halmstad_sjov-35115-swe-smhi", name: "TICON-4" },
   } as Station);
-  const fit = at(56.6542, {
-    ...station(BASE, "smhi/35115"),
-    source: { id: "35115", name: SMHI, stillwell: {} },
-  } as unknown as Station);
-  const rank = (fitScore: number, relayScore: number) => {
-    const results = new Map([
-      [
-        relay.id,
-        { id: relay.id, accepted: true, score: relayScore, issues: [] },
-      ],
-      [fit.id, { id: fit.id, accepted: true, score: fitScore, issues: [] }],
-    ]);
+  // Another provider's relay of the gauge, under a gauge code of its own.
+  const copy = at(56.6488, {
+    ...station(BASE, "ticon/halmstad-hal-swe-cmems"),
+    source: { id: "halmstad-hal-swe-cmems", name: "TICON-4" },
+  } as Station);
+  // Placed 15 km off: the link is Stillwell's, whatever the positions say.
+  const linked = (same_as: string[]) =>
+    at(56.79, {
+      ...station(BASE, "smhi/35115"),
+      source: { id: "35115", name: SMHI, stillwell: { same_as } },
+    } as unknown as Station);
+  const rank = (fit: Station, scores: Record<string, number>) => {
+    const all = [relay, copy, fit];
+    const results = new Map(
+      all.map((s) => [
+        s.id,
+        { id: s.id, accepted: true, score: scores[s.id]!, issues: [] },
+      ]),
+    );
     deduplicateByGauge(
-      [relay.id, fit.id],
-      new Map([relay, fit].map((s) => [s.id, s])),
+      all.map((s) => s.id),
+      new Map(all.map((s) => [s.id, s])),
       results as any,
       new Map(),
     );
     return results;
   };
-  expect(rank(82, 70).get(relay.id)).toMatchObject({
+  const fit = linked(["gesla/halmstad_sjov-35115-swe-smhi", "uhslc/1"]);
+  const won = rank(fit, { [fit.id]: 82, [relay.id]: 70, [copy.id]: 60 });
+  expect(won.get(relay.id)).toMatchObject({
     accepted: false,
     reason: "duplicate",
     redundant: fit.id,
   });
+  expect(won.get(copy.id)!.accepted).toBe(true);
   // A short or century-old fit scores below the relay and loses to it.
-  expect(rank(60, 79).get(fit.id)).toMatchObject({
+  const lost = rank(fit, { [fit.id]: 60, [relay.id]: 79, [copy.id]: 50 });
+  expect(lost.get(fit.id)).toMatchObject({
     accepted: false,
     reason: "duplicate",
     redundant: relay.id,
   });
   expect(scoreSource(fit)).toBe(1);
-  // Not one gauge: placed 15 km off, or 5 km off with twice the M2.
-  for (const other of [
-    at(56.79, fit),
-    at(56.7, {
-      ...fit,
-      ...station({ ...BASE, M2: 1 }, fit.id),
-      source: fit.source,
-    } as Station),
-  ]) {
-    const results = new Map([
-      [relay.id, { id: relay.id, accepted: true, score: 70, issues: [] }],
-      [other.id, { id: other.id, accepted: true, score: 82, issues: [] }],
-    ]);
+  // Linked to both relays, the fit makes one gauge of the three records.
+  const both = linked([
+    "gesla/halmstad-hal-swe-cmems",
+    "gesla/halmstad_sjov-35115-swe-smhi",
+  ]);
+  const one = rank(both, { [both.id]: 82, [relay.id]: 70, [copy.id]: 60 });
+  expect([...one.values()].filter((r) => r.accepted).map((r) => r.id)).toEqual([
+    both.id,
+  ]);
+  // Relays superseded by different operators stay two gauges.
+  const apart = new Map<string, any>([
+    [both.id, { id: both.id, accepted: true, score: 82, issues: [] }],
+    ...[relay, copy].map((s, i): [string, any] => [
+      s.id,
+      {
+        id: s.id,
+        accepted: false,
+        reason: "superseded",
+        redundant: `noaa/${i}`,
+        score: 0,
+        issues: [],
+      },
+    ]),
+  ]);
+  expect(() =>
     deduplicateByGauge(
-      [relay.id, other.id],
-      new Map([relay, other].map((s) => [s.id, s])),
-      results as any,
+      [relay.id, copy.id, both.id],
+      new Map(
+        [
+          relay,
+          copy,
+          both,
+          station(BASE, "noaa/0"),
+          station(BASE, "noaa/1"),
+        ].map((s) => [s.id, s]),
+      ),
+      apart,
       new Map(),
-    );
-    expect(results.get(relay.id)!.accepted).toBe(true);
-  }
+    ),
+  ).not.toThrow();
+  // Without a link the fit joins no relay.
+  const alone = rank(linked([]), {
+    [fit.id]: 82,
+    [relay.id]: 70,
+    [copy.id]: 60,
+  });
+  expect([...alone.values()].every((r) => r.accepted)).toBe(true);
 });
 
 test("two fits of one source meet only at their own positions", () => {

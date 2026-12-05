@@ -1,15 +1,48 @@
 sources:
+  - pegelonline/9510075
+  - ticon/helgolandsdhafen-9510075-deu-wsv
   - ticon/helgolandtg-hel-deu-cmems
+redirect_from:
+  - /tides/de/helgoland-sudhafen/
+  - /tides/de/helgolandsdhafen/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9510075:
+      position: [54.174972, 7.894313]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/helgolandsdhafen-9510075-deu-wsv:
+      position: [54.176601, 7.895213]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9510075
+        score: 66
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 0
+          amplitude: 1
+          coverage: 0.004
     ticon/helgolandtg-hel-deu-cmems:
       position: [54.178902, 7.89]
       coastline: unverifiable
       quality:
         accepted: false
         reason: duplicate
-        redundant: pegelonline/9510070
+        redundant: pegelonline/9510075
         score: 58
         factors:
           epoch: 0.617

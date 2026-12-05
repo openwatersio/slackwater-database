@@ -1,15 +1,33 @@
 sources:
+  - pegelonline/9420040
   - ticon/wangeroogetg-wan-deu-cmems
+  - ticon/wangeroogewest-9420040-deu-wsv
+redirect_from:
+  - /tides/de/wangerooge-west/
+  - /tides/de/wangeroogewest/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9420040:
+      position: [53.776238, 7.867938]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
     ticon/wangeroogetg-wan-deu-cmems:
       position: [53.806, 7.929]
       coastline: unverifiable
       quality:
         accepted: false
         reason: duplicate
-        redundant: pegelonline/9420030
+        redundant: pegelonline/9420040
         score: 43
         factors:
           epoch: 0.615
@@ -18,3 +36,18 @@ computed:
           quality: 0
           amplitude: 1
           coverage: 0.001
+    ticon/wangeroogewest-9420040-deu-wsv:
+      position: [53.777821, 7.868833]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9420040
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

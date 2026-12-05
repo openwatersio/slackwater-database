@@ -1,7 +1,9 @@
 sources:
   - pegelonline/9530010
   - ticon/eidersperrwerkap-9530010-deu-wsv
+  - ticon/eidersptg-eid-deu-cmems
 redirect_from:
+  - /tides/de/eider-sp/
   - /tides/de/eidersperrwerkap/
 # Written by `npm run stations`. Do not edit.
 computed:
@@ -34,3 +36,20 @@ computed:
           quality: 0
           amplitude: 1
           coverage: 0
+    ticon/eidersptg-eid-deu-cmems:
+      position: [54.265999, 8.842]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9530010
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (-1.381) > MLW (-1.404)

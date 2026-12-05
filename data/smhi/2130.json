@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2130.json",
     "stillwell": {
       "series": "smhi/2130",
+      "same_as": [
+        "cmems/Kungsvik",
+        "gesla/kungsvik-2130-swe-smhi",
+        "gesla/kungsvik-kun-swe-cmems"
+      ],
       "version": "979fff8941d71b1d",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

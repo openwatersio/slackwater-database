@@ -1,6 +1,9 @@
 sources:
   - pegelonline/4910060
+  - ticon/brementg-bre-deu-cmems
   - ticon/oslebshausen-4910060-deu-wsv
+redirect_from:
+  - /tides/de/bremen/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -14,6 +17,21 @@ computed:
           epoch: 1
           recency: 0.97
           source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.001
+    ticon/brementg-bre-deu-cmems:
+      position: [53.119999, 8.712]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/4910060
+        score: 58
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
           quality: 1
           amplitude: 1
           coverage: 0.001

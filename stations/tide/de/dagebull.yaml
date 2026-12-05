@@ -1,8 +1,10 @@
 sources:
   - pegelonline/9570040
   - ticon/dagebll-9570040-deu-wsv
+  - ticon/dagebuelltg-dag-deu-cmems
 redirect_from:
   - /tides/de/dagebll/
+  - /tides/de/dagebuell/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -38,3 +40,20 @@ computed:
           coverage: 0.003
         issues:
           - MLWS (3.513) > MLW (3.494)
+    ticon/dagebuelltg-dag-deu-cmems:
+      position: [54.730999, 8.687]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9570040
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.001
+        issues:
+          - MLWS (-1.406) > MLW (-1.506)

@@ -76,6 +76,8 @@ export function fitLicense(
 export interface StillwellProvenance {
   /** The Stillwell series, `<source>/<source id>`. */
   series: string;
+  /** The series Stillwell links to the same gauge. */
+  same_as: string[];
   /** Stillwell's digest of the fit's window and kept constants. */
   version: string;
   /** When Stillwell ran the fit. */
@@ -356,6 +358,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     throw new Error(`${fit.id}: its constants predict no mean range`);
   const provenance: StillwellProvenance = {
     series: station.id,
+    same_as: [...(station.same_as ?? [])].sort(),
     version: fit.version,
     fitted: fit.fitted.toISOString(),
     engine: fit.engine,

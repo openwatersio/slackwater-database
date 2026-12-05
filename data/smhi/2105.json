@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2105.json",
     "stillwell": {
       "series": "smhi/2105",
+      "same_as": [
+        "cmems/Ringhals",
+        "gesla/ringhals-2105-swe-smhi",
+        "gesla/ringhals-rin-swe-cmems"
+      ],
       "version": "6720de85be620e41",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

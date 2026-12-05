@@ -1,8 +1,10 @@
 sources:
   - pegelonline/9610025
   - ticon/schleimndesp-9610025-deu-wsv
+  - ticon/schleimuendetg-sch-deu-cmems
 redirect_from:
   - /tides/de/schleimndesp/
+  - /tides/de/schleimuende/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -40,3 +42,21 @@ computed:
         issues:
           - MLWS (4.998) > MLW (4.944)
           - MHWS (5.116) < MHW (5.169)
+    ticon/schleimuendetg-sch-deu-cmems:
+      position: [54.673, 10.034]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610025
+        score: 43
+        factors:
+          epoch: 0.612
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.003
+        issues:
+          - MLWS (0.05) > MLW (-0.003)
+          - MHWS (0.172) < MHW (0.227)

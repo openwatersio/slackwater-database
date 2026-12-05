@@ -169,13 +169,6 @@ export function originatorInId(ticonId: string): string | undefined {
     return jhodRecord(parts.at(-3)!);
   if (parts.at(-1) === "jodc_jma" && parts.at(-2) === "jpn")
     return jmaRecord(parts.at(-3)!);
-  // Its SMHI relays carry SMHI's station number, which is the id of the
-  // record Stillwell fits from SMHI's own series.
-  if (parts.at(-1) === "smhi" && parts.at(-2) === "swe")
-    return `smhi/${parts.at(-3)}`;
-  // Its WSV relays carry the PEGELONLINE gauge number, likewise.
-  if (parts.at(-1) === "wsv" && parts.at(-2) === "deu")
-    return `pegelonline/${parts.at(-3)}`;
   return undefined;
 }
 

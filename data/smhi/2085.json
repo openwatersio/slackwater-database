@@ -13,6 +13,11 @@
     "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2085.json",
     "stillwell": {
       "series": "smhi/2085",
+      "same_as": [
+        "cmems/Oskarshamn",
+        "gesla/oskarshamn-2085-swe-smhi",
+        "gesla/oskarshamn-osk-swe-cmems"
+      ],
       "version": "27dcf8553d1017d4",
       "fitted": "2026-12-01T17:30:06.987Z",
       "engine": "@slackwater/engine@1.0.0-beta.17",

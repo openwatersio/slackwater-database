@@ -1,7 +1,9 @@
 sources:
   - pegelonline/9610050
+  - ticon/kieltg-kie-deu-cmems
   - ticon/ltkiel-9610050-deu-wsv
 redirect_from:
+  - /tides/de/kiel/
   - /tides/de/ltkiel/
 # Written by `npm run stations`. Do not edit.
 computed:
@@ -22,6 +24,24 @@ computed:
         issues:
           - MLWS (4.98) > MLW (4.925)
           - MHWS (5.099) < MHW (5.152)
+    ticon/kieltg-kie-deu-cmems:
+      position: [54.500332, 10.275]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610050
+        score: 58
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0.003
+        issues:
+          - MLWS (0.011) > MLW (-0.044)
+          - MHWS (0.127) < MHW (0.183)
     ticon/ltkiel-9610050-deu-wsv:
       position: [54.499585, 10.273262]
       coastline: unverifiable

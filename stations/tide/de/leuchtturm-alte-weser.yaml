@@ -1,7 +1,9 @@
 sources:
   - pegelonline/9460040
+  - ticon/altewesertg-alt-deu-cmems
   - ticon/leuchtturmalteweser-9460040-deu-wsv
 redirect_from:
+  - /tides/de/alte-weser/
   - /tides/de/leuchtturmalteweser/
 # Written by `npm run stations`. Do not edit.
 computed:
@@ -16,6 +18,21 @@ computed:
           epoch: 1
           recency: 0.97
           source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+    ticon/altewesertg-alt-deu-cmems:
+      position: [53.8633, 8.1275]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9460040
+        score: 58
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
           quality: 1
           amplitude: 1
           coverage: 0
