@@ -54,12 +54,7 @@ const { version } = JSON.parse(
 );
 // The catalogue reads data/, stations/, and metadata/ from the repo root.
 const catalogue = await loadProductionCatalogue(join(root, "..", ".."));
-const chsPorts = new Set(
-  catalogue.stationFiles
-    .filter(({ kind, provider }) => kind === "tide" && provider === "chs")
-    .map(({ sources }) => sources[0]),
-);
-const chsAvailability: Readonly<Record<string, boolean>> = iwls.ports;
+const chsAvailability = new Map(Object.entries(iwls.ports));
 const gauges: Readonly<Record<string, { gauge: string; datum: string }>> =
   stillwell.gauges;
 const remainingChsCodes = new Map(Object.entries(chsCodes.stations));
@@ -98,16 +93,22 @@ for (const station of catalogue.stations) {
   ) {
     station.stillwell_gauge = gauge.gauge;
   }
-  if (chsPorts.has(station.id) && Object.hasOwn(chsAvailability, station.id)) {
-    station.chs_live = {
-      available: chsAvailability[station.id]!,
-      checked_at: iwls.checked_at,
-    };
+  if (station.kind !== "current" && code !== undefined) {
+    const available = chsAvailability.get(code);
+    if (available !== undefined) {
+      station.chs_live = { available, checked_at: iwls.checked_at };
+      chsAvailability.delete(code);
+    }
   }
 }
 if (remainingChsCodes.size) {
   throw new Error(
     `CHS codes for unknown stations: ${[...remainingChsCodes.keys()].join(", ")}`,
+  );
+}
+if (chsAvailability.size) {
+  throw new Error(
+    `CHS availability for unknown tide codes: ${[...chsAvailability.keys()].join(", ")}`,
   );
 }
 // Ratios are cached under their model inputs, so only changed records are

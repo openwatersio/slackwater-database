@@ -455,5 +455,5 @@ class Station internal constructor(
     }
 }
 
-/** Dated result of checking a curated tide port for recent IWLS observations. */
+/** Dated result of checking a CHS tide station for recent IWLS observations. */
 data class ChsLive(val available: Boolean, val checkedAt: String)

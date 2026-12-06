@@ -10,7 +10,7 @@ The reference data the database builder derives station fields from, and where e
 
 `stillwell-gauges.json` is selected from the [Stillwell station catalogue](https://stillwell.openwaters.io/stations.parquet), credited to Stillwell, Open Waters, under CC BY 4.0. Refresh it with `npm run refresh:stillwell-gauges -w packages/stations`. The selector takes active, commercially usable gauges with recent observations in the gauge frame at intervals of 15 minutes or less. The database uses those links where the gauge and tide record agree on chart datum and the record includes the necessary offsets.
 
-`chs-live.json` records availability checks on the existing curated CHS tide ports. Run `npm run --silent check:chs-live -w packages/stations`, review the output, and replace the snapshot after a successful check. The script resolves the ports by their public station codes and checks the preceding hour for usable IWLS observations. The snapshot contains Slackwater IDs, a check time and availability results.
+`chs-live.json` records availability checks for operating IWLS gauges that advertise observations and match a Slackwater tide record by public CHS station code. Run `npm run --silent check:chs-live -w packages/stations`, review the output, and replace the snapshot after a successful check. The check covers the preceding hour. The snapshot contains public station codes, a check time and availability results.
 
 ## Place names
 

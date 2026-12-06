@@ -1057,7 +1057,7 @@ private func requireText(_ value: String?, _ bytes: [UInt8]?) throws {
   if bytes != nil, value == nil { throw InvalidStationDatabase() }
 }
 
-/// Dated result of checking a curated tide port for recent IWLS observations.
+/// Dated result of checking a CHS tide station for recent IWLS observations.
 public struct ChsLive: Sendable, Equatable {
   public let available: Bool
   public let checkedAt: String

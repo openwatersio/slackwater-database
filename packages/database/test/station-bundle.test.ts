@@ -175,7 +175,7 @@ describe("live observation metadata", () => {
       legacy_id: "chs-victoria",
       chs_station_code: "07120",
       chs_live: {
-        available: iwls.ports["chs-victoria"],
+        available: iwls.ports["07120"],
         checked_at: iwls.checked_at,
       },
     });
@@ -200,7 +200,9 @@ describe("live observation metadata", () => {
         .map(({ id }) => id),
     );
     expect(
-      Object.fromEntries(codes.map((s) => [s.legacy_id, s.chs_station_code])),
+      Object.fromEntries(
+        codes.map((s) => [s.legacy_id ?? s.id, s.chs_station_code]),
+      ),
     ).toEqual(chsCodes.stations);
     expect(
       new Set(codes.map((s) => `${s.kind}/${s.chs_station_code}`)).size,
@@ -213,6 +215,9 @@ describe("live observation metadata", () => {
     }
     expect(byId("chs-victoria")?.chs_station_code).toBe("07120");
     expect(byId("chs-arran-rapids")?.chs_station_code).toBe("08064");
+    for (const code of ["07279", "07786"] as const) {
+      expect(byId(`chs/${code}`)?.chs_station_code).toBe(code);
+    }
     expect(byId("chs-malibu-rapids")).not.toHaveProperty("chs_station_code");
   });
 
@@ -235,10 +240,11 @@ describe("live observation metadata", () => {
     expect(byId("noaa/9447130")?.stillwell_gauge).toBe(
       gauges["noaa/9447130"]?.gauge,
     );
+    expect(Object.keys(iwls.ports).length).toBeGreaterThan(10);
     expect(
       Object.fromEntries(
-        allStations.flatMap(({ legacy_id, chs_live }) =>
-          chs_live ? [[legacy_id, chs_live]] : [],
+        allStations.flatMap(({ chs_station_code, chs_live }) =>
+          chs_live ? [[chs_station_code, chs_live]] : [],
         ),
       ),
     ).toEqual(

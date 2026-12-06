@@ -19,7 +19,7 @@ import java.nio.ByteOrder
 import kotlin.math.sign
 
 /**
- * Result of a dated check for recent IWLS observations at a curated tide port.
+ * Result of a dated check for recent IWLS observations at a CHS tide station.
  */
 @Suppress("unused")
 internal class ChsLive : Table() {

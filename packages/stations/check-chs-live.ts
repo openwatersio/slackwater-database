@@ -1,5 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { readStationFiles } from "./station-files.ts";
+import tideStations from "../../sources/chs/stations.json" with { type: "json" };
 import chsCodes from "../../metadata/chs-station-codes.json" with { type: "json" };
 
 const BASE = "https://api-iwls.dfo-mpo.gc.ca/api/v1";
@@ -21,13 +22,37 @@ async function get(path: string): Promise<unknown[]> {
   return rows;
 }
 
-const ports = readStationFiles().filter(
-  ({ kind, provider }) => kind === "tide" && provider === "chs",
-);
-const stations = (await get("stations?time-series-code=wlp")) as IwlsStation[];
-if (!stations.length) throw new Error("IWLS returned no tide stations");
-const byCode = new Map(stations.map((station) => [station.code, station]));
 const codes: Readonly<Record<string, string>> = chsCodes.stations;
+const tideIds = [
+  ...tideStations.map(({ id }) => id),
+  ...readStationFiles().flatMap(({ kind, provider, sources: [id] }) =>
+    kind === "tide" && provider === "chs" && id ? [id] : [],
+  ),
+];
+const tideCodes = new Set(
+  tideIds.map((id) => {
+    const code = codes[id];
+    if (!code) throw new Error(`${id}: CHS tide record lacks a public code`);
+    return code;
+  }),
+);
+const stations = (await get("stations?time-series-code=wlo")) as IwlsStation[];
+const candidates = stations.filter(
+  (station) =>
+    tideCodes.has(station.code) &&
+    station.operating === true &&
+    station.timeSeries?.some(({ code }) => code === "wlo"),
+);
+if (
+  !candidates.length ||
+  new Set(candidates.map(({ code }) => code)).size !== candidates.length
+)
+  throw new Error(
+    "IWLS returned no eligible gauges or duplicate station codes",
+  );
+console.error(
+  `Checking recent observations from ${candidates.length} CHS tide gauges`,
+);
 
 const now = new Date();
 const start = new Date(now.getTime() - HOUR_MS);
@@ -38,29 +63,14 @@ const query = new URLSearchParams({
   resolution: "FIFTEEN_MINUTES",
 });
 const results: Record<string, boolean> = {};
-for (const {
-  sources: [id],
-} of ports) {
-  const code = id === undefined ? undefined : codes[id];
-  if (!id || !code)
-    throw new Error(`${id}: curated CHS tide port lacks a public code`);
-  const match = byCode.get(code);
-  if (!match || !match.id || !Array.isArray(match.timeSeries)) {
-    throw new Error(`${id}: IWLS tide port could not be resolved`);
-  }
-  // IWLS allows three requests per second and thirty per minute.
-  if (
-    match.operating === false ||
-    !match.timeSeries.some(({ code }) => code === "wlo")
-  ) {
-    results[id] = false;
-    continue;
-  }
-  await delay(500);
+for (const station of candidates) {
+  if (!station.id) throw new Error(`${station.code}: missing IWLS identifier`);
+  // IWLS allows thirty requests per minute.
+  await delay(2_100);
   const readings = await get(
-    `stations/${encodeURIComponent(match.id)}/data?${query}`,
+    `stations/${encodeURIComponent(station.id)}/data?${query}`,
   );
-  results[id] = readings.some((row) => {
+  results[station.code] = readings.some((row) => {
     if (!row || typeof row !== "object") return false;
     const { eventDate, qcFlagCode, value } = row as Record<string, unknown>;
     const time = typeof eventDate === "string" ? Date.parse(eventDate) : NaN;

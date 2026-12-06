@@ -240,7 +240,7 @@ table Quality {
   seasonal_dominant: bool;
 }
 
-/// Result of a dated check for recent IWLS observations at a curated tide port.
+/// Result of a dated check for recent IWLS observations at a CHS tide station.
 table ChsLive {
   available: bool;
   checked_at: string (required);

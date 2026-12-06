@@ -1414,7 +1414,7 @@ public struct Slackwater_Quality: FlatBufferObject, Verifiable {
   }
 }
 
-///  Result of a dated check for recent IWLS observations at a curated tide port.
+///  Result of a dated check for recent IWLS observations at a CHS tide station.
 public struct Slackwater_ChsLive: FlatBufferObject, Verifiable {
 
   static func validateVersion() { FlatBuffersVersion_25_9_23() }

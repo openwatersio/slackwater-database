@@ -90,6 +90,10 @@ describe("station routes", () => {
     expect(stationRouteBySlug("tide", "victoria")?.formerPaths).toContain(
       "/tides/ca/bc/victoria-harbour/",
     );
+    expect(stationRouteBySlug("tide", "sandy-cove-bc")?.stationIds).toEqual([
+      "chs/07786",
+      "ticon/sandy_cove_bc-7786-can-meds",
+    ]);
     expect(stationRouteBySlug("current", "boundary-pass")?.stationIds).toEqual([
       "noaa-boundary-pass",
       "noaa/PUG1717",
