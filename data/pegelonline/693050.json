@@ -1,0 +1,109 @@
+{
+  "name": "GRAFENBRÜCK OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.842043,
+  "longitude": 13.625712,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "693050",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=693050",
+    "stillwell": {
+      "series": "pegelonline/693050",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "3de32ced0cfefbc0",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 89870,
+      "years": 12,
+      "inputs": "83531ca2d5c6e44e",
+      "held_out": {
+        "year": 2022,
+        "hours": 5909,
+        "rms_m": 0.0092817335066506,
+        "variance_explained": 0.10067418618615187,
+        "ratio": 0.7950900910039621
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.509,
+    "MHHW": 4.479,
+    "MHW": 4.488,
+    "MSL": 4.473,
+    "MTL": 4.485,
+    "MLW": 4.483,
+    "MLLW": 4.466,
+    "LAT": 4.423
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.031,
+      "phase": 298.05
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 33.8
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 237.54
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 247.32
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 280.94
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 109.36
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 84.35
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 272.61
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 312.36
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.004,
+      "phase": 73.28
+    }
+  ],
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2021-12-31"
+  }
+}

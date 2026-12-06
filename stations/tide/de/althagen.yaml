@@ -1,8 +1,38 @@
 sources:
+  - pegelonline/9650024
   - ticon/althagen-9650024-deu-wsv
+  - ticon/althagentg-alt-deu-cmems
+redirect_from:
+  - /tides/de/althagen-mecklenburg-vorpommern/
+  - /tides/de/althagen-pegelonline-9650024/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9650024:
+      position: [54.371757, 12.41896]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.607
+        issues:
+          - MHHW (5.193) < MHW (5.194)
+          - MLWS (5.104) > MLW (4.982)
+          - MHWS (5.106) < MHW (5.194)
+          - MLW (4.982) < LAT (5.038)
+          - HAT (5.142) < MHHW (5.193)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 0.40cm < 2cm threshold
+          - "Missing constituents for prediction: M2, K1"
+          - "Seasonal curve peak (0.063m) exceeds the principal tide M2+S2+K1+O1 (0.002m): the yearly swing exceeds the daily one"
     ticon/althagen-9650024-deu-wsv:
       position: [54.371756, 12.418957]
       coastline: unverifiable
@@ -24,3 +54,23 @@ computed:
           - MHWS (5.094) < MHW (5.159)
           - Modeled tidal range 0.40cm < 2cm threshold
           - "Seasonal curve peak (0.059m) exceeds the principal tide M2+S2+K1+O1 (0.002m): the yearly swing exceeds the daily one"
+    ticon/althagentg-alt-deu-cmems:
+      position: [54.3769, 12.4194]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.244
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.615
+        issues:
+          - MLWS (-0.002) > MLW (-0.003)
+          - MHWS (0.002) < MHW (0.004)
+          - Tidal range 0.70cm < 2cm threshold
+          - "Seasonal curve peak (0.062m) exceeds the principal tide M2+S2+K1+O1 (0.006m): the yearly swing exceeds the daily one"

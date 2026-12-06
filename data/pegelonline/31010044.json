@@ -1,0 +1,106 @@
+{
+  "name": "NIENBRÜGGE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.379196,
+  "longitude": 9.228532,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010044",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010044",
+    "stillwell": {
+      "series": "pegelonline/31010044",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "a9a982bbc79179de",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 96365,
+      "years": 11,
+      "inputs": "ffe8b4290d1719df",
+      "held_out": {
+        "year": 2024,
+        "hours": 7100,
+        "rms_m": 0.02983045990084109,
+        "variance_explained": 0.0009080945571751098,
+        "ratio": 1.3404475553348643
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 50.326,
+    "LAT": 50.297,
+    "MHWS": 50.312,
+    "MLWS": 50.311,
+    "MHHW": 50.35,
+    "MHW": 50.35,
+    "MSL": 50.311,
+    "MTL": 50.311,
+    "MLW": 50.271,
+    "MLLW": 50.271
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8755,
+    "inferred_hours": 5
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.007,
+      "phase": 182.94
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 122.83
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 108.53
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 64.92
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 198.26
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.001,
+      "phase": 92.64
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 52.15
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-02-01",
+    "end": "2024-01-31"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,5 +1,8 @@
 sources:
   - ticon/breitenberg-5970038-deu-wsv
+  - pegelonline/5970038
+redirect_from:
+  - /tides/de/breitenberg-pegelonline-5970038/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -16,3 +19,20 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.078
+    pegelonline/5970038:
+      position: [53.927679, 9.632319]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (4.774) > MLW (4.771)
+          - Chart datum SKN is 0.61 m above the fit's LAT, more than 0.5 m

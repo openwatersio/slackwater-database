@@ -1,0 +1,109 @@
+{
+  "name": "BERLIN-MÜHLENDAMM UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.514897,
+  "longitude": 13.40869,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "582730",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=582730",
+    "stillwell": {
+      "series": "pegelonline/582730",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "be0020e30e0a2aa4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "8545c74d1210119c",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.01259321264999704,
+        "variance_explained": -0.02352325488325402,
+        "ratio": 0.8458895421250548
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.801,
+    "LAT": 2.749,
+    "MHHW": 2.816,
+    "MHW": 2.815,
+    "MSL": 2.777,
+    "MTL": 2.782,
+    "MLW": 2.749,
+    "MLLW": 2.749
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.02,
+      "phase": 324.13
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 334.94
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 345.41
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 10.08
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 24.96
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 42.55
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 136
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 233.57
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

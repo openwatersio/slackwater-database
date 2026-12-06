@@ -1,0 +1,25 @@
+sources:
+  - pegelonline/31010080
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/31010080:
+      position: [52.335237, 10.517134]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.698
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MLW (65.018) < LAT (65.025)
+          - HAT (65.122) < MHHW (65.124)
+          - MHHW (65.124) < MHW (65.125)
+          - Stillwell names no chart datum for its station
+          - "Missing constituents for prediction: M2, O1"

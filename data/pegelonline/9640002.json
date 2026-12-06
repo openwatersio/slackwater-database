@@ -1,0 +1,136 @@
+{
+  "name": "ROSTOCK MÜHLENDAMM OW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.082438,
+  "longitude": 12.154273,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9640002",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9640002",
+    "stillwell": {
+      "series": "pegelonline/9640002",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "aaab1c8fe20575a2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 164897,
+      "years": 19,
+      "inputs": "9d0f8bc8cde06da7",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.0413109518118889,
+        "variance_explained": 0.05133214360744376,
+        "ratio": 1.166733686616331
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.364,
+    "LAT": 5.3,
+    "MHWS": 5.346,
+    "MLWS": 5.33,
+    "MHHW": 5.391,
+    "MHW": 5.381,
+    "MSL": 5.338,
+    "MTL": 5.333,
+    "MLW": 5.284,
+    "MLLW": 5.286
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.016,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26280,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.015,
+      "phase": 182.82
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.01,
+      "phase": 211.76
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.002,
+      "phase": 137.71
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 214.92
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 320.8
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 135.27
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.007,
+      "phase": 184.12
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 83.78
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 182.18
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.002,
+      "phase": 192.37
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.002,
+      "phase": 83.8
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.001,
+      "phase": 300.65
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 280.25
+    }
+  ],
+  "datum_epoch": {
+    "start": "2009-02-01",
+    "end": "2012-01-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/5960020
   - ticon/horneburg-5960020-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5960020:
+      position: [53.512274, 9.591135]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 82
+        factors:
+          epoch: 0.859
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
     ticon/horneburg-5960020-deu-wsv:
       position: [53.512267, 9.591121]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 81
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5960020
+        score: 79
         factors:
           epoch: 0.89
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.143
+          coverage: 0

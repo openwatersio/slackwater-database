@@ -1,0 +1,121 @@
+{
+  "name": "VORSFELDE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.432888,
+  "longitude": 10.840641,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010090",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010090",
+    "stillwell": {
+      "series": "pegelonline/31010090",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "96d20ed42fcfe404",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 85533,
+      "years": 9,
+      "inputs": "0a04e3bcef769d42",
+      "held_out": {
+        "year": 2024,
+        "hours": 7367,
+        "rms_m": 0.018821937156002562,
+        "variance_explained": 0.1922734593742358,
+        "ratio": 0.7993336423491035
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 56.113,
+    "MHHW": 56.1,
+    "MHW": 56.093,
+    "MSL": 56.085,
+    "MTL": 56.087,
+    "MLW": 56.081,
+    "MLLW": 56.067,
+    "LAT": 56.054,
+    "MHWS": 56.092,
+    "MLWS": 56.078
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.011,
+      "phase": 310.66
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 77.35
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 229.76
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.013,
+      "phase": 353.75
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 137.89
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 39.42
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.006,
+      "phase": 195.49
+    },
+    {
+      "name": "SK3",
+      "amplitude": 0.001,
+      "phase": 140.64
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 65.07
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.001,
+      "phase": 229.69
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.003,
+      "phase": 230.91
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 27.6
+    }
+  ],
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

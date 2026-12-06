@@ -1,13 +1,36 @@
 sources:
+  - pegelonline/9610010
   - ticon/flensburg-9610010-deu-wsv
+  - ticon/flensburgtg-fle-deu-cmems
+redirect_from:
+  - /tides/de/flensburg-schleswig-holstein/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9610010:
+      position: [54.795057, 9.433018]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.215) < MHHW (5.22)
+          - MLWS (4.978) > MLW (4.92)
+          - MHWS (5.129) < MHW (5.189)
     ticon/flensburg-9610010-deu-wsv:
       position: [54.795049, 9.433011]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610010
         score: 81
         factors:
           epoch: 1
@@ -15,7 +38,25 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.002
+          coverage: 0
         issues:
           - MLWS (4.989) > MLW (4.941)
           - MHWS (5.133) < MHW (5.182)
+    ticon/flensburgtg-fle-deu-cmems:
+      position: [54.796001, 9.434]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610010
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.002
+        issues:
+          - MLWS (0.032) > MLW (-0.036)
+          - MHWS (0.174) < MHW (0.238)

@@ -1,0 +1,94 @@
+{
+  "name": "PIRNA",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 50.964585,
+  "longitude": 13.929755,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "501040",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=501040",
+    "stillwell": {
+      "series": "pegelonline/501040",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "8b20081b659221e1",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166458,
+      "years": 19,
+      "inputs": "8767d67c0ebfee24",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.04464882044124422,
+        "variance_explained": -0.003645648860575612,
+        "ratio": 0.925030451637839
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.565,
+    "LAT": 1.426,
+    "MHHW": 1.907,
+    "MHW": 1.904,
+    "MSL": 1.884,
+    "MTL": 1.809,
+    "MLW": 1.714,
+    "MLLW": 1.715
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.011,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 108,
+    "observed_hours": 78912,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.525,
+      "phase": 336.3
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.159,
+      "phase": 340
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 167.52
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 180.58
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 261.37
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

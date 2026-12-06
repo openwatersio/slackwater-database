@@ -1,0 +1,24 @@
+sources:
+  - pegelonline/5970074
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5970074:
+      position: [54.297692, 9.693628]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.967
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.435
+        issues:
+          - HAT (4.911) < MHHW (4.933)
+          - MLWS (4.841) > MLW (4.799)
+          - MHWS (4.904) < MHW (4.918)
+          - Stillwell names no chart datum for its station

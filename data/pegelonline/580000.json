@@ -1,0 +1,58 @@
+{
+  "name": "VOSSWINKEL OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.321344,
+  "longitude": 13.032437,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580000",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580000",
+    "stillwell": {
+      "series": "pegelonline/580000",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "577fbf596277a329",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 11710,
+      "years": 1,
+      "inputs": "8644d8bfb337161d",
+      "held_out": {
+        "year": 2024,
+        "hours": 8193,
+        "rms_m": 0.005353128451958273,
+        "variance_explained": 0.001565164162974364,
+        "ratio": 0.9627743301050221
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.334,
+    "MHHW": 2.333,
+    "MHW": 2.333,
+    "MSL": 2.332,
+    "MTL": 2.332,
+    "MLW": 2.332,
+    "MLLW": 2.331,
+    "LAT": 2.33
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [],
+  "epoch": {
+    "start": "2022-01-01",
+    "end": "2023-12-31"
+  }
+}

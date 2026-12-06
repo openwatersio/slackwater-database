@@ -1,0 +1,94 @@
+{
+  "name": "WAHMBECK",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.625616,
+  "longitude": 9.519728,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "43900105",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=43900105",
+    "stillwell": {
+      "series": "pegelonline/43900105",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "3f6ee675b9076c1f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "491c9285a3f8dc0a",
+      "held_out": {
+        "year": 2024,
+        "hours": 8635,
+        "rms_m": 0.04497593225302345,
+        "variance_explained": -0.0007043668427173522,
+        "ratio": 1.1988738034398954
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.604,
+    "LAT": 1.552,
+    "MHHW": 1.907,
+    "MHW": 1.884,
+    "MSL": 1.958,
+    "MTL": 1.793,
+    "MLW": 1.701,
+    "MLLW": 1.719
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166552,
+    "inferred_hours": 8
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.465,
+      "phase": 331.09
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.185,
+      "phase": 278.34
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 213.55
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 211.06
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 296.19
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

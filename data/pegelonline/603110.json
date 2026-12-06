@@ -1,0 +1,121 @@
+{
+  "name": "SCHWEDT SCHLEUSE AP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.070168,
+  "longitude": 14.323424,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "603110",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=603110",
+    "stillwell": {
+      "series": "pegelonline/603110",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "be0434dbc7e1c049",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166481,
+      "years": 19,
+      "inputs": "e0dfdd275cb96d08",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.027908088562450393,
+        "variance_explained": 0.03746810461059824,
+        "ratio": 0.8042085950638075
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.83,
+    "LAT": 5.325,
+    "MHWS": 5.51,
+    "MLWS": 5.504,
+    "MHHW": 5.496,
+    "MHW": 5.489,
+    "MSL": 5.507,
+    "MTL": 5.418,
+    "MLW": 5.348,
+    "MLLW": 5.354
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96432,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.234,
+      "phase": 339.06
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.081,
+      "phase": 319.52
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.003,
+      "phase": 312.85
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.004,
+      "phase": 106.93
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 146.41
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 359.8
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 136.19
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 197.57
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 244.73
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 356.93
+    }
+  ],
+  "datum_epoch": {
+    "start": "2014-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

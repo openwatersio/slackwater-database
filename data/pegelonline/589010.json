@@ -1,0 +1,86 @@
+{
+  "name": "WOLFSBRUCH UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.182159,
+  "longitude": 12.902642,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "589010",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=589010",
+    "stillwell": {
+      "series": "pegelonline/589010",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "3418e6c770118e23",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 143427,
+      "years": 19,
+      "inputs": "2300ddef5d5e949c",
+      "held_out": {
+        "year": 2024,
+        "hours": 6575,
+        "rms_m": 0.0038191154335425344,
+        "variance_explained": -0.025793383252425972,
+        "ratio": 0.9373863524440036
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.948,
+    "MHHW": 1.807,
+    "MHW": 1.805,
+    "MSL": 1.805,
+    "MTL": 1.804,
+    "MLW": 1.804,
+    "MLLW": 1.803,
+    "LAT": 1.703,
+    "MHWS": 1.806,
+    "MLWS": 1.804
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.097,
+      "phase": 12.32
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.032,
+      "phase": 111.47
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 359.78
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 352.07
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.023,
+      "phase": 319.89
+    }
+  ],
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

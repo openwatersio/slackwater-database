@@ -1,0 +1,81 @@
+{
+  "name": "NEUE MÜHLE SCHLEUSE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.297475,
+  "longitude": 13.649641,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "586280",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=586280",
+    "stillwell": {
+      "series": "pegelonline/586280",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "31f475369a3e8c39",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166108,
+      "years": 19,
+      "inputs": "e7386cdf3b1720bb",
+      "held_out": {
+        "year": 2024,
+        "hours": 8596,
+        "rms_m": 0.006181580390601161,
+        "variance_explained": -0.010107969435716457,
+        "ratio": 0.9376931302902343
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.274,
+    "LAT": 1.249,
+    "MHWS": 1.263,
+    "MLWS": 1.261,
+    "MHHW": 1.307,
+    "MHW": 1.307,
+    "MSL": 1.262,
+    "MTL": 1.277,
+    "MLW": 1.247,
+    "MLLW": 1.247
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 180,
+    "observed_hours": 131496,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.011,
+      "phase": 312.77
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 62.2
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-03-01",
+    "end": "2021-02-28"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

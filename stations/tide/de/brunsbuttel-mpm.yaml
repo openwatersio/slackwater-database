@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/5970094
+  - ticon/brunsbttelmpm-5970094-deu-wsv
+redirect_from:
+  - /tides/de/brunsbttelmpm/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5970094:
+      position: [53.887807, 9.148745]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 71
+        factors:
+          epoch: 0.322
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/brunsbttelmpm-5970094-deu-wsv:
+      position: [53.889399, 9.149845]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5970094
+        score: 68
+        factors:
+          epoch: 0.367
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

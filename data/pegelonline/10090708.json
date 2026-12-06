@@ -1,0 +1,156 @@
+{
+  "name": "KACHLET SCHLEUSE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.578228,
+  "longitude": 13.41269,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "10090708",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=10090708",
+    "stillwell": {
+      "series": "pegelonline/10090708",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "09f8cdd4a3861e28",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 159462,
+      "years": 18,
+      "inputs": "3d33a3cec475366d",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.0642589477796435,
+        "variance_explained": -0.011536254511028021,
+        "ratio": 0.9586597562954792
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.158,
+    "LAT": 1.295,
+    "MHWS": 1.762,
+    "MLWS": 1.741,
+    "MHHW": 1.744,
+    "MHW": 1.657,
+    "MSL": 1.752,
+    "MTL": 1.576,
+    "MLW": 1.494,
+    "MLLW": 1.562
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.018,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 204,
+    "observed_hours": 149040,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.369,
+      "phase": 54.65
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.109,
+      "phase": 214.9
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.003,
+      "phase": 241.37
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.004,
+      "phase": 73.07
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 244.24
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.003,
+      "phase": 32.76
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.002,
+      "phase": 226.34
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 112.61
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.009,
+      "phase": 56.26
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.002,
+      "phase": 19.18
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 307.57
+    },
+    {
+      "name": "2SK5",
+      "amplitude": 0.001,
+      "phase": 149.91
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 292.83
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 76.25
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 54.13
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.002,
+      "phase": 319.11
+    },
+    {
+      "name": "MNK2S2",
+      "amplitude": 0.001,
+      "phase": 78.98
+    }
+  ],
+  "datum_epoch": {
+    "start": "2008-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

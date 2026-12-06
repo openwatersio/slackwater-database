@@ -1,0 +1,84 @@
+{
+  "name": "AWK STROHBRÜCK",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.334833,
+  "longitude": 9.967772,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5970069",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5970069",
+    "stillwell": {
+      "series": "pegelonline/5970069",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e21fc62ea6741f15",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 95425,
+      "years": 11,
+      "inputs": "f0559c94be8fbf2d",
+      "held_out": {
+        "year": 2019,
+        "hours": 8524,
+        "rms_m": 0.006568432439503671,
+        "variance_explained": -0.006622252598710521,
+        "ratio": 0.8049207468401464
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 6.495,
+    "LAT": 6.466,
+    "MHHW": 6.506,
+    "MHW": 6.506,
+    "MSL": 6.478,
+    "MTL": 6.486,
+    "MLW": 6.467,
+    "MLLW": 6.467
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8735,
+    "inferred_hours": 25
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.007,
+      "phase": 312.72
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.009,
+      "phase": 246.14
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 35.49
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+  },
+  "epoch": {
+    "start": "2007-01-01",
+    "end": "2018-12-31"
+  }
+}

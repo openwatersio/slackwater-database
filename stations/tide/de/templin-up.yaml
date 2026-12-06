@@ -1,0 +1,27 @@
+sources:
+  - pegelonline/581210
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/581210:
+      position: [53.122249, 13.494754]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.967
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 0
+          coverage: 1
+        issues:
+          - MLW (0.427) < LAT (0.447)
+          - HAT (0.449) < MHHW (0.496)
+          - MLWS (0.447) > MLW (0.427)
+          - MHWS (0.448) < MHW (0.493)
+          - Stillwell names no chart datum for its station
+          - "Modeled tidal range unavailable: times array is empty"
+          - "Missing constituents for prediction: M2, S2, K1, O1"

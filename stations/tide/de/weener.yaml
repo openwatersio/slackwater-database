@@ -1,18 +1,36 @@
 sources:
+  - pegelonline/3790020
   - ticon/weener-3790020-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/3790020:
+      position: [53.161188, 7.371913]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (3.409) > MLW (3.324)
     ticon/weener-3790020-deu-wsv:
       position: [53.162697, 7.372719]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 83
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/3790020
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.118
+          coverage: 0.004

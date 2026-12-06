@@ -1,4 +1,5 @@
 sources:
+  - pegelonline/9610075
   - ticon/marienleuchte-9610075-deu-wsv
   - ticon/marienleuchtetg-mar-deu-cmems
 redirect_from:
@@ -6,11 +7,29 @@ redirect_from:
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9610075:
+      position: [54.49663, 11.238874]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (5) > MLW (4.954)
+          - MHWS (5.106) < MHW (5.156)
     ticon/marienleuchte-9610075-deu-wsv:
       position: [54.496622, 11.23886]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610075
         score: 81
         factors:
           epoch: 1
@@ -18,7 +37,7 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.001
+          coverage: 0
         issues:
           - MLWS (5.007) > MLW (4.965)
           - MHWS (5.107) < MHW (5.156)
@@ -28,7 +47,7 @@ computed:
       quality:
         accepted: false
         reason: duplicate
-        redundant: ticon/marienleuchte-9610075-deu-wsv
+        redundant: pegelonline/9610075
         score: 37
         factors:
           epoch: 0.338

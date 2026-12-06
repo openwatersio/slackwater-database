@@ -1,8 +1,27 @@
 sources:
+  - pegelonline/9510066
   - ticon/bakez-9510066-deu-wsv
+redirect_from:
+  - /tides/de/bake-z/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9510066:
+      position: [54.013519, 8.314602]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.061
+        issues:
+          - Stillwell names no chart datum for its station
     ticon/bakez-9510066-deu-wsv:
       position: [54.015128, 8.315569]
       coastline: unverifiable

@@ -1,0 +1,111 @@
+{
+  "name": "HAHLEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.297311,
+  "longitude": 8.868901,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010041",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010041",
+    "stillwell": {
+      "series": "pegelonline/31010041",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "1439a93a2a36649c",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 94381,
+      "years": 11,
+      "inputs": "a60d01ab8ba494fc",
+      "held_out": {
+        "year": 2024,
+        "hours": 7936,
+        "rms_m": 0.0177780363004428,
+        "variance_explained": 0.07779142411948547,
+        "ratio": 1.0614159958168967
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 50.305,
+    "LAT": 50.273,
+    "MHWS": 50.292,
+    "MLWS": 50.285,
+    "MHHW": 50.321,
+    "MHW": 50.32,
+    "MSL": 50.289,
+    "MTL": 50.285,
+    "MLW": 50.25,
+    "MLLW": 50.249
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8755,
+    "inferred_hours": 5
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 112.27
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.01,
+      "phase": 146.62
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 179.8
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 74.44
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 343.58
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 226.31
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 317.58
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.001,
+      "phase": 250.51
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-02-01",
+    "end": "2024-01-31"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

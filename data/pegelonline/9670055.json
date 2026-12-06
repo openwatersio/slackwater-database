@@ -1,0 +1,135 @@
+{
+  "name": "WITTOWER FÄHRE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.557594,
+  "longitude": 13.245135,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9670055",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9670055",
+    "stillwell": {
+      "series": "pegelonline/9670055",
+      "same_as": [
+        "cmems/WittowerFaehreTG",
+        "gesla/wittowerfaehretg-wit-deu-cmems",
+        "gesla/wittowerfhre-9670055-deu-wsv"
+      ],
+      "chart_datum": "MSL",
+      "version": "dc88b7d678a19269",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166482,
+      "years": 19,
+      "inputs": "994aa66424ce0795",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.039603287958971126,
+        "variance_explained": 0.049722159376409336,
+        "ratio": 1.0262793146910703
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.181,
+    "LAT": 5.013,
+    "MHWS": 5.124,
+    "MLWS": 5.107,
+    "MHHW": 5.192,
+    "MHW": 5.192,
+    "MSL": 5.116,
+    "MTL": 5.114,
+    "MLW": 5.036,
+    "MLLW": 5.036
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.017,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 168,
+    "observed_hours": 122736,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.052,
+      "phase": 202.78
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.033,
+      "phase": 229.82
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.008,
+      "phase": 184.74
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 210.5
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.005,
+      "phase": 209.41
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 91.16
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 239.73
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.006,
+      "phase": 273.69
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 260.27
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 246.99
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.001,
+      "phase": 63.16
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 19.1
+    }
+  ],
+  "datum_epoch": {
+    "start": "2011-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

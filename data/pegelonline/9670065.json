@@ -1,0 +1,185 @@
+{
+  "name": "SASSNITZ",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.508293,
+  "longitude": 13.636651,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9670065",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9670065",
+    "stillwell": {
+      "series": "pegelonline/9670065",
+      "same_as": [
+        "cmems/SassnitzTG",
+        "gesla/sassnitz-9670065-deu-wsv",
+        "gesla/sassnitztg-sas-deu-cmems"
+      ],
+      "chart_datum": "MSL",
+      "version": "3b5806ba4bbd5dda",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "5d60ac546f11be29",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.06765509612389473,
+        "variance_explained": 0.041386987872892744,
+        "ratio": 1.0053875210041918
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.184,
+    "LAT": 4.985,
+    "MHWS": 5.11,
+    "MLWS": 5.081,
+    "MHHW": 5.187,
+    "MHW": 5.185,
+    "MSL": 5.096,
+    "MTL": 5.095,
+    "MLW": 5.004,
+    "MLLW": 5.001
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.029,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.056,
+      "phase": 203.14
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.031,
+      "phase": 229.4
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.013,
+      "phase": 134.16
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 344.41
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.008,
+      "phase": 144.13
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.001,
+      "phase": 214.1
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.002,
+      "phase": 96.72
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.003,
+      "phase": 234.94
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.001,
+      "phase": 273.92
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.011,
+      "phase": 264.62
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.001,
+      "phase": 21.33
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 236.03
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.004,
+      "phase": 232.36
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 336.31
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 217.89
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.001,
+      "phase": 231.22
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.001,
+      "phase": 8.17
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 296.35
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.002,
+      "phase": 82.89
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.001,
+      "phase": 102.53
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 23.37
+    },
+    {
+      "name": "3M(SK)2",
+      "amplitude": 0.001,
+      "phase": 193.62
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

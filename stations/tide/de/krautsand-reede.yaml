@@ -1,0 +1,38 @@
+sources:
+  - pegelonline/5970031
+  - ticon/krautsandreede-5970031-deu-wsv
+redirect_from:
+  - /tides/de/krautsandreede/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5970031:
+      position: [53.754705, 9.391187]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 69
+        factors:
+          epoch: 0.215
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (3.806) > MLW (3.764)
+    ticon/krautsandreede-5970031-deu-wsv:
+      position: [53.756276, 9.392312]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5970031
+        score: 66
+        factors:
+          epoch: 0.274
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

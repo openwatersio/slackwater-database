@@ -6,7 +6,7 @@ import { loadProductionCatalogue } from "./load-catalogue.ts";
 import { SEPARATE_TWINS, separatedTwins, staleSeparations } from "./merges.ts";
 import { cleanName, isRegionContext } from "./name-cleanup.ts";
 import { classifyPosition } from "./position-audit.ts";
-import { TCD_MAX_CONSTITUENTS, tcdConstituentNames } from "./tcd-limit.ts";
+import { TCD_MAX_STATION_LOSS, tcdConstituents } from "./tcd-limit.ts";
 import {
   filePath,
   planStationFiles,
@@ -38,11 +38,12 @@ const catalogue = await loadProductionCatalogue(ROOT, files, quality);
 // stricter: it needs every name in the engine's catalog.
 void catalogue.constituents;
 
-// The TCD export fits libtcd's constituent table.
-const tcdNames = tcdConstituentNames(catalogue.stations);
+// The TCD export leaves out the smallest constituents past libtcd's table,
+// and no station loses enough of its tide for a prediction to miss.
+const [worstLoss] = tcdConstituents(catalogue.stations).losses;
 assert.ok(
-  tcdNames.size <= TCD_MAX_CONSTITUENTS,
-  `the TCD export would write ${tcdNames.size} constituents, and libtcd holds ${TCD_MAX_CONSTITUENTS}`,
+  !worstLoss || worstLoss.rss <= TCD_MAX_STATION_LOSS,
+  `the TCD export would leave out ${worstLoss?.lines} constituents of ${worstLoss?.id}, ${worstLoss?.rss.toFixed(3)} as a root sum of squares, past the ${TCD_MAX_STATION_LOSS} allowed`,
 );
 
 // Every route, path, redirect, member and position audit is what the station

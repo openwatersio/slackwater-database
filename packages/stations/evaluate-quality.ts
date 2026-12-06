@@ -61,6 +61,8 @@ import {
   SEASONAL_OUTLIER_MIN_SA,
   SEASONAL_OUTLIER_RATIO,
   SEASONAL_DOMINANCE_RATIO,
+  CHART_SURFACE_MAX_FROM_LAT,
+  TIDAL_DATUMS,
   PRINCIPAL_TIDAL_CONSTITUENTS,
 } from "./filtering.ts";
 import type { StationData } from "@slackwater/database";
@@ -247,17 +249,29 @@ const stillwellFit = (
     ?.stillwell;
 
 /**
- * Reject a fit read from Stillwell whose station has no chart datum there.
- * Every record carries a chart datum, so such a record holds this database's
- * own for the country, and which datum a gauge's heights are published on is
- * Stillwell's to name.
+ * Reject a fit read from Stillwell whose chart datum can't be published on.
+ * Where its station has none there, the record holds this database's own
+ * for the country, since every record carries one, and which datum a
+ * gauge's heights are published on is Stillwell's to name. Where it is an
+ * agency's fixed surface far from the fit's own LAT, the surface isn't a
+ * low-water level of this gauge.
  */
 export function checkChartDatum(station: Station): string | null {
   const fit = stillwellFit(station);
+  if (!fit) return null;
   // A record imported before it kept the field says nothing, so it fails too.
-  if (fit && fit.chart_datum == null)
+  if (fit.chart_datum == null)
     return "Stillwell names no chart datum for its station";
-  return null;
+  if (TIDAL_DATUMS.has(fit.chart_datum)) return null;
+  const surface = station.datums?.[fit.chart_datum];
+  const lat = station.datums?.["LAT"];
+  if (surface === undefined || lat === undefined) return null;
+  const gap = surface - lat;
+  // In millimeters, the precision the heights are stored to, so a gap of
+  // exactly the bound passes whatever the subtraction's float noise.
+  if (Math.round(Math.abs(gap) * 1000) <= CHART_SURFACE_MAX_FROM_LAT * 1000)
+    return null;
+  return `Chart datum ${fit.chart_datum} is ${Math.abs(gap).toFixed(2)} m ${gap > 0 ? "above" : "below"} the fit's LAT, more than ${CHART_SURFACE_MAX_FROM_LAT} m`;
 }
 
 /** Check tidal range gate. Returns issue string or null. */
@@ -266,13 +280,19 @@ export function checkTidalRange(
   stationMap: Map<string, Station>,
 ): string | null {
   const record = datumRecord(station, stationMap);
-  if (!record) return null;
+  // A fit is judged on the range its constants predict, so one Stillwell
+  // predicts no datums for has no range to pass on.
+  const fit = stillwellFit(station) !== undefined;
+  if (!record)
+    return fit ? "Tidal range unavailable: the record has no datums" : null;
   // Observed means include what seiches and seasons add, so a record that
   // has them is judged on the range its constants predict: every TICON
-  // record's, and any other's that stores it.
+  // record's, every fit's read from Stillwell, and any other's that
+  // stores it.
   const modeled =
     record.datums_source === "observed" &&
     (record.id.startsWith("ticon/") ||
+      fit ||
       record.harmonic_mean_range !== undefined);
   let range = modeled
     ? record.harmonic_mean_range
@@ -921,6 +941,10 @@ function countSubordinates(
   return counts;
 }
 
+/** Whether a record is a fit read from Stillwell (sources/stillwell). */
+const isFit = (station: Station): boolean =>
+  Boolean((station.source as { stillwell?: unknown } | undefined)?.stillwell);
+
 /** Proximity deduplication. Records are taken best first (see `precedence`);
  *  each one still accepted absorbs every later record that duplicates it. A
  *  record that has lost never absorbs another, so the outcome does not depend
@@ -929,7 +953,7 @@ function countSubordinates(
  *  Two records are as close as any of the positions recorded for their
  *  gauges: the records of one TICON gauge can place it kilometers apart, and
  *  the one kept is not always the one beside a neighboring record. */
-function deduplicate(
+export function deduplicate(
   stationIds: string[],
   stationMap: Map<string, Station>,
   resultsMap: Map<string, QualityResult>,
@@ -951,6 +975,9 @@ function deduplicate(
       const idB = ranked[j]!;
       if (rejected.has(idB)) continue;
       const stationB = stationMap.get(idB)!;
+      // Which of its stations are one gauge is Stillwell's call, so two fits
+      // read from it are never duplicates by position.
+      if (isFit(stationA) && isFit(stationB)) continue;
 
       const own = distance(
         stationA.latitude,

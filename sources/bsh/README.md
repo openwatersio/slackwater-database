@@ -27,13 +27,13 @@ The validator reads the database built from this checkout, so build it first. Fo
 - has time scatter that grows by more than 2 minutes, or height scatter by more than 0.02 m
 - loses more than 1% of BSH's events, gains or loses more than 1% of our events relative to BSH's, or has more than 1% fewer events paired
 
-Improvements pass, and gauges that newly gain a station are listed. After a reviewed change to German stations, run `npm run validate -w sources/bsh -- --update` and commit the new baseline. An update prints the regressions it accepts, refuses to drop a gauge from the baseline (in the same or a new year) unless given `--allow-drop`, and fails outright when BSH publishes nothing for the year.
+Each record predicts under the nodal corrections its source declares. Improvements pass, and gauges that newly gain a station are listed. After a reviewed change to German stations, run `npm run validate -w sources/bsh -- --update` and commit the new baseline. An update prints the regressions it accepts, refuses to drop a gauge from the baseline (in the same or a new year) unless given `--allow-drop`, and fails outright when BSH publishes nothing for the year.
 
 CI does not run it, because it needs the network. Responses are cached under `tmp/bsh/<year>/` and never expire; delete that directory to download them again, knowing BSH stops serving a year once it ends. BSH publishes only the current and next year, so the baseline must move forward each year. Run the check against the old year first, while its data is still cached or online, and then `--year=2027 --update`; the new year's baseline is not compared with the old one.
 
 ## Findings
 
-For 2026, 96 gauges match. Every one of our stations predicts earlier than BSH on average; the median bias is −12.3 minutes and the median scatter is 15.8 minutes. Coastal and island gauges are within a few minutes, such as Helgoland at −4.5 ± 8.7 minutes. Upper estuary gauges are much worse, and almost entirely at low water: St. Pauli is −22.0 ± 20.2 minutes, and Herbrum on the Ems is −37.2 ± 49.2 with low waters 75 minutes early on average. These are differences from another prediction, not from observations. Against one month of Pegelonline observations at four gauges, BSH's scatter was 1.6–8.1 minutes smaller than ours at each, which suggests most of the gap is in our stations.
+Our stations predict earlier than BSH at most gauges. Coastal and island gauges agree within a few minutes. Upper estuary gauges are worse, mostly at low water, and at some of them a fit predicts more turning points than BSH lists, where shallow-water terms put a second low in a tide. These are differences from another prediction, not from observations. [validation.json](validation.json) holds each gauge's figures, and `--update` writes it.
 
 ## Terms
 

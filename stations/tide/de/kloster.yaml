@@ -1,5 +1,8 @@
 sources:
   - ticon/kloster-9670050-deu-wsv
+  - pegelonline/9670050
+redirect_from:
+  - /tides/de/kloster-pegelonline-9670050/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -21,3 +24,24 @@ computed:
           - MLWS (5.098) > MLW (5.029)
           - MHWS (5.122) < MHW (5.193)
           - "Seasonal curve peak (0.079m) exceeds the principal tide M2+S2+K1+O1 (0.030m): the yearly swing exceeds the daily one"
+    pegelonline/9670050:
+      position: [54.584766, 13.111362]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.177) < MHHW (5.192)
+          - MLWS (5.094) > MLW (5.019)
+          - MHWS (5.117) < MHW (5.192)
+          - Stillwell names no chart datum for its station
+          - "Seasonal curve peak (0.082m) exceeds the principal tide M2+S2+K1+O1 (0.032m): the yearly swing exceeds the daily one"

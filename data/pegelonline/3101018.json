@@ -1,0 +1,111 @@
+{
+  "name": "KANALBRÜCKE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.229689,
+  "longitude": 11.689097,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "3101018",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=3101018",
+    "stillwell": {
+      "series": "pegelonline/3101018",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "650e9e4aa31b0303",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 163157,
+      "years": 19,
+      "inputs": "c9e9b5f954932842",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.028313121700920926,
+        "variance_explained": 0.013838305581077459,
+        "ratio": 0.11742927095871163
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 56.128,
+    "LAT": 56.08,
+    "MHWS": 56.114,
+    "MLWS": 56.099,
+    "MHHW": 56.15,
+    "MHW": 56.149,
+    "MSL": 56.107,
+    "MTL": 56.094,
+    "MLW": 56.039,
+    "MLLW": 56.036
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 180,
+    "observed_hours": 131496,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.009,
+      "phase": 347.24
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.005,
+      "phase": 213.41
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 167.97
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.002,
+      "phase": 314.08
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.006,
+      "phase": 350.44
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 321.09
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.002,
+      "phase": 49.05
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.002,
+      "phase": 249.98
+    }
+  ],
+  "datum_epoch": {
+    "start": "2010-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

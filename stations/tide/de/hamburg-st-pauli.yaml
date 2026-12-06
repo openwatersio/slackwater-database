@@ -1,0 +1,40 @@
+# One gauge: PEGELONLINE has one gauge at St. Pauli, 5952050, and CMEMS's
+# "StPauliTG" lies 220 m from it with M2 within 7 mm and 2 degrees.
+sources:
+  - pegelonline/5952050
+  - ticon/stpaulitg-stp-deu-cmems
+redirect_from:
+  - /tides/de/st-pauli/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5952050:
+      position: [53.545442, 9.969965]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/stpaulitg-stp-deu-cmems:
+      position: [53.547001, 9.972]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5952050
+        score: 58
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (-1.558) > MLW (-1.585)

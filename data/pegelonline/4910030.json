@@ -1,0 +1,111 @@
+{
+  "name": "WESERWEHR OW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.058583,
+  "longitude": 8.869127,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "4910030",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=4910030",
+    "stillwell": {
+      "series": "pegelonline/4910030",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "d795ae4a73b67795",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166483,
+      "years": 19,
+      "inputs": "c444d8c503008e5a",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.022759006502057467,
+        "variance_explained": -0.00353011828508909,
+        "ratio": 1.4949803789130442
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.63,
+    "LAT": 4.535,
+    "MHWS": 4.59,
+    "MLWS": 4.582,
+    "MHHW": 4.618,
+    "MHW": 4.619,
+    "MSL": 4.586,
+    "MTL": 4.594,
+    "MLW": 4.569,
+    "MLLW": 4.567
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 156,
+    "observed_hours": 113976,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.036,
+      "phase": 169.86
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.014,
+      "phase": 160.5
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 89.99
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 102.17
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 26.34
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.003,
+      "phase": 308.57
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 22.63
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.009,
+      "phase": 163.97
+    }
+  ],
+  "datum_epoch": {
+    "start": "2012-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

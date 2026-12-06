@@ -1,5 +1,8 @@
 sources:
   - ticon/wismartg-wis-deu-cmems
+  - pegelonline/9630008
+redirect_from:
+  - /tides/de/wismar-baumhaus/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -19,3 +22,22 @@ computed:
         issues:
           - MLWS (0.039) > MLW (-0.002)
           - MHWS (0.187) < MHW (0.231)
+    pegelonline/9630008:
+      position: [53.898762, 11.457918]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.259) < MHHW (5.264)
+          - MLWS (5.006) > MLW (4.966)
+          - MHWS (5.159) < MHW (5.202)
+          - Stillwell names no chart datum for its station

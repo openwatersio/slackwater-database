@@ -76,7 +76,7 @@ describe("planImport", () => {
       s.id === "smhi/2104" ? { ...s, attribution: "SMHI; Port of Varberg" } : s,
     );
     expect(() => planImport("smhi", { ...files, stations }, context)).toThrow(
-      "smhi/2104: its credit, SMHI; Port of Varberg, isn't the one SOURCES gives smhi",
+      "smhi/2104: its credit, SMHI; Port of Varberg, isn't one SOURCES lists for smhi",
     );
   });
 
@@ -101,6 +101,39 @@ describe("planImport", () => {
     );
     const { record } = planImport("smhi", { ...files, stations }, context)[1]!;
     expect(record!.chart_datum).toBe("LAT");
+  });
+
+  test("takes an agency's chart datum at the height Stillwell carries", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069"
+        ? {
+            ...s,
+            chart_datum: "SKN",
+            datums: { ...s.datums, SKN: 0.25 },
+            datums_source: { ...s.datums_source, SKN: "computed" },
+          }
+        : s,
+    );
+    const { record } = planImport("smhi", { ...files, stations }, context)[1]!;
+    expect(record!.chart_datum).toBe("SKN");
+    expect(record!.datums!["SKN"]).toBe(-0.25);
+    expect(validate({ id: "smhi/2069", ...record })).toBe(true);
+  });
+
+  test("writes a fit whose agency surface is far from its LAT, at Stillwell's height", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069"
+        ? {
+            ...s,
+            chart_datum: "SKN",
+            datums: { SKN: -3 },
+            datums_source: { SKN: "source" },
+          }
+        : s,
+    );
+    const outcome = planImport("smhi", { ...files, stations }, context)[1]!;
+    expect(outcome.status).toBe("saved");
+    expect(outcome.record!.datums!["SKN"]).toBe(3);
   });
 
   test("refuses a chart datum the record's datums don't hold", () => {

@@ -1,0 +1,76 @@
+{
+  "name": "ALBERTSHEIM",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.655945,
+  "longitude": 12.333711,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580520",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580520",
+    "stillwell": {
+      "series": "pegelonline/580520",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "f33a25bcfb6778c2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 163031,
+      "years": 19,
+      "inputs": "4d1bf9605329f808",
+      "held_out": {
+        "year": 2024,
+        "hours": 7649,
+        "rms_m": 0.01457919339332112,
+        "variance_explained": -0.000012289459111025636,
+        "ratio": 0.785600947560316
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 1.063,
+    "MHW": 1.067,
+    "MSL": 1.094,
+    "MTL": 1.015,
+    "MLW": 0.963,
+    "MLLW": 0.959
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.333,
+      "phase": 327.76
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.036,
+      "phase": 243.12
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-12-01",
+    "end": "2023-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "WOLTERSDORF OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.443323,
+  "longitude": 13.764874,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "586040",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=586040",
+    "stillwell": {
+      "series": "pegelonline/586040",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "b13186fcd8a38734",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 161194,
+      "years": 19,
+      "inputs": "d39860253a70c027",
+      "held_out": {
+        "year": 2024,
+        "hours": 8453,
+        "rms_m": 0.004242065217230655,
+        "variance_explained": -0.0011319468454269455,
+        "ratio": 0.9536186193556793
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.059,
+    "LAT": 3.047,
+    "MHWS": 3.054,
+    "MLWS": 3.054,
+    "MHW": 3.05,
+    "MSL": 3.054,
+    "MTL": 3.048,
+    "MLW": 3.045,
+    "MLLW": 3.06
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17520,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.004,
+      "phase": 265.47
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.002,
+      "phase": 54.46
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 300.71
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 327.17
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-12-01",
+    "end": "2022-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

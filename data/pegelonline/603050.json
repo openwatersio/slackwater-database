@@ -1,0 +1,76 @@
+{
+  "name": "KIENITZ",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.680028,
+  "longitude": 14.433642,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "603050",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=603050",
+    "stillwell": {
+      "series": "pegelonline/603050",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "1897b7ff843c7974",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165159,
+      "years": 19,
+      "inputs": "038de10a0efba32c",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.007201571828952979,
+        "variance_explained": 0.00001846138192240776,
+        "ratio": 0.493720770246071
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 2.757,
+    "MHW": 2.747,
+    "MSL": 2.762,
+    "MTL": 2.643,
+    "MLW": 2.54,
+    "MLLW": 2.547
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17520,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.659,
+      "phase": 338.63
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.157,
+      "phase": 359.38
+    }
+  ],
+  "datum_epoch": {
+    "start": "2021-07-01",
+    "end": "2023-06-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

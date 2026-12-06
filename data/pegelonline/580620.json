@@ -1,0 +1,74 @@
+{
+  "name": "BAHNITZ OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.501356,
+  "longitude": 12.418712,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580620",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580620",
+    "stillwell": {
+      "series": "pegelonline/580620",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "b2c699314cbd3dac",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 144861,
+      "years": 19,
+      "inputs": "b911b1844d2b26dd",
+      "held_out": {
+        "year": 2024,
+        "hours": 6525,
+        "rms_m": 0.005588812559213845,
+        "variance_explained": 0.000047175456689863005,
+        "ratio": 0.7874253300633082
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.391,
+    "MHHW": 1.874,
+    "MHW": 1.869,
+    "MSL": 2.021,
+    "MTL": 1.869,
+    "MLW": 1.869,
+    "MLLW": 1.873,
+    "LAT": 1.808
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.25,
+      "phase": 337.98
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.085,
+      "phase": 354.91
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.04,
+      "phase": 183.41
+    }
+  ],
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,18 +1,36 @@
 sources:
+  - pegelonline/5970013
   - ticon/stadersand-5970013-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5970013:
+      position: [53.629729, 9.526602]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (3.776) > MLW (3.71)
     ticon/stadersand-5970013-deu-wsv:
       position: [53.629727, 9.526587]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 82
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5970013
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.089
+          coverage: 0

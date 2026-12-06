@@ -1,0 +1,161 @@
+{
+  "name": "LÜNEBURG UW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.293428,
+  "longitude": 10.488563,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "90100120",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=90100120",
+    "stillwell": {
+      "series": "pegelonline/90100120",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "dfdc98e96d101933",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 83183,
+      "years": 10,
+      "inputs": "14a9761bc22d9316",
+      "held_out": {
+        "year": 2024,
+        "hours": 7936,
+        "rms_m": 0.02933453896388896,
+        "variance_explained": 0.20482882544061976,
+        "ratio": 0.93879229921119
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 42.106,
+    "LAT": 41.985,
+    "MHWS": 42.052,
+    "MLWS": 42.039,
+    "MHHW": 42.128,
+    "MHW": 42.127,
+    "MSL": 42.046,
+    "MTL": 42.06,
+    "MLW": 41.993,
+    "MLLW": 41.991
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.062,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8752,
+    "inferred_hours": 8
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.008,
+      "phase": 173.38
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.006,
+      "phase": 270.85
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.002,
+      "phase": 148.68
+    },
+    {
+      "name": "sigma1",
+      "amplitude": 0.002,
+      "phase": 93.46
+    },
+    {
+      "name": "chi1",
+      "amplitude": 0.001,
+      "phase": 243.43
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.002,
+      "phase": 55.12
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 68.06
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.033,
+      "phase": 103.73
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 131.9
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.002,
+      "phase": 103.99
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 161.45
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.006,
+      "phase": 309.81
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.004,
+      "phase": 148.22
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.002,
+      "phase": 85.52
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.003,
+      "phase": 291.57
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 87.22
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 333.44
+    },
+    {
+      "name": "S8",
+      "amplitude": 0.001,
+      "phase": 276.19
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-05-01",
+    "end": "2023-04-30"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

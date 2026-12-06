@@ -1,20 +1,38 @@
 sources:
+  - pegelonline/3990010
   - ticon/knock-3990010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/3990010:
+      position: [53.327173, 7.030674]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (3.528) > MLW (3.479)
     ticon/knock-3990010-deu-wsv:
       position: [53.328705, 7.031433]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 83
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/3990010
+        score: 81
         factors:
           epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.129
+          coverage: 0.004
         issues:
           - MLWS (3.557) > MLW (3.55)

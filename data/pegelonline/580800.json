@@ -1,0 +1,96 @@
+{
+  "name": "HAVELBERG UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.830994,
+  "longitude": 12.057095,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580800",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580800",
+    "stillwell": {
+      "series": "pegelonline/580800",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "563992bb4f0c3c7a",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166416,
+      "years": 19,
+      "inputs": "a68b45896d059319",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.019264889282624355,
+        "variance_explained": -0.0034379942250695184,
+        "ratio": 1.0312520316655636
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.368,
+    "LAT": 1.331,
+    "MHWS": 1.894,
+    "MLWS": 1.894,
+    "MHHW": 1.759,
+    "MHW": 1.759,
+    "MSL": 1.894,
+    "MTL": 1.687,
+    "MLW": 1.615,
+    "MLLW": 1.617
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 156,
+    "observed_hours": 113952,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.521,
+      "phase": 332.37
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.088,
+      "phase": 101.92
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 41.06
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 133.33
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.062,
+      "phase": 260.15
+    }
+  ],
+  "datum_epoch": {
+    "start": "2007-02-01",
+    "end": "2020-01-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

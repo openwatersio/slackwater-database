@@ -12,6 +12,7 @@ import {
   scoreRecency,
   scoreSource,
   tideConflict,
+  deduplicate,
   deduplicateByGauge,
 } from "../evaluate-quality.ts";
 import { exceeds, seasonalTerms } from "../filtering.ts";
@@ -189,6 +190,51 @@ test("a fit whose station has no chart datum in Stillwell is rejected", () => {
   );
   expect(checkChartDatum(fit("MSL"))).toBeNull();
   expect(checkChartDatum(fit(undefined as unknown as null))).not.toBeNull();
+});
+
+test("a fit Stillwell predicts no datums for has no range to pass on", () => {
+  const fit = (fields: object) =>
+    ({
+      id: "pegelonline/1",
+      type: "reference",
+      harmonic_constituents: [{ name: "SA", amplitude: 0.6, phase: 10 }],
+      source: { id: "1", name: "WSV", stillwell: { chart_datum: null } },
+      ...fields,
+    }) as unknown as Parameters<typeof checkTidalRange>[0];
+  expect(checkTidalRange(fit({}), new Map())).toBe(
+    "Tidal range unavailable: the record has no datums",
+  );
+  // Observed means are a river's weather, not a tide the constants make.
+  expect(
+    checkTidalRange(
+      fit({
+        datums: { MHW: 2.2, MLW: 1.75, MSL: 1.99 },
+        datums_source: "observed",
+      }),
+      new Map(),
+    ),
+  ).toMatch(/^Modeled tidal range unavailable/);
+});
+
+test("a fit whose agency chart surface is far from its LAT is rejected", () => {
+  const fit = (chart_datum: string, datums: Record<string, number>) =>
+    ({
+      id: "pegelonline/1",
+      datums,
+      source: { id: "1", name: "WSV", stillwell: { chart_datum } },
+    }) as unknown as Parameters<typeof checkChartDatum>[0];
+  expect(checkChartDatum(fit("SKN", { SKN: 2.49, LAT: 2 }))).toBeNull();
+  expect(checkChartDatum(fit("SKN", { SKN: 1.5, LAT: 2 }))).toBeNull();
+  // Exactly the bound, where the subtraction gives 0.5000000000000002.
+  expect(checkChartDatum(fit("SKN", { SKN: -1.998, LAT: -2.498 }))).toBeNull();
+  expect(checkChartDatum(fit("SKN", { SKN: 3.98, LAT: 2 }))).toBe(
+    "Chart datum SKN is 1.98 m above the fit's LAT, more than 0.5 m",
+  );
+  expect(checkChartDatum(fit("SKN", { SKN: -2.89, LAT: 2 }))).toBe(
+    "Chart datum SKN is 4.89 m below the fit's LAT, more than 0.5 m",
+  );
+  // A tidal datum is the fit's own, however far it sits from LAT.
+  expect(checkChartDatum(fit("MSL", { MSL: 4, LAT: 2 }))).toBeNull();
   // A record that isn't a fit keeps the chart datum of its country.
   expect(
     checkChartDatum({
@@ -589,6 +635,45 @@ test("a fit is ranked by score against the relays Stillwell links to its gauge",
     [copy.id]: 60,
   });
   expect([...alone.values()].every((r) => r.accepted)).toBe(true);
+});
+
+test("two fits read from Stillwell are never duplicates by position", () => {
+  const WSV = "German Federal Waterways and Shipping Administration";
+  const at = (latitude: number, s: Station) =>
+    ({ ...s, latitude, longitude: 7.89 }) as Station;
+  const fit = (latitude: number, id: string) =>
+    at(latitude, {
+      ...station(BASE, `pegelonline/${id}`),
+      source: { id, name: WSV, stillwell: {} },
+    } as unknown as Station);
+  // Helgoland's two harbor gauges are 520 m apart, and TICON places its
+  // record of the southern one 190 m toward the northern.
+  const north = fit(54.1789, "9510070");
+  const south = fit(54.1742, "9510075");
+  const relay = at(54.1759, station(BASE, "ticon/sued-9510075-deu-wsv"));
+  const run = (a: Station, b: Station, positions: Map<string, Station[]>) => {
+    const results = new Map(
+      [a, b].map((s, i) => [
+        s.id,
+        { id: s.id, accepted: true, score: 85 - i, issues: [] },
+      ]),
+    );
+    deduplicate(
+      [a.id, b.id],
+      new Map([a, b].map((s) => [s.id, s])),
+      results as any,
+      new Map(),
+      positions,
+    );
+    return results.get(b.id)!.accepted;
+  };
+  const pooled = new Map([[south.id, [south, relay]]]);
+  expect(run(north, south, pooled)).toBe(true);
+  // Not even side by side: Stillwell numbers them as two stations.
+  expect(run(north, fit(54.1787, "9510075"), new Map())).toBe(true);
+  // A record that isn't a fit still meets through a pooled position.
+  const other = at(54.1742, station(BASE, "ticon/sued-xyz-deu-cmems"));
+  expect(run(north, other, new Map([[other.id, [other, relay]]]))).toBe(false);
 });
 
 test("a relay with its own UHSLC metadata does not inherit a sibling operator", () => {

@@ -1,0 +1,166 @@
+{
+  "name": "PASSAU ILZSTADT",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.575198,
+  "longitude": 13.478017,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "10092000",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=10092000",
+    "stillwell": {
+      "series": "pegelonline/10092000",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "4ec3758b34f1aa03",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "8904926020ffef32",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.07496732291504726,
+        "variance_explained": 0.014021713061224017,
+        "ratio": 1.0800424562877329
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.43,
+    "LAT": 4.615,
+    "MHWS": 4.959,
+    "MLWS": 4.939,
+    "MHHW": 4.984,
+    "MHW": 4.913,
+    "MSL": 4.949,
+    "MTL": 4.841,
+    "MLW": 4.77,
+    "MLLW": 4.819
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.022,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.378,
+      "phase": 81.11
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.091,
+      "phase": 183.42
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.003,
+      "phase": 246.36
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.007,
+      "phase": 70.66
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 322.54
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 85.66
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.003,
+      "phase": 25.44
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.002,
+      "phase": 354.01
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 237.6
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 39.2
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.009,
+      "phase": 40.35
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 209.82
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.003,
+      "phase": 10.46
+    },
+    {
+      "name": "SK3",
+      "amplitude": 0.001,
+      "phase": 170.41
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 1.93
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 276.21
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 36.14
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 64.66
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.002,
+      "phase": 285.83
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

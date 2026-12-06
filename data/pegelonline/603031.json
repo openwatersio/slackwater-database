@@ -1,0 +1,89 @@
+{
+  "name": "FRANKFURT1 (ODER)",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.357806,
+  "longitude": 14.551732,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "603031",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=603031",
+    "stillwell": {
+      "series": "pegelonline/603031",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "2aff22374b0f2dcc",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166148,
+      "years": 19,
+      "inputs": "00907aab91c305cb",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.016841685264322278,
+        "variance_explained": -0.011997454157320009,
+        "ratio": 0.8078710397688909
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.81,
+    "LAT": 1.682,
+    "MHHW": 2.073,
+    "MHW": 2.074,
+    "MSL": 2.147,
+    "MTL": 1.974,
+    "MLW": 1.873,
+    "MLLW": 1.872
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.009,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 60,
+    "observed_hours": 43848,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.519,
+      "phase": 343.38
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.153,
+      "phase": 1.05
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 118.44
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 298.86
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

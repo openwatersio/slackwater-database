@@ -25,6 +25,13 @@ export const LICENSES: Record<string, LicenseTerms> = {
     commercial_use: true,
     rank: 1,
   },
+  // Data licence Germany, Zero: no conditions, so Stillwell's own terms bind.
+  "DL-DE-ZERO-2.0": {
+    type: "dl-de-zero-2.0",
+    url: "https://www.govdata.de/dl-de/zero-2-0",
+    commercial_use: true,
+    rank: 0,
+  },
 };
 
 /** Stillwell's own data is CC BY 4.0, Open Waters, over each station's terms
@@ -130,37 +137,52 @@ type DatumFields = Pick<
  * and a reader predicts about the record's MSL, so an extreme left on the
  * fit's level would sit off the predicted curve by the difference between
  * the two. Without observed datums the whole family is predicted.
+ *
+ * Stillwell predicts no datums for a fit whose constants make no high or low
+ * water, such as a river gauge's seasonal terms. Its record keeps the
+ * observed means alone, or no datums.
  */
 export function fitDatums(row: DatumRow): DatumFields {
   const { predicted, observed } = row;
-  if (!predicted || !row.predicted_since || !row.predicted_until)
-    throw new Error(`${row.id}: its datums row has no predicted datums`);
-  if (
-    +row.predicted_since !== +DATUM_EPOCH.start ||
-    +row.predicted_until !== +DATUM_EPOCH.end
-  )
-    throw new Error(
-      `${row.id}: datums predicted over ${day(row.predicted_since)} to ${day(row.predicted_until)}, not this database's datum epoch`,
-    );
-  const required = [...OBSERVED_MEANS, "HAT", "LAT"];
-  const unusable = [
-    ...required.filter((k) => !(k in predicted)),
-    ...Object.keys(predicted).filter((k) => !Number.isFinite(predicted[k])),
-  ];
-  if (unusable.length)
-    throw new Error(
-      `${row.id}: predicted datums without a finite ${[...new Set(unusable)].join(", ")}`,
-    );
+  if (predicted) {
+    if (!row.predicted_since || !row.predicted_until)
+      throw new Error(`${row.id}: predicted datums without their period`);
+    if (
+      +row.predicted_since !== +DATUM_EPOCH.start ||
+      +row.predicted_until !== +DATUM_EPOCH.end
+    )
+      throw new Error(
+        `${row.id}: datums predicted over ${day(row.predicted_since)} to ${day(row.predicted_until)}, not this database's datum epoch`,
+      );
+    const required = [...OBSERVED_MEANS, "HAT", "LAT"];
+    const unusable = [
+      ...required.filter((k) => !(k in predicted)),
+      ...Object.keys(predicted).filter((k) => !Number.isFinite(predicted[k])),
+    ];
+    if (unusable.length)
+      throw new Error(
+        `${row.id}: predicted datums without a finite ${[...new Set(unusable)].join(", ")}`,
+      );
+  }
   if (row.reason !== null) {
     if (observed)
       throw new Error(`${row.id}: observed datums beside a reason for none`);
-    return {
-      datums: { ...predicted },
-      datums_source: "harmonic",
-      datum_frame: "gauge",
-    };
+    return predicted
+      ? {
+          datums: { ...predicted },
+          datums_source: "harmonic",
+          datum_frame: "gauge",
+        }
+      : {};
   }
-  const missing = OBSERVED_MEANS.filter((k) => !Number.isFinite(observed?.[k]));
+  // Stillwell's row can lack a mean, such as MHHW, and the record keeps the
+  // means it has. Mean sea level places the predicted extremes, so a row
+  // always has it.
+  const means = OBSERVED_MEANS.filter((k) => observed?.[k] != null);
+  const missing = [
+    ...means.filter((k) => !Number.isFinite(observed?.[k])),
+    ...(means.includes("MSL") ? [] : ["MSL"]),
+  ];
   if (
     !observed ||
     missing.length ||
@@ -177,16 +199,16 @@ export function fitDatums(row: DatumRow): DatumFields {
     throw new Error(
       `${row.id}: observed datums without ${missing.join(", ") || "their window"}`,
     );
-  const shift = observed["MSL"]! - predicted["MSL"]!;
+  const shift = predicted ? observed["MSL"]! - predicted["MSL"]! : 0;
   return {
     datums: {
       ...Object.fromEntries(
-        PREDICTED_ONLY.filter((k) => predicted[k] !== undefined).map((k) => [
+        PREDICTED_ONLY.filter((k) => predicted?.[k] !== undefined).map((k) => [
           k,
-          Number((predicted[k]! + shift).toFixed(3)),
+          Number((predicted![k]! + shift).toFixed(3)),
         ]),
       ),
-      ...Object.fromEntries(OBSERVED_MEANS.map((k) => [k, observed[k]!])),
+      ...Object.fromEntries(means.map((k) => [k, observed[k]!])),
     },
     datums_source: "observed",
     datum_frame: "gauge",
@@ -197,6 +219,37 @@ export function fitDatums(row: DatumRow): DatumFields {
       inferred_hours: row.inferred_hours,
     },
   };
+}
+
+/**
+ * The height of a station's chart datum above its zero, in meters, where the
+ * fit's own datums don't hold that datum: an agency's fixed surface, such as
+ * Germany's SKN, which no reduction of the series gives. Stillwell carries it
+ * in the station's `datums`, as the offset from the station's zero.
+ * Undefined when Stillwell gives none. An offset Stillwell took from this
+ * database is refused: the record would be built from the database's own
+ * value.
+ */
+export function chartDatumHeight(
+  station: Pick<
+    StationRow,
+    "id" | "chart_datum" | "datum" | "datums" | "datums_source"
+  >,
+): number | undefined {
+  const name = station.chart_datum;
+  if (name === null) return undefined;
+  if (station.datum === name) return 0;
+  const offset = station.datums?.[name];
+  if (offset === undefined || offset === null) return undefined;
+  if (typeof offset !== "number" || !Number.isFinite(offset))
+    throw new Error(`${station.id}: its offset to ${name} isn't a number`);
+  const origin = station.datums_source?.[name];
+  if (origin !== "source" && origin !== "computed")
+    throw new Error(
+      `${station.id}: its offset to ${name} comes from ${origin ?? "nowhere Stillwell names"}`,
+    );
+  // `+ 0` keeps a datum at the station's zero from being stored as -0.
+  return Number((-offset).toFixed(3)) + 0;
 }
 
 export interface RecordInputs {
@@ -248,10 +301,23 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   if (typeof inputs !== "string" || !inputs)
     throw new Error(`${fit.id}: its inputs have no digest`);
   const datums = fitDatums(input.datums);
+  // A chart datum the fit's own set holds is the fit's. Any other is the
+  // agency's surface, at the height Stillwell carries for the station.
+  const chart = station.chart_datum;
+  const surface =
+    chart !== null && !Object.hasOwn(datums.datums ?? {}, chart)
+      ? chartDatumHeight(station)
+      : undefined;
+  if (surface !== undefined)
+    datums.datums = { ...datums.datums, [chart!]: surface };
   // The tidal range gate judges the tide the stored constants make, so the
   // range comes from them as stored, not from Stillwell's unrounded ones.
+  // Constants Stillwell predicts no datums from have none, nor does a fit
+  // that kept no constituent of 1 mm, and the gate rejects their record.
   const modeled =
-    datums.datums_source === "observed"
+    datums.datums_source === "observed" &&
+    input.datums.predicted &&
+    input.constituents.length
       ? meanTidalRange(
           computeDatums(
             input.constituents,
@@ -260,8 +326,6 @@ export function buildRecord(input: RecordInputs): PartialStationData {
           ).datums,
         )
       : undefined;
-  if (datums.datums_source === "observed" && modeled === undefined)
-    throw new Error(`${fit.id}: its constants predict no mean range`);
   const provenance: StillwellProvenance = {
     series: station.id,
     same_as: [...(station.same_as ?? [])].sort(),

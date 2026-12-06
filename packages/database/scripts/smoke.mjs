@@ -9,7 +9,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
 
 const dist = new URL("../dist/", import.meta.url);
 
@@ -154,16 +153,17 @@ assert.ok(
   "worker bundle must not use import.meta.url",
 );
 
-// Cloudflare's script-size limits apply to the compressed upload: 3 MiB on
-// free plans (never fit this database — the previous JSON-string bundle was
-// 4.7 MiB), 10 MiB on paid. Guard well under the paid limit so data growth
-// that would push consumer deployments over it fails here, not at their
-// deploy. The 7 MiB guard keeps at least 3 MiB of paid-plan headroom.
-const compressed = gzipSync(workerSrc).length;
+// Cloudflare counts a Worker's uncompressed size and allows 64 MiB on every
+// plan. This bundle is one module of a consumer's Worker, so it gets half of
+// that, and data growth past it fails here, not at a consumer's deploy.
+// Cloudflare also gives a Worker 1 second to start and 128 MB of memory,
+// which only a deployed Worker can measure.
+const WORKER_BUDGET = 32 * 1024 * 1024;
+const size = Buffer.byteLength(workerSrc);
 assert.ok(
-  compressed < 7 * 1024 * 1024,
-  `worker bundle is ${(compressed / 1048576).toFixed(1)} MiB gzipped; ` +
-    "approaching Cloudflare's 10 MiB compressed script limit",
+  size < WORKER_BUDGET,
+  `worker bundle is ${(size / 1048576).toFixed(1)} MiB; its budget is ` +
+    `${WORKER_BUDGET / 1048576} of the 64 MiB Cloudflare allows a Worker`,
 );
 
 console.log("smoke: node ESM + node require + browser ESM + worker ESM OK");

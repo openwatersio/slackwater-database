@@ -1,0 +1,195 @@
+{
+  "name": "KOSEROW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.060378,
+  "longitude": 14.000823,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9690093",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9690093",
+    "stillwell": {
+      "series": "pegelonline/9690093",
+      "same_as": [
+        "cmems/KoserowTG",
+        "gesla/koserow-9690093-deu-wsv",
+        "gesla/koserowtg-kos-deu-cmems"
+      ],
+      "chart_datum": "MSL",
+      "version": "3511e5410a021345",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "3f3a7c0180e6aea9",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.06987575728290898,
+        "variance_explained": 0.042279488326289916,
+        "ratio": 0.972163845078945
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.22,
+    "LAT": 5.012,
+    "MHWS": 5.138,
+    "MLWS": 5.107,
+    "MHHW": 5.215,
+    "MHW": 5.207,
+    "MSL": 5.122,
+    "MTL": 5.119,
+    "MLW": 5.032,
+    "MLLW": 5.029
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.032,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.048,
+      "phase": 190.57
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.033,
+      "phase": 232.73
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.013,
+      "phase": 140.18
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.007,
+      "phase": 17.34
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.007,
+      "phase": 139.46
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.001,
+      "phase": 249.46
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.003,
+      "phase": 123.59
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.004,
+      "phase": 260.06
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.001,
+      "phase": 299.82
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.013,
+      "phase": 302.56
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.001,
+      "phase": 50.31
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 245.29
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 277.1
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 242.49
+    },
+    {
+      "name": "MO3",
+      "amplitude": 0.001,
+      "phase": 40.71
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.001,
+      "phase": 277.26
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.001,
+      "phase": 34.02
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 121.87
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 305.61
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.002,
+      "phase": 99.25
+    },
+    {
+      "name": "3MS4",
+      "amplitude": 0.001,
+      "phase": 4.95
+    },
+    {
+      "name": "Mnu4",
+      "amplitude": 0.001,
+      "phase": 261.73
+    },
+    {
+      "name": "2MK2",
+      "amplitude": 0.001,
+      "phase": 115.42
+    },
+    {
+      "name": "2MN2",
+      "amplitude": 0.001,
+      "phase": 54.71
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

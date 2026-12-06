@@ -1,13 +1,29 @@
 sources:
+  - pegelonline/5930090
   - ticon/zollenspieker-5930090-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5930090:
+      position: [53.398709, 10.185374]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
     ticon/zollenspieker-5930090-deu-wsv:
       position: [53.398703, 10.185366]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5930090
         score: 81
         factors:
           epoch: 1
@@ -15,4 +31,4 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.014
+          coverage: 0

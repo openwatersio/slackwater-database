@@ -1,5 +1,8 @@
 sources:
   - ticon/itzehoehafen-5970042-deu-wsv
+  - pegelonline/5970042
+redirect_from:
+  - /tides/de/itzehoe-hafen/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -16,3 +19,20 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.173
+    pegelonline/5970042:
+      position: [53.924459, 9.500605]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.483
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (4.384) > MLW (4.339)
+          - Chart datum SKN is 1.07 m above the fit's LAT, more than 0.5 m

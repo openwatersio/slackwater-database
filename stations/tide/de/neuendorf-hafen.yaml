@@ -1,0 +1,47 @@
+sources:
+  - pegelonline/9670046
+  - ticon/neuendorfhafen-9670046-deu-wsv
+redirect_from:
+  - /tides/de/neuendorfhafen/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/9670046:
+      position: [54.524494, 13.093555]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.185) < MHHW (5.21)
+          - MLWS (5.105) > MLW (5.025)
+          - MHWS (5.118) < MHW (5.21)
+          - "Seasonal curve peak (0.082m) exceeds the principal tide M2+S2+K1+O1 (0.029m): the yearly swing exceeds the daily one"
+    ticon/neuendorfhafen-9670046-deu-wsv:
+      position: [54.524489, 13.09354]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9670046
+        seasonal_dominant: true
+        score: 81
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (5.11) > MLW (5.032)
+          - MHWS (5.122) < MHW (5.213)
+          - "Seasonal curve peak (0.078m) exceeds the principal tide M2+S2+K1+O1 (0.026m): the yearly swing exceeds the daily one"

@@ -1,0 +1,131 @@
+{
+  "name": "LIEBENWALDE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.85031,
+  "longitude": 13.396051,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581550",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581550",
+    "stillwell": {
+      "series": "pegelonline/581550",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "dfe0f253e6f1a301",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166275,
+      "years": 19,
+      "inputs": "01f284d9cf4540e3",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.01171956534294716,
+        "variance_explained": -0.039686300438556144,
+        "ratio": 0.8798359142168858
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.291,
+    "LAT": 1.238,
+    "MHWS": 1.269,
+    "MLWS": 1.266,
+    "MHHW": 1.305,
+    "MHW": 1.305,
+    "MSL": 1.267,
+    "MTL": 1.271,
+    "MLW": 1.238,
+    "MLLW": 1.238
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 108,
+    "observed_hours": 78912,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.02,
+      "phase": 304.05
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 204.35
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 254.23
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 275.72
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 353.55
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 323.45
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 88.94
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 196.63
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 263.44
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 185.58
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.003,
+      "phase": 155.85
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 58.95
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

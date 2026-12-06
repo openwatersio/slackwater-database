@@ -1,0 +1,79 @@
+{
+  "name": "SCHNACKENBURG",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.038251,
+  "longitude": 11.569162,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5910010",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5910010",
+    "stillwell": {
+      "series": "pegelonline/5910010",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "5dbe73f815bc4ce1",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166164,
+      "years": 19,
+      "inputs": "b900b60d2564d871",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.013904761566434195,
+        "variance_explained": -0.001595514585346125,
+        "ratio": 1.0854272352122822
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.161,
+    "LAT": 2.287,
+    "MHHW": 2.652,
+    "MHW": 2.665,
+    "MSL": 3.037,
+    "MTL": 2.457,
+    "MLW": 2.248,
+    "MLLW": 2.243
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.874,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52608,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.904,
+      "phase": 335.6
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.228,
+      "phase": 332.82
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-03-01",
+    "end": "2012-02-29"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

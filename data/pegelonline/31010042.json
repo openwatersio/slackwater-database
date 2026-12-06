@@ -1,0 +1,116 @@
+{
+  "name": "BERENBUSCH",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.294948,
+  "longitude": 8.99063,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010042",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010042",
+    "stillwell": {
+      "series": "pegelonline/31010042",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "49747941d65a28cd",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 95920,
+      "years": 11,
+      "inputs": "91576913b466d612",
+      "held_out": {
+        "year": 2024,
+        "hours": 7936,
+        "rms_m": 0.013286950026306909,
+        "variance_explained": 0.045139267573128805,
+        "ratio": 1.0406365595539082
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 50.315,
+    "LAT": 50.281,
+    "MHWS": 50.299,
+    "MLWS": 50.293,
+    "MHHW": 50.328,
+    "MHW": 50.328,
+    "MSL": 50.296,
+    "MTL": 50.294,
+    "MLW": 50.261,
+    "MLLW": 50.26
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8755,
+    "inferred_hours": 5
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.005,
+      "phase": 141.22
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.001,
+      "phase": 330.16
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 114.45
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.009,
+      "phase": 141.01
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 172.99
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 76.58
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 339.75
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 223.73
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 327.67
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-02-01",
+    "end": "2024-01-31"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,43 @@
+sources:
+  - pegelonline/5979020
+  - ticon/nokkielbinnen-5979020-deu-wsv
+redirect_from:
+  - /tides/de/nokkielbinnen/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5979020:
+      position: [54.365693, 10.13887]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 74
+        factors:
+          epoch: 0.483
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - HAT (5.016) < MHHW (5.02)
+          - MLWS (4.899) > MLW (4.85)
+          - MHWS (4.974) < MHW (5.007)
+    ticon/nokkielbinnen-5979020-deu-wsv:
+      position: [54.367331, 10.140122]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5979020
+        score: 57
+        factors:
+          epoch: 0.54
+          recency: 0.99
+          source: 0.798
+          quality: 0
+          amplitude: 1
+          coverage: 0.004
+        issues:
+          - MLWS (4.85) > MLW (4.813)
+          - MHWS (4.93) < MHW (4.951)

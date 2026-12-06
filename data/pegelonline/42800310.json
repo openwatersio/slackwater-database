@@ -1,0 +1,84 @@
+{
+  "name": "EDERTALSPERRE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.18404,
+  "longitude": 9.058928,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "42800310",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=42800310",
+    "stillwell": {
+      "series": "pegelonline/42800310",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "6a221fd662a37830",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 163287,
+      "years": 19,
+      "inputs": "e2a67c1176624625",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.027276106726797415,
+        "variance_explained": 0.0014394399037735983,
+        "ratio": 1.0112109612285904
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 244.318,
+    "LAT": 227.736,
+    "MHHW": 236.351,
+    "MHW": 236.206,
+    "MSL": 238.044,
+    "MTL": 236.087,
+    "MLW": 235.968,
+    "MLLW": 236.128
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.14,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 120,
+    "observed_hours": 87672,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 8.281,
+      "phase": 32.04
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 2.018,
+      "phase": 243.81
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.009,
+      "phase": 328.03
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-10-01",
+    "end": "2016-09-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "LENZEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.079993,
+  "longitude": 11.455946,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "503120",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=503120",
+    "stillwell": {
+      "series": "pegelonline/503120",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "247c314abcf5fa69",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165931,
+      "years": 19,
+      "inputs": "8ddb1bf3e8ad5448",
+      "held_out": {
+        "year": 2024,
+        "hours": 8597,
+        "rms_m": 0.013228678521505976,
+        "variance_explained": -0.0003411299204181262,
+        "ratio": 1.1294566575224978
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.718,
+    "LAT": 1.765,
+    "MHHW": 2.336,
+    "MHW": 2.35,
+    "MSL": 2.541,
+    "MTL": 2.165,
+    "MLW": 1.98,
+    "MLLW": 1.969
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.951,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 48,
+    "observed_hours": 35064,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.937,
+      "phase": 335.95
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.247,
+      "phase": 333.33
+    }
+  ],
+  "datum_epoch": {
+    "start": "2012-03-01",
+    "end": "2016-02-29"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

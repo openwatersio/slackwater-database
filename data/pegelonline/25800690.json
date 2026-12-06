@@ -1,0 +1,114 @@
+{
+  "name": "BAD EMS WEHR OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 50.331878,
+  "longitude": 7.710901,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "25800690",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25800690",
+    "stillwell": {
+      "series": "pegelonline/25800690",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "22cdd48bf6106083",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 78181,
+      "years": 9,
+      "inputs": "4c1dd16b81cc450e",
+      "held_out": {
+        "year": 2024,
+        "hours": 7793,
+        "rms_m": 0.027612483560772526,
+        "variance_explained": -0.02689735574725627,
+        "ratio": 0.9356245390539092
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.076,
+    "LAT": 4.047,
+    "MHHW": 4.138,
+    "MHW": 4.124,
+    "MSL": 4.059,
+    "MTL": 4.07,
+    "MLW": 4.017,
+    "MLLW": 4.022
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17544,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "pi1",
+      "amplitude": 0.002,
+      "phase": 73.66
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 167.24
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 35.94
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 314.85
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.002,
+      "phase": 13.26
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.002,
+      "phase": 298.48
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 83.63
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 335.92
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 64.62
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-04-01",
+    "end": "2021-03-31"
+  },
+  "epoch": {
+    "start": "2014-01-01",
+    "end": "2023-12-31"
+  }
+}

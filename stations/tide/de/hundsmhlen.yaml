@@ -1,8 +1,35 @@
 sources:
+  - pegelonline/4960020
   - ticon/hundsmhlen-4960020-deu-wsv
+redirect_from:
+  - /tides/de/hundsmuhlen/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/4960020:
+      position: [53.108847, 8.17307]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.107
+        issues:
+          - MLW (4.973) < LAT (4.997)
+          - HAT (5.042) < MHHW (5.052)
+          - MLWS (5.019) > MLW (4.973)
+          - MHWS (5.025) < MHW (5.051)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 0.60cm < 2cm threshold
+          - "Missing constituents for prediction: O1"
+          - "Seasonal curve peak (0.013m) exceeds the principal tide M2+S2+K1+O1 (0.004m): the yearly swing exceeds the daily one"
     ticon/hundsmhlen-4960020-deu-wsv:
       position: [53.110353, 8.174008]
       coastline: unverifiable
@@ -17,7 +44,7 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.107
+          coverage: 0.104
         issues:
           - MLW (4.984) < LAT (5.004)
           - HAT (5.05) < MHHW (5.053)

@@ -1,0 +1,76 @@
+{
+  "name": "BERLIN-KÖPENICK",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.42969,
+  "longitude": 13.573986,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "586290",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=586290",
+    "stillwell": {
+      "series": "pegelonline/586290",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "9e030667f24a0f47",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 162032,
+      "years": 19,
+      "inputs": "4eddfb6f60479f65",
+      "held_out": {
+        "year": 2024,
+        "hours": 8458,
+        "rms_m": 0.004681065898362748,
+        "variance_explained": 0.007494606244386581,
+        "ratio": 1.017701440924466
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.881,
+    "LAT": 0.867,
+    "MHWS": 0.874,
+    "MLWS": 0.873,
+    "MHHW": 0.92,
+    "MHW": 0.91,
+    "MSL": 0.874,
+    "MTL": 0.89,
+    "MLW": 0.87,
+    "MLLW": 0.86
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.014,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.007,
+      "phase": 299.01
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-11-01",
+    "end": "2024-10-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

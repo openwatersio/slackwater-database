@@ -1,13 +1,39 @@
 sources:
+  - pegelonline/9670065
   - ticon/sassnitz-9670065-deu-wsv
+  - ticon/sassnitztg-sas-deu-cmems
+redirect_from:
+  - /tides/de/sassnitz-mecklenburg-vorpommern/
+  - /tides/de/sassnitz-ticon-sassnitztg-sas-deu-cmems/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9670065:
+      position: [54.508293, 13.636651]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.184) < MHHW (5.187)
+          - MLWS (5.081) > MLW (5.004)
+          - MHWS (5.11) < MHW (5.185)
+          - "Seasonal curve peak (0.087m) exceeds the principal tide M2+S2+K1+O1 (0.036m): the yearly swing exceeds the daily one"
     ticon/sassnitz-9670065-deu-wsv:
       position: [54.508292, 13.636651]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9670065
         seasonal_dominant: true
         score: 81
         factors:
@@ -16,8 +42,28 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.011
+          coverage: 0
         issues:
           - MLWS (5.086) > MLW (5.022)
           - MHWS (5.114) < MHW (5.179)
           - "Seasonal curve peak (0.085m) exceeds the principal tide M2+S2+K1+O1 (0.035m): the yearly swing exceeds the daily one"
+    ticon/sassnitztg-sas-deu-cmems:
+      position: [54.511169, 13.64333]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9670065
+        seasonal_dominant: true
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.011
+        issues:
+          - MLWS (-0.121) > MLW (-0.201)
+          - MHWS (-0.089) < MHW (-0.018)
+          - "Seasonal curve peak (0.077m) exceeds the principal tide M2+S2+K1+O1 (0.036m): the yearly swing exceeds the daily one"

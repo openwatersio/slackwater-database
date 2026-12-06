@@ -1,17 +1,33 @@
-# PEGELONLINE: https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9510095
-name: Büsum
 sources:
+  - pegelonline/9510095
   - ticon/bsum-9510095-deu-wsv
+  - ticon/buesumtg-bue-deu-cmems
 redirect_from:
   - /tides/de/bsum/
+  - /tides/de/buesum/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9510095:
+      position: [54.121761, 8.859102]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.001
     ticon/bsum-9510095-deu-wsv:
       position: [54.123381, 8.860158]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9510095
         score: 81
         factors:
           epoch: 1
@@ -20,3 +36,18 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.003
+    ticon/buesumtg-bue-deu-cmems:
+      position: [54.1222, 8.8592]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9510095
+        score: 43
+        factors:
+          epoch: 0.612
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.001

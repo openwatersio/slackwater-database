@@ -1,8 +1,35 @@
 sources:
+  - pegelonline/9650030
   - ticon/barth-9650030-deu-wsv
+redirect_from:
+  - /tides/de/barth-pegelonline-9650030/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9650030:
+      position: [54.371221, 12.723221]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.424
+        issues:
+          - MLW (5.062) < LAT (5.066)
+          - HAT (5.189) < MHHW (5.205)
+          - MLW (5.062) < MLLW (5.063)
+          - MLWS (5.142) > MLW (5.062)
+          - MHWS (5.144) < MHW (5.203)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 0.50cm < 2cm threshold
+          - "Seasonal curve peak (0.072m) exceeds the principal tide M2+S2+K1+O1 (0.005m): the yearly swing exceeds the daily one"
     ticon/barth-9650030-deu-wsv:
       position: [54.371219, 12.723212]
       coastline: unverifiable

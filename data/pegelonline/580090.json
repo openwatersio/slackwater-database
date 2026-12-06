@@ -1,0 +1,124 @@
+{
+  "name": "BREDEREICHE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.134798,
+  "longitude": 13.241418,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580090",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580090",
+    "stillwell": {
+      "series": "pegelonline/580090",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "4c92e65a54fd3931",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 164771,
+      "years": 19,
+      "inputs": "96e7cd4eee56e97e",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010584445168488932,
+        "variance_explained": -0.027311109993426008,
+        "ratio": 0.7758874057706213
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.093,
+    "LAT": 2.052,
+    "MHHW": 2.067,
+    "MHW": 2.069,
+    "MSL": 2.071,
+    "MTL": 2.038,
+    "MLW": 2.007,
+    "MLLW": 2.005
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.012,
+      "phase": 311.68
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.007,
+      "phase": 282.29
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 337.28
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 357.3
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 42.95
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 293.63
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.001,
+      "phase": 69.09
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 56.73
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 86.65
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 181.1
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 75.42
+    }
+  ],
+  "datum_epoch": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

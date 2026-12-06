@@ -47,7 +47,7 @@ These checks are pass or fail. A record that fails any of them is rejected and g
 | Position               | it sits at the (0°, 0°) placeholder                                                                   | Engineering choice       |
 | Clock error            | its source's times are off by a measured amount                                                       | Measured on this data    |
 | Datum consistency      | its datums contradict their definitions                                                               | NOAA and IHO definitions |
-| Chart datum            | it is a fit read from Stillwell whose station has no chart datum there                                | Editorial choice         |
+| Chart datum            | it is a fit read from Stillwell with no chart datum there, or an agency's surface far from its LAT    | Editorial choice         |
 | Tidal range            | its mean range is under 2 cm, modeled for TICON records with observed datums and others that store it | Engineering choice       |
 | Superseded relay       | it relays a gauge whose operator publishes its own constants                                          | Editorial choice         |
 | Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1                                                | Equilibrium tide         |
@@ -101,7 +101,11 @@ NOAA’s published mean datums receive the observed-mean bound allowance even wh
 
 **What it catches.** A [fit read from Stillwell](../sources/stillwell/README.md) whose station has no chart datum there. Which datum a gauge's heights are published on is Stillwell's to name. Every record carries a chart datum, so such a record holds this database's own for its country ([docs/datums.md](datums.md)), which nobody chose for the gauge.
 
-**Limitations.** The check reads what the record keeps of Stillwell's station, so a chart datum Stillwell names later reaches the record only when its fit is imported again.
+It also catches a fit whose chart datum is an agency's fixed surface, such as Germany's SKN, lying far from the fit's own LAT. A chart is drawn on a low-water surface, so a surface far from the gauge's lowest astronomical tide is a land-survey level given where no chart is drawn, or a surface carried from another gauge. Heights published on it would not be heights above chart datum.
+
+**Threshold.** An agency's surface more than 0.5 m above or below the fit's LAT. This is an engineering choice, set between the gauges whose surface follows their low water and those whose doesn't. A chart datum that is one of the fit's own tidal datums, such as LAT or MSL, is not tested.
+
+**Limitations.** The surface test covers fits read from Stillwell only, since the national surfaces of other sources are judged by [datum consistency](#datum-consistency). The check reads what the record keeps of Stillwell's station, so a chart datum Stillwell names later reaches the record only when its fit is imported again.
 
 ### Tidal range
 
@@ -109,7 +113,7 @@ NOAA’s published mean datums receive the observed-mean bound allowance even wh
 
 **Threshold.** A mean range under 2 cm. This is an engineering choice, twice the 10 mm accuracy that GLOSS asks of a tide gauge (IOC, 2002). The IHO treats a range under about 0.30 m as negligible for charting, which calls for mean sea level as the datum rather than for rejecting the record (IHO, M-3, Resolution 3/1919).
 
-For TICON records with observed datums, and for [Stillwell's fits](../sources/stillwell/README.md) with them, the gate uses `harmonic_mean_range`, the difference between modeled MHW and MLW over the fixed harmonic prediction period (`DATUM_EPOCH`). Both modeled levels are rounded to the millimetre before subtraction, so the range can differ from the unrounded result by up to 1 mm. Wind and other non-tidal effects can widen the observed range at weak-tide stations. The station still publishes its observed MHW and MLW. Older TICON records without the cached range calculate it from their stored constituents. A Stillwell fit's range is calculated from its stored constants when it is imported.
+For TICON records with observed datums, and for [Stillwell's fits](../sources/stillwell/README.md) with them, the gate uses `harmonic_mean_range`, the difference between modeled MHW and MLW over the fixed harmonic prediction period (`DATUM_EPOCH`). Both modeled levels are rounded to the millimetre before subtraction, so the range can differ from the unrounded result by up to 1 mm. Wind and other non-tidal effects can widen the observed range at weak-tide stations. The station still publishes its observed MHW and MLW. Older TICON records without the cached range calculate it from their stored constituents. A Stillwell fit's range is calculated from its stored constants when it is imported. A fit whose constants make no high or low water, so that Stillwell predicts no datums for it, has no modeled range and is rejected.
 
 **Limitations.** In strongly diurnal water the great diurnal range (MHHW − MLLW) is the more natural measure, though the two converge there. A subordinate is judged on its reference station's range, so a subordinate with a small height ratio can pass on its reference's range. A large seasonal swing can coexist with a modeled tide above the floor. The seasonal label below measures that swing separately.
 
@@ -335,6 +339,7 @@ npm run report:quality -w packages/stations
 | ------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | `NULL_ISLAND_RADIUS`                  | 0.05°                                                                                     | Position                                            |
 | `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                                                     | Low chart datums below LAT                          |
+| `CHART_SURFACE_MAX_FROM_LAT`          | 0.5 m                                                                                     | Chart datum                                         |
 | `MIN_TIDAL_RANGE`                     | 0.02 m                                                                                    | Tidal range                                         |
 | `SUPERSEDED_SOURCES`                  | `rws_hist`                                                                                | Superseded relay                                    |
 | `ESSENTIAL_CONSTITUENTS`              | M2, S2, K1, O1                                                                            | Essential constituents                              |

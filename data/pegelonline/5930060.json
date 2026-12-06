@@ -1,0 +1,129 @@
+{
+  "name": "GEESTHACHT",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.426505,
+  "longitude": 10.374522,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5930060",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5930060",
+    "stillwell": {
+      "series": "pegelonline/5930060",
+      "same_as": [
+        "bsh/732D"
+      ],
+      "chart_datum": "SKN",
+      "version": "51729606fc41a493",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 119306,
+      "years": 14,
+      "inputs": "719d7db2c83fdacf",
+      "held_out": {
+        "year": 2024,
+        "hours": 7676,
+        "rms_m": 0.020526245236353744,
+        "variance_explained": 0.011619873285005355,
+        "ratio": 0.5398164347840665
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.148,
+    "LAT": 4.104,
+    "MHWS": 4.13,
+    "MLWS": 4.12,
+    "MHHW": 4.171,
+    "MHW": 4.17,
+    "MSL": 4.125,
+    "MTL": 4.129,
+    "MLW": 4.087,
+    "MLLW": 4.086,
+    "SKN": -0.786
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 60,
+    "observed_hours": 43810,
+    "inferred_hours": 14
+  },
+  "chart_datum": "SKN",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "tau1",
+      "amplitude": 0.001,
+      "phase": 150.56
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 214.42
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.003,
+      "phase": 326.07
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 203.22
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.001,
+      "phase": 79.98
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 4.69
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 228.4
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 317.87
+    },
+    {
+      "name": "MS1",
+      "amplitude": 0.001,
+      "phase": 354.56
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.01,
+      "phase": 37.86
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 348.37
+    }
+  ],
+  "datum_epoch": {
+    "start": "2014-11-01",
+    "end": "2019-10-31"
+  },
+  "epoch": {
+    "start": "2010-01-01",
+    "end": "2023-12-31"
+  }
+}

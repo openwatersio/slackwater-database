@@ -1,3 +1,4 @@
+import { SOURCES } from "../../../sources/stillwell/import.ts";
 import { describe, test, expect } from "vitest";
 import { computeDatums } from "@slackwater/datums";
 import { isBaltic } from "@slackwater/datum-data";
@@ -8,7 +9,11 @@ import {
   type PartialStationData,
 } from "../station.js";
 import { loadStations } from "@slackwater/database";
-import { hasObservedMeanDatums } from "../filtering.js";
+import {
+  CHART_SURFACE_MAX_FROM_LAT,
+  hasObservedMeanDatums,
+  TIDAL_DATUMS,
+} from "../filtering.js";
 
 import type { Station } from "@slackwater/database";
 
@@ -220,6 +225,11 @@ describe("normalize — subordinate stations without datums", () => {
 //     is a theoretical datum that its fitted constituents don't reach.
 //
 // Listed so a NEW gross violation fails the build instead of joining the noise.
+/** A record read from Stillwell whose chart datum is an agency's surface. */
+const isAgencySurface = (s: { id: string; chart_datum: string }): boolean =>
+  Object.hasOwn(SOURCES, s.id.split("/")[0]!) &&
+  !TIDAL_DATUMS.has(s.chart_datum);
+
 const LAT_ABOVE_CHART_DATUM = new Set([
   // Kartverket publishes these LAT values 0.2–0.3 m above CD. Keep the
   // provider values visible until its datum convention is clarified.
@@ -262,7 +272,13 @@ describe("astronomical extremes across the database", () => {
       (s) =>
         s.type === "reference" &&
         s.datums["HAT"] === undefined &&
-        !s.id.startsWith("dmi/"),
+        !s.id.startsWith("dmi/") &&
+        // Stillwell predicts no datums for a fit whose constants make no
+        // high or low water, and the tidal range gate rejects its record.
+        !(
+          Object.hasOwn(SOURCES, s.id.split("/")[0]!) &&
+          s.quality?.accepted === false
+        ),
     );
     // Three publish no MSL, so there is no frame to put a constituent-space
     // result onto. The other eight carry Sa and Ssa at zero amplitude, so a
@@ -304,6 +320,27 @@ describe("astronomical extremes across the database", () => {
     expect(inverted.map((s) => s.id)).toEqual([]);
   });
 
+  test("a fit whose agency chart surface lies far from its LAT is rejected", () => {
+    const surfaces = references.filter(isAgencySurface);
+    expect(surfaces.length).toBeGreaterThan(0);
+    expect(
+      surfaces
+        .filter(
+          (s) =>
+            !(
+              Math.abs(s.datums[s.chart_datum]! - s.datums["LAT"]!) <=
+              CHART_SURFACE_MAX_FROM_LAT
+            ),
+        )
+        .filter(
+          (s) =>
+            s.quality?.accepted !== false ||
+            !s.quality.issues?.some((issue) => /^Chart datum /.test(issue)),
+        )
+        .map((s) => s.id),
+    ).toEqual([]);
+  });
+
   test("LAT above chart datum requires a known provider exception or rejected observed means", () => {
     const offenders = references
       .filter((s) => s.datums[s.chart_datum] !== undefined)
@@ -314,6 +351,10 @@ describe("astronomical extremes across the database", () => {
       }))
       .filter((s) => s.over > DATUM_ROUNDING_M)
       .filter((s) => !LAT_ABOVE_CHART_DATUM.has(s.id))
+      // An agency's fixed chart surface isn't a datum of the record's own
+      // constants, and the quality evaluation rejects a fit whose surface
+      // is farther from its LAT than CHART_SURFACE_MAX_FROM_LAT.
+      .filter((s) => !isAgencySurface(s.station))
       .filter(
         (s) => !(s.id.startsWith("linz/") && s.over <= LINZ_LAT_ABOVE_CD_M),
       )

@@ -1,0 +1,89 @@
+{
+  "name": "TANGERMÜNDE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.541306,
+  "longitude": 11.978056,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "502350",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=502350",
+    "stillwell": {
+      "series": "pegelonline/502350",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "7cdbf56a943ab6b4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166039,
+      "years": 19,
+      "inputs": "3671d4ed8a34b782",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.012101354036989946,
+        "variance_explained": -0.001874615771558119,
+        "ratio": 1.0246329222972077
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.119,
+    "LAT": 2.361,
+    "MHHW": 3.135,
+    "MHW": 3.131,
+    "MSL": 3.045,
+    "MTL": 2.872,
+    "MLW": 2.613,
+    "MLLW": 2.614
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.014,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 60,
+    "observed_hours": 43824,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.843,
+      "phase": 336.59
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.234,
+      "phase": 330.99
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 197.48
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 252.15
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-11-01",
+    "end": "2011-10-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

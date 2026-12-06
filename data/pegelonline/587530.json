@@ -1,0 +1,106 @@
+{
+  "name": "PAREY UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.403066,
+  "longitude": 11.97905,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "587530",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=587530",
+    "stillwell": {
+      "series": "pegelonline/587530",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "435f2640a5ed7009",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "f83ef683ebab185b",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.013751369110623225,
+        "variance_explained": -0.0004531367406732656,
+        "ratio": 0.6721554935456882
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.027,
+    "LAT": 3.003,
+    "MHWS": 3.017,
+    "MLWS": 3.015,
+    "MHHW": 3.07,
+    "MHW": 3.071,
+    "MSL": 3.016,
+    "MTL": 3.026,
+    "MLW": 2.981,
+    "MLLW": 2.981
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.005,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 268.51
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 209.05
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 13.05
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 287.72
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 3.32
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 163.19
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.003,
+      "phase": 171.81
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

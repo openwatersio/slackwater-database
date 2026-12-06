@@ -1,0 +1,86 @@
+{
+  "name": "MIROW OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.272545,
+  "longitude": 12.800241,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581000",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581000",
+    "stillwell": {
+      "series": "pegelonline/581000",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "13d67e57a11f48d2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "ea97aa1d068f21ba",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010896374380704382,
+        "variance_explained": -0.010372131592564449,
+        "ratio": 0.9073004777742001
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.119,
+    "LAT": 1.78,
+    "MHWS": 1.95,
+    "MLWS": 1.948,
+    "MHHW": 1.996,
+    "MHW": 1.996,
+    "MSL": 1.949,
+    "MTL": 1.953,
+    "MLW": 1.909,
+    "MLLW": 1.908
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.003,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.167,
+      "phase": 36.13
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 58.58
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 58.47
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

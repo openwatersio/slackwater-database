@@ -1,8 +1,26 @@
 sources:
+  - pegelonline/5970019
   - ticon/pinnausperrwerkap-5970019-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5970019:
+      position: [53.671389, 9.558228]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: ticon/pinnausperrwerkbp-5970018-deu-wsv
+        score: 72
+        factors:
+          epoch: 0.43
+          recency: 0.81
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (3.836) > MLW (3.76)
     ticon/pinnausperrwerkap-5970019-deu-wsv:
       position: [53.67138, 9.558213]
       coastline: unverifiable
@@ -17,4 +35,4 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.001
+          coverage: 0

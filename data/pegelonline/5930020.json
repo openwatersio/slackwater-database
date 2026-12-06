@@ -1,0 +1,84 @@
+{
+  "name": "BLECKEDE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.295083,
+  "longitude": 10.735002,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5930020",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5930020",
+    "stillwell": {
+      "series": "pegelonline/5930020",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "53dcb51b636e5dd5",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 127629,
+      "years": 16,
+      "inputs": "e9d286706f1c6afa",
+      "held_out": {
+        "year": 2024,
+        "hours": 8073,
+        "rms_m": 0.008956423039645826,
+        "variance_explained": -0.001292163223300502,
+        "ratio": 0.24891582811666166
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 7.823,
+    "LAT": 5.803,
+    "MHHW": 6.723,
+    "MHW": 6.692,
+    "MSL": 6.593,
+    "MTL": 6.405,
+    "MLW": 6.118,
+    "MLLW": 6.124
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.844,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.888,
+      "phase": 335.92
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.223,
+      "phase": 343.18
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.119,
+      "phase": 161.2
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-10-01",
+    "end": "2021-09-30"
+  },
+  "epoch": {
+    "start": "2008-01-01",
+    "end": "2023-12-31"
+  }
+}

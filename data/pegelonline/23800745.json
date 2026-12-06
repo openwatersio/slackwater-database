@@ -1,0 +1,79 @@
+{
+  "name": "ZIEGELHAUSEN AMS",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.416607,
+  "longitude": 8.761896,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23800745",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23800745",
+    "stillwell": {
+      "series": "pegelonline/23800745",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "ce08a43afd4dba93",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 128266,
+      "years": 13,
+      "inputs": "ccdfc4e75a042707",
+      "held_out": {
+        "year": 2024,
+        "hours": 8144,
+        "rms_m": 0.051510388371225416,
+        "variance_explained": 0.0015834876698714861,
+        "ratio": 0.8192983247704004
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.535,
+    "LAT": 2.417,
+    "MHHW": 2.612,
+    "MHW": 2.802,
+    "MSL": 2.476,
+    "MTL": 2.713,
+    "MLW": 2.624,
+    "MLLW": 2.44
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17510,
+    "inferred_hours": 10
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.058,
+      "phase": 321.99
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 252.46
+    }
+  ],
+  "datum_epoch": {
+    "start": "2013-06-01",
+    "end": "2015-05-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "ROCKENAU SKA",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.438255,
+  "longitude": 9.005024,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23800690",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23800690",
+    "stillwell": {
+      "series": "pegelonline/23800690",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "78da9fd6fd4697d4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "2e11a533b7fd31dc",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.08491739779568237,
+        "variance_explained": 0.0009714638456234104,
+        "ratio": 0.9820162174896342
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.525,
+    "LAT": 2.272,
+    "MHHW": 2.503,
+    "MHW": 2.553,
+    "MSL": 2.382,
+    "MTL": 2.457,
+    "MLW": 2.36,
+    "MLLW": 2.309
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.007,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.109,
+      "phase": 333.61
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.032,
+      "phase": 262.87
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 353.39
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 270.31
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

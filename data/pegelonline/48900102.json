@@ -1,0 +1,89 @@
+{
+  "name": "AHLDEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.762431,
+  "longitude": 9.570881,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "48900102",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=48900102",
+    "stillwell": {
+      "series": "pegelonline/48900102",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "88c2d5bf95118abe",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165804,
+      "years": 19,
+      "inputs": "afc1df7bbffe9139",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.02544054800467359,
+        "variance_explained": -0.0007367031418159531,
+        "ratio": 1.0200084160006455
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.091,
+    "LAT": 0.539,
+    "MHHW": 1.114,
+    "MHW": 1.11,
+    "MSL": 1.116,
+    "MTL": 0.96,
+    "MLW": 0.811,
+    "MLLW": 0.813
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.012,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 84,
+    "observed_hours": 61368,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.769,
+      "phase": 330.17
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.202,
+      "phase": 297.63
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 161.15
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 318.37
+    }
+  ],
+  "datum_epoch": {
+    "start": "2013-12-01",
+    "end": "2020-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,5 +1,8 @@
 sources:
   - ticon/uetersen-5970016-deu-wsv
+  - pegelonline/5970016
+redirect_from:
+  - /tides/de/uetersen-pegelonline-5970016/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -16,3 +19,19 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.157
+    pegelonline/5970016:
+      position: [53.678193, 9.677084]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - Chart datum SKN is 0.84 m above the fit's LAT, more than 0.5 m

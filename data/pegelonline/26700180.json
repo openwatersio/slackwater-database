@@ -1,0 +1,89 @@
+{
+  "name": "DETZEM OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.807019,
+  "longitude": 6.852174,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "26700180",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=26700180",
+    "stillwell": {
+      "series": "pegelonline/26700180",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e515fabb61ed963d",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "31cd406a2d2d8706",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.04538782512865049,
+        "variance_explained": -0.0017178595639903982,
+        "ratio": 1.7619257330117104
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 11.179,
+    "LAT": 11.15,
+    "MHHW": 11.181,
+    "MHW": 11.167,
+    "MSL": 11.165,
+    "MTL": 11.122,
+    "MLW": 11.076,
+    "MLLW": 11.087
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.012,
+      "phase": 148.53
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 325
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 189.24
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 25.78
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

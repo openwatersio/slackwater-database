@@ -1,13 +1,29 @@
 sources:
+  - pegelonline/5950070
   - ticon/cranz-5950070-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5950070:
+      position: [53.535944, 9.791537]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
     ticon/cranz-5950070-deu-wsv:
       position: [53.535935, 9.791526]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5950070
         score: 81
         factors:
           epoch: 1
@@ -15,4 +31,4 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.021
+          coverage: 0

@@ -13,13 +13,20 @@ import { readSource, type ConstituentRow, type SourceFiles } from "./store.ts";
 const ROOT = join(import.meta.dirname, "..", "..");
 
 /** The Stillwell sources whose fits this importer writes, each to
- *  `data/<source>/`, with the credit its stations carry in Stillwell
- *  (`attribution`), which the source's one credit line in its metadata.yaml
- *  covers. A source with a data directory keyed by the agency's own codes
- *  (`kartverket`, `jma`, `dmi`) can't be added: its fits would collide with
- *  those records. */
-export const SOURCES: Record<string, { attribution: string }> = {
-  smhi: { attribution: "SMHI" },
+ *  `data/<source>/`, with the credits its stations carry in Stillwell
+ *  (`attribution`), every one of which the source's one credit line in its
+ *  metadata.yaml names. A source with a data directory keyed by the agency's
+ *  own codes (`kartverket`, `jma`, `dmi`) can't be added: its fits would
+ *  collide with those records. */
+export const SOURCES: Record<string, { attributions: string[] }> = {
+  smhi: { attributions: ["SMHI"] },
+  pegelonline: {
+    attributions: [
+      "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE",
+      // The Hamburg gauges, which the port authority runs.
+      "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE; Hamburg Port Authority, via Wasserstraßen- und Schifffahrtsverwaltung des Bundes, www.kuestendaten.de",
+    ],
+  },
 };
 
 /** Stillwell holds a source id as it is in paths only when it is made of
@@ -120,7 +127,6 @@ export function planImport(
     const datumRow = datums.get(fitKey);
     if (!datumRow) throw new Error(`${fit.id}: no row in datums.parquet`);
     const stored = storedConstituents(source, constituents.get(key(fit)) ?? []);
-    if (!stored.length) throw new Error(`${fit.id}: no kept constituents`);
     const record = normalize(
       buildRecord({
         source,
@@ -142,10 +148,11 @@ export function planImport(
       );
 
     // One credit line per source is all a record carries, so a station that
-    // asks for another is a decision about the source's credit.
-    if (station.attribution !== profile.attribution)
+    // asks for a credit the line doesn't name is a decision about the
+    // source's credit.
+    if (!profile.attributions.includes(station.attribution ?? ""))
       throw new Error(
-        `${fit.id}: its credit, ${station.attribution}, isn't the one SOURCES gives ${source}`,
+        `${fit.id}: its credit, ${station.attribution}, isn't one SOURCES lists for ${source}`,
       );
     outcomes.push({ id: fit.id, status: "saved", record });
   }

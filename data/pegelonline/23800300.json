@@ -1,0 +1,99 @@
+{
+  "name": "POPPENWEILER SCHLEUSE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.91082,
+  "longitude": 9.244102,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23800300",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23800300",
+    "stillwell": {
+      "series": "pegelonline/23800300",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "2f04d976f5367ff8",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 151334,
+      "years": 17,
+      "inputs": "97c5c8a35adb3ae3",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.08340102504268646,
+        "variance_explained": -0.0015622919154389958,
+        "ratio": 1.3990671618340014
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.247,
+    "LAT": 2.169,
+    "MHHW": 2.277,
+    "MHW": 2.289,
+    "MSL": 2.208,
+    "MTL": 2.224,
+    "MLW": 2.159,
+    "MLLW": 2.144
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.003,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 48,
+    "observed_hours": 35053,
+    "inferred_hours": 11
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.03,
+      "phase": 327.39
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.008,
+      "phase": 153.71
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 45.05
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 236.28
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 354.86
+    },
+    {
+      "name": "S8",
+      "amplitude": 0.001,
+      "phase": 257.46
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-02-01",
+    "end": "2023-01-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2023-12-31"
+  }
+}

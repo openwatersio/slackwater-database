@@ -1,0 +1,99 @@
+{
+  "name": "ALSLEBEN OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.70638,
+  "longitude": 11.679214,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "570870",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=570870",
+    "stillwell": {
+      "series": "pegelonline/570870",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "918b97e1d6586436",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 135658,
+      "years": 15,
+      "inputs": "01044f87a55e9e7a",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010204948454343185,
+        "variance_explained": -0.013548838056371526,
+        "ratio": 0.7549757370080411
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.596,
+    "LAT": 2.311,
+    "MHHW": 2.421,
+    "MHW": 2.42,
+    "MSL": 2.418,
+    "MTL": 2.372,
+    "MLW": 2.324,
+    "MLLW": 2.324
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 84,
+    "observed_hours": 61344,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.132,
+      "phase": 320.66
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.045,
+      "phase": 295.57
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 265.85
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 273.9
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 150.35
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 70.3
+    }
+  ],
+  "datum_epoch": {
+    "start": "2012-12-01",
+    "end": "2019-11-30"
+  },
+  "epoch": {
+    "start": "2008-01-01",
+    "end": "2023-12-31"
+  }
+}

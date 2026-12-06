@@ -1,18 +1,34 @@
 sources:
+  - pegelonline/9390010
   - ticon/langeoog-9390010-deu-wsv
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
-    ticon/langeoog-9390010-deu-wsv:
-      position: [53.72481, 7.502489]
+    pegelonline/9390010:
+      position: [53.723233, 7.501654]
       coastline: unverifiable
       quality:
         accepted: true
         score: 85
         factors:
           epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/langeoog-9390010-deu-wsv:
+      position: [53.72481, 7.502489]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9390010
+        score: 81
+        factors:
+          epoch: 1
           recency: 0.99
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.244
+          coverage: 0.004

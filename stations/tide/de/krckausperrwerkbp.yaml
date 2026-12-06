@@ -1,8 +1,28 @@
 sources:
+  - pegelonline/5970023
   - ticon/krckausperrwerkbp-5970023-deu-wsv
+redirect_from:
+  - /tides/de/kruckau-sperrwerk-bp/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/5970023:
+      position: [53.716258, 9.526956]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (3.728) > MLW (3.692)
+          - Chart datum SKN is 1.98 m above the fit's LAT, more than 0.5 m
     ticon/krckausperrwerkbp-5970023-deu-wsv:
       position: [53.716258, 9.526955]
       coastline: unverifiable

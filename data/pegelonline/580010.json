@@ -1,0 +1,46 @@
+{
+  "name": "VOSSWINKEL UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.32054,
+  "longitude": 13.031542,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580010",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580010",
+    "stillwell": {
+      "series": "pegelonline/580010",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "fa8e708c8e4a53dc",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 11533,
+      "years": 1,
+      "inputs": "be2ca50311201dfc",
+      "held_out": {
+        "year": 2024,
+        "hours": 7676,
+        "rms_m": 0.005316927137449131,
+        "variance_explained": 0,
+        "ratio": 0.9371627839172492
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [],
+  "epoch": {
+    "start": "2022-01-01",
+    "end": "2023-12-31"
+  }
+}

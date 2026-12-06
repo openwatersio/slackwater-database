@@ -1,0 +1,36 @@
+sources:
+  - pegelonline/5970096
+  - ticon/osteriffmpm-5970096-deu-wsv
+redirect_from:
+  - /tides/de/osteriffmpm/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5970096:
+      position: [53.856369, 9.031629]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 78
+        factors:
+          epoch: 0.645
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.004
+    ticon/osteriffmpm-5970096-deu-wsv:
+      position: [53.857957, 9.03271]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/5970096
+        score: 74
+        factors:
+          epoch: 0.654
+          recency: 0.99
+          source: 0.798
+          quality: 1
+          amplitude: 1
+          coverage: 0.004

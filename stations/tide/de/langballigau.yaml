@@ -1,13 +1,35 @@
 sources:
+  - pegelonline/9610015
   - ticon/langballigau-9610015-deu-wsv
+  - ticon/langballigautg-lan-deu-cmems
+redirect_from:
+  - /tides/de/langballigau-schleswig-holstein/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    pegelonline/9610015:
+      position: [54.823267, 9.654141]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MLWS (5.016) > MLW (4.962)
+          - MHWS (5.154) < MHW (5.207)
     ticon/langballigau-9610015-deu-wsv:
       position: [54.823266, 9.654128]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610015
         score: 81
         factors:
           epoch: 1
@@ -15,7 +37,25 @@ computed:
           source: 0.798
           quality: 1
           amplitude: 1
-          coverage: 0.001
+          coverage: 0
         issues:
           - MLWS (5.024) > MLW (4.973)
           - MHWS (5.154) < MHW (5.206)
+    ticon/langballigautg-lan-deu-cmems:
+      position: [54.82333, 9.655]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: pegelonline/9610015
+        score: 43
+        factors:
+          epoch: 0.615
+          recency: 0.99
+          source: 0.02
+          quality: 0
+          amplitude: 1
+          coverage: 0.001
+        issues:
+          - MLWS (0.021) > MLW (-0.038)
+          - MHWS (0.153) < MHW (0.208)
