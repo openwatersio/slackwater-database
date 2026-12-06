@@ -1,0 +1,25 @@
+sources:
+  - pegelonline/587560
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/587560:
+      position: [52.402702, 12.393022]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - HAT (0.642) < MHHW (0.66)
+          - MLW (0.562) < LAT (0.624)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 0.80cm < 2cm threshold
+          - "Missing constituents for prediction: M2, O1"

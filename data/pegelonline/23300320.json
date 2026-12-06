@@ -1,0 +1,174 @@
+{
+  "name": "BREISACH",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.043211,
+  "longitude": 7.57257,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23300320",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23300320",
+    "stillwell": {
+      "series": "pegelonline/23300320",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "92b4ec14261514d3",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "c405582ade1a386b",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.06428554162591857,
+        "variance_explained": -0.43849729060402165,
+        "ratio": 1.0528395116679081
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.359,
+    "LAT": 2.001,
+    "MHHW": 2.285,
+    "MHW": 2.245,
+    "MSL": 2.159,
+    "MTL": 2.148,
+    "MLW": 2.051,
+    "MLLW": 2.017
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.09,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.091,
+      "phase": 87.94
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.052,
+      "phase": 180.88
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.009,
+      "phase": 156.36
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.05,
+      "phase": 318.96
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.01,
+      "phase": 123.09
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.005,
+      "phase": 232.91
+    },
+    {
+      "name": "lambda2",
+      "amplitude": 0.002,
+      "phase": 328.04
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.003,
+      "phase": 173.32
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.036,
+      "phase": 179.62
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.004,
+      "phase": 157.02
+    },
+    {
+      "name": "SK3",
+      "amplitude": 0.003,
+      "phase": 55.12
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.006,
+      "phase": 318.57
+    },
+    {
+      "name": "SK4",
+      "amplitude": 0.001,
+      "phase": 289.55
+    },
+    {
+      "name": "2SK5",
+      "amplitude": 0.001,
+      "phase": 296.28
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.003,
+      "phase": 167.67
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.008,
+      "phase": 199.73
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.004,
+      "phase": 275.75
+    },
+    {
+      "name": "(SK)K5",
+      "amplitude": 0.001,
+      "phase": 329.47
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.002,
+      "phase": 310.12
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.003,
+      "phase": 173.88
+    },
+    {
+      "name": "2SP5",
+      "amplitude": 0.002,
+      "phase": 229.59
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "name": "LEHNITZ OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.767557,
+  "longitude": 13.280417,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581580",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581580",
+    "stillwell": {
+      "series": "pegelonline/581580",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "6f50508fc52e23b6",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166487,
+      "years": 19,
+      "inputs": "aae733b762dbf0ae",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.015371658431170384,
+        "variance_explained": 0.005992605796447559,
+        "ratio": 0.9232527150681369
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 8.372,
+    "LAT": 8.321,
+    "MHWS": 8.347,
+    "MLWS": 8.344,
+    "MHHW": 8.369,
+    "MHW": 8.366,
+    "MSL": 8.346,
+    "MTL": 8.325,
+    "MLW": 8.284,
+    "MLLW": 8.286
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.005,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 144,
+    "observed_hours": 105192,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.008,
+      "phase": 297.32
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.008,
+      "phase": 100.72
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 183.67
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 221.91
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 246.6
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 351.54
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 311.71
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.001,
+      "phase": 162.29
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 74.29
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 74.86
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 336.11
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 257.6
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.001,
+      "phase": 193.26
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 201.82
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.003,
+      "phase": 183.72
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 32.26
+    },
+    {
+      "name": "S8",
+      "amplitude": 0.001,
+      "phase": 78.98
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-02-01",
+    "end": "2018-01-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "CRAMBERG SCHLEUSE OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 50.342655,
+  "longitude": 7.955811,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "25800538",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25800538",
+    "stillwell": {
+      "series": "pegelonline/25800538",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "30d75e2cda734f7a",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 63152,
+      "years": 7,
+      "inputs": "385f84d8b971d01e",
+      "held_out": {
+        "year": 2024,
+        "hours": 8597,
+        "rms_m": 0.030574805503769564,
+        "variance_explained": 0.00028844158881369264,
+        "ratio": 1.125960035775692
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 7.078,
+    "LAT": 7.049,
+    "MHHW": 7.129,
+    "MHW": 7.125,
+    "MSL": 7.065,
+    "MTL": 7.07,
+    "MLW": 7.016,
+    "MLLW": 7.017
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.017,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 96,
+    "observed_hours": 70128,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.008,
+      "phase": 268.03
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.008,
+      "phase": 307.52
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-12-01",
+    "end": "2024-11-30"
+  },
+  "epoch": {
+    "start": "2016-01-01",
+    "end": "2023-12-31"
+  }
+}

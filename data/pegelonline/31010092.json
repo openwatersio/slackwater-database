@@ -1,0 +1,126 @@
+{
+  "name": "SÜLFELD OW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.41683,
+  "longitude": 10.647378,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010092",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010092",
+    "stillwell": {
+      "series": "pegelonline/31010092",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "0dc57005dd8b8f25",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 93189,
+      "years": 11,
+      "inputs": "df364b85992fda6f",
+      "held_out": {
+        "year": 2024,
+        "hours": 7669,
+        "rms_m": 0.0234470300516737,
+        "variance_explained": 0.26356340696361447,
+        "ratio": 0.8375484223095692
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 65.16,
+    "LAT": 65.079,
+    "MHWS": 65.122,
+    "MLWS": 65.113,
+    "MHHW": 65.169,
+    "MHW": 65.169,
+    "MSL": 65.118,
+    "MTL": 65.109,
+    "MLW": 65.049,
+    "MLLW": 65.051
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.036,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8755,
+    "inferred_hours": 5
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 335.91
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 239.47
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.029,
+      "phase": 273.17
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 294.71
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 337.65
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.004,
+      "phase": 117.42
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 107.64
+    },
+    {
+      "name": "S6",
+      "amplitude": 0.001,
+      "phase": 289.73
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.002,
+      "phase": 141.02
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.004,
+      "phase": 198.74
+    },
+    {
+      "name": "S8",
+      "amplitude": 0.001,
+      "phase": 213.57
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-02-01",
+    "end": "2024-01-31"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

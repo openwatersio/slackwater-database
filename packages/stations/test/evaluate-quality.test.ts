@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
+  checkChartDatum,
   checkConstituents,
   checkDatumOrdering,
   checkTidalRange,
@@ -176,6 +177,71 @@ describe("checkTidalRange", () => {
     s.datums = { MHW: 0.141, MLW: 0.122 };
     expect(checkTidalRange(s, new Map())).toContain("Tidal range");
   });
+});
+
+test("a fit whose station has no chart datum in Stillwell is rejected", () => {
+  const fit = (chart_datum: string | null) =>
+    ({
+      id: "smhi/1",
+      source: { id: "1", name: "SMHI", stillwell: { chart_datum } },
+    }) as unknown as Parameters<typeof checkChartDatum>[0];
+  expect(checkChartDatum(fit(null))).toBe(
+    "Stillwell names no chart datum for its station",
+  );
+  expect(checkChartDatum(fit("MSL"))).toBeNull();
+  expect(checkChartDatum(fit(undefined as unknown as null))).not.toBeNull();
+});
+
+test("a fit Stillwell predicts no datums for has no range to pass on", () => {
+  const fit = (fields: object) =>
+    ({
+      id: "pegelonline/1",
+      type: "reference",
+      harmonic_constituents: [{ name: "SA", amplitude: 0.6, phase: 10 }],
+      source: { id: "1", name: "WSV", stillwell: { chart_datum: null } },
+      ...fields,
+    }) as unknown as Parameters<typeof checkTidalRange>[0];
+  expect(checkTidalRange(fit({}), new Map())).toBe(
+    "Tidal range unavailable: the record has no datums",
+  );
+  // Observed means are a river's weather, not a tide the constants make.
+  expect(
+    checkTidalRange(
+      fit({
+        datums: { MHW: 2.2, MLW: 1.75, MSL: 1.99 },
+        datums_source: "observed",
+      }),
+      new Map(),
+    ),
+  ).toMatch(/^Modeled tidal range unavailable/);
+});
+
+test("a fit whose agency chart surface is far from its LAT is rejected", () => {
+  const fit = (chart_datum: string, datums: Record<string, number>) =>
+    ({
+      id: "pegelonline/1",
+      datums,
+      source: { id: "1", name: "WSV", stillwell: { chart_datum } },
+    }) as unknown as Parameters<typeof checkChartDatum>[0];
+  expect(checkChartDatum(fit("SKN", { SKN: 2.49, LAT: 2 }))).toBeNull();
+  expect(checkChartDatum(fit("SKN", { SKN: 1.5, LAT: 2 }))).toBeNull();
+  // Exactly the bound, where the subtraction gives 0.5000000000000002.
+  expect(checkChartDatum(fit("SKN", { SKN: -1.998, LAT: -2.498 }))).toBeNull();
+  expect(checkChartDatum(fit("SKN", { SKN: 3.98, LAT: 2 }))).toBe(
+    "Chart datum SKN is 1.98 m above the fit's LAT, more than 0.5 m",
+  );
+  expect(checkChartDatum(fit("SKN", { SKN: -2.89, LAT: 2 }))).toBe(
+    "Chart datum SKN is 4.89 m below the fit's LAT, more than 0.5 m",
+  );
+  // A tidal datum is the fit's own, however far it sits from LAT.
+  expect(checkChartDatum(fit("MSL", { MSL: 4, LAT: 2 }))).toBeNull();
+  // A record that isn't a fit keeps the chart datum of its country.
+  expect(
+    checkChartDatum({
+      id: "noaa/1",
+      source: { id: "1", name: "NOAA" },
+    } as unknown as Parameters<typeof checkChartDatum>[0]),
+  ).toBeNull();
 });
 
 test("fits use a fixed source rank regardless of station ID spelling", () => {

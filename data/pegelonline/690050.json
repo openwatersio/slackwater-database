@@ -1,0 +1,121 @@
+{
+  "name": "EISENHÜTTENSTADT SCHL. OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.132167,
+  "longitude": 14.652209,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "690050",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=690050",
+    "stillwell": {
+      "series": "pegelonline/690050",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e7b000d104783e23",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166372,
+      "years": 19,
+      "inputs": "6e0733267f86b8ae",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.013749748931676064,
+        "variance_explained": 0.019262057019058698,
+        "ratio": 0.981784376046734
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.141,
+    "LAT": 2.104,
+    "MHWS": 2.124,
+    "MLWS": 2.121,
+    "MHHW": 2.143,
+    "MHW": 2.142,
+    "MSL": 2.123,
+    "MTL": 2.105,
+    "MLW": 2.067,
+    "MLLW": 2.066
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96432,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.011,
+      "phase": 301.88
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 49.25
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 130.36
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 218.3
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 119.31
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 297.62
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 63.2
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.002,
+      "phase": 296.53
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 103.61
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.001,
+      "phase": 148.85
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-12-01",
+    "end": "2017-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

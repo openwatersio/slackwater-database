@@ -1,0 +1,99 @@
+{
+  "name": "SANKT ALDEGUND UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 50.089316,
+  "longitude": 7.133994,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "26900100",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=26900100",
+    "stillwell": {
+      "series": "pegelonline/26900100",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "2dc0d8a724814267",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 152689,
+      "years": 17,
+      "inputs": "27ab51a22a7baf20",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.14087887219928888,
+        "variance_explained": 0.000039976174094014105,
+        "ratio": 1.4089953409846778
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.284,
+    "LAT": 2.705,
+    "MHHW": 3.296,
+    "MHW": 3.253,
+    "MSL": 3.301,
+    "MTL": 3.135,
+    "MLW": 3.017,
+    "MLLW": 3.043
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.016,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 216,
+    "observed_hours": 157800,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.74,
+      "phase": 313.39
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.236,
+      "phase": 251.04
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.005,
+      "phase": 117.52
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 46.11
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 221.47
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 224.24
+    }
+  ],
+  "datum_epoch": {
+    "start": "2007-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2023-12-31"
+  }
+}

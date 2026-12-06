@@ -1,0 +1,84 @@
+{
+  "name": "SCHÖNEBECK",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.024534,
+  "longitude": 11.738802,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "502130",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=502130",
+    "stillwell": {
+      "series": "pegelonline/502130",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e782f9a6bb4e8b0e",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "f5d923e772d67d50",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.01636886847202563,
+        "variance_explained": -0.0008266140890804685,
+        "ratio": 1.0551024000456493
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.212,
+    "LAT": 1.519,
+    "MHHW": 2.17,
+    "MHW": 2.171,
+    "MSL": 2.176,
+    "MTL": 1.978,
+    "MLW": 1.785,
+    "MLLW": 1.783
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.807,
+      "phase": 335.55
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.233,
+      "phase": 329.51
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 215.07
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

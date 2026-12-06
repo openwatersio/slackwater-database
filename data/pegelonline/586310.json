@@ -1,0 +1,71 @@
+{
+  "name": "WENDISCH RIETZ OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.21419,
+  "longitude": 14.00433,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "586310",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=586310",
+    "stillwell": {
+      "series": "pegelonline/586310",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "46d66e4c3e1f66d4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 147824,
+      "years": 19,
+      "inputs": "4319b4ca18d3f7d0",
+      "held_out": {
+        "year": 2024,
+        "hours": 6369,
+        "rms_m": 0.0037035472964414853,
+        "variance_explained": 0.0012898705051854753,
+        "ratio": 1.044737793994578
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 6.089,
+    "MHHW": 6.052,
+    "MHW": 6.051,
+    "MSL": 6.052,
+    "MTL": 6.051,
+    "MLW": 6.051,
+    "MLLW": 6.051,
+    "LAT": 5.993,
+    "MHWS": 6.052,
+    "MLWS": 6.051
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.047,
+      "phase": 357.04
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.011,
+      "phase": 177.81
+    }
+  ],
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

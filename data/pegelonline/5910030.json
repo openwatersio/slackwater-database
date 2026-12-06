@@ -1,0 +1,79 @@
+{
+  "name": "DAMNATZ",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.137769,
+  "longitude": 11.179445,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5910030",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5910030",
+    "stillwell": {
+      "series": "pegelonline/5910030",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "c9a9d3edad7dca60",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 85848,
+      "years": 10,
+      "inputs": "6ad6ffc030a8f98c",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010051645297729053,
+        "variance_explained": -0.006131552927027384,
+        "ratio": 0.1724966993967782
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.395,
+    "LAT": 1.699,
+    "MHHW": 2.388,
+    "MHW": 2.382,
+    "MSL": 2.381,
+    "MTL": 2.211,
+    "MLW": 2.04,
+    "MLLW": 2.043
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.689,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26304,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.815,
+      "phase": 332.84
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.202,
+      "phase": 328.36
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-11-01",
+    "end": "2022-10-31"
+  },
+  "epoch": {
+    "start": "2014-01-01",
+    "end": "2023-12-31"
+  }
+}

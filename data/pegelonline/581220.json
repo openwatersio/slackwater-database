@@ -1,0 +1,64 @@
+{
+  "name": "KANNENBURG OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.074625,
+  "longitude": 13.392109,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581220",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581220",
+    "stillwell": {
+      "series": "pegelonline/581220",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "971a75eb1496dd1c",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 105362,
+      "years": 14,
+      "inputs": "8f4f4e7adbf67a94",
+      "held_out": {
+        "year": 2024,
+        "hours": 5932,
+        "rms_m": 0.003468726407419994,
+        "variance_explained": 0.019897404393777296,
+        "ratio": 0.8409563501468877
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.184,
+    "MHHW": 2.176,
+    "MHW": 2.175,
+    "MSL": 2.176,
+    "MTL": 2.175,
+    "MLW": 2.175,
+    "MLLW": 2.176,
+    "LAT": 2.169
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.007,
+      "phase": 192.82
+    }
+  ],
+  "epoch": {
+    "start": "2010-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "STORKOW OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.258571,
+  "longitude": 13.933564,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "586330",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=586330",
+    "stillwell": {
+      "series": "pegelonline/586330",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e5fdadfa97f28d17",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 157755,
+      "years": 19,
+      "inputs": "b86a38341afed0a5",
+      "held_out": {
+        "year": 2024,
+        "hours": 8035,
+        "rms_m": 0.004406787723143774,
+        "variance_explained": 0.02688406922143738,
+        "ratio": 0.9664664945352156
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.677,
+    "LAT": 4.593,
+    "MHWS": 4.635,
+    "MLWS": 4.634,
+    "MHHW": 4.645,
+    "MHW": 4.643,
+    "MSL": 4.635,
+    "MTL": 4.627,
+    "MLW": 4.61,
+    "MLLW": 4.615
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.041,
+      "phase": 356.91
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 26.06
+    }
+  ],
+  "datum_epoch": {
+    "start": "2010-03-01",
+    "end": "2011-02-28"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

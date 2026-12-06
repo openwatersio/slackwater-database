@@ -1,0 +1,96 @@
+{
+  "name": "ARTLENBURG-ESK",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.368564,
+  "longitude": 10.501987,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "90100122",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=90100122",
+    "stillwell": {
+      "series": "pegelonline/90100122",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "aa99248e3bbac89f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 65785,
+      "years": 8,
+      "inputs": "f1bcae8fb840eb73",
+      "held_out": {
+        "year": 2024,
+        "hours": 7506,
+        "rms_m": 0.14582653927705938,
+        "variance_explained": 0.0009055866055229789,
+        "ratio": 2.8651259749696636
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.727,
+    "LAT": 4.144,
+    "MHWS": 4.383,
+    "MLWS": 4.378,
+    "MHHW": 4.378,
+    "MHW": 4.39,
+    "MSL": 4.381,
+    "MTL": 4.327,
+    "MLW": 4.264,
+    "MLLW": 4.257
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8752,
+    "inferred_hours": 8
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.247,
+      "phase": 326
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.1,
+      "phase": 324.36
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 265.01
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 267.98
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.002,
+      "phase": 41.38
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-05-01",
+    "end": "2023-04-30"
+  },
+  "epoch": {
+    "start": "2015-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "PLAU OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.456765,
+  "longitude": 12.261042,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596080",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596080",
+    "stillwell": {
+      "series": "pegelonline/596080",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "d924343a0efad474",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 163891,
+      "years": 19,
+      "inputs": "ab86dd98d2178cb0",
+      "held_out": {
+        "year": 2024,
+        "hours": 4867,
+        "rms_m": 0.004118413132888949,
+        "variance_explained": -0.0017144298465483487,
+        "ratio": 0.7073922014304312
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.801,
+    "LAT": 1.471,
+    "MHWS": 1.637,
+    "MLWS": 1.636,
+    "MHW": 1.8,
+    "MSL": 1.636,
+    "MTL": 1.74,
+    "MLW": 1.68,
+    "MLLW": 1.62
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.328,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17544,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.164,
+      "phase": 36.97
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-01-01",
+    "end": "2020-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

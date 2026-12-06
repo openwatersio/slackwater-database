@@ -1,0 +1,79 @@
+{
+  "name": "DÖMITZ",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.140333,
+  "longitude": 11.242912,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5910025",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5910025",
+    "stillwell": {
+      "series": "pegelonline/5910025",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e1b105e15eb9f098",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166057,
+      "years": 19,
+      "inputs": "5291ab4ef343f0ce",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010878839471176825,
+        "variance_explained": -0.005039579417669415,
+        "ratio": 1.057473939493907
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.175,
+    "LAT": 1.341,
+    "MHHW": 1.898,
+    "MHW": 1.896,
+    "MSL": 2.063,
+    "MTL": 1.691,
+    "MLW": 1.487,
+    "MLLW": 1.489
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.828,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96432,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.879,
+      "phase": 335.98
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.236,
+      "phase": 331.74
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-10-01",
+    "end": "2017-09-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -61,6 +61,8 @@ import {
   SEASONAL_OUTLIER_MIN_SA,
   SEASONAL_OUTLIER_RATIO,
   SEASONAL_DOMINANCE_RATIO,
+  CHART_SURFACE_MAX_FROM_LAT,
+  TIDAL_DATUMS,
   PRINCIPAL_TIDAL_CONSTITUENTS,
 } from "./filtering.ts";
 import type { StationData } from "@slackwater/database";
@@ -238,19 +240,59 @@ export function checkDatumOrdering(
   return { fatal, warnings };
 }
 
+/** A fit read from Stillwell (sources/stillwell), with what its record keeps
+ *  of the station there. */
+const stillwellFit = (
+  station: Station,
+): { chart_datum: string | null } | undefined =>
+  (station.source as { stillwell?: { chart_datum: string | null } } | undefined)
+    ?.stillwell;
+
+/**
+ * Reject a fit read from Stillwell whose chart datum can't be published on.
+ * Where its station has none there, the record holds this database's own
+ * for the country, since every record carries one, and which datum a
+ * gauge's heights are published on is Stillwell's to name. Where it is an
+ * agency's fixed surface far from the fit's own LAT, the surface isn't a
+ * low-water level of this gauge.
+ */
+export function checkChartDatum(station: Station): string | null {
+  const fit = stillwellFit(station);
+  if (!fit) return null;
+  // A record imported before it kept the field says nothing, so it fails too.
+  if (fit.chart_datum == null)
+    return "Stillwell names no chart datum for its station";
+  if (TIDAL_DATUMS.has(fit.chart_datum)) return null;
+  const surface = station.datums?.[fit.chart_datum];
+  const lat = station.datums?.["LAT"];
+  if (surface === undefined || lat === undefined) return null;
+  const gap = surface - lat;
+  // In millimeters, the precision the heights are stored to, so a gap of
+  // exactly the bound passes whatever the subtraction's float noise.
+  if (Math.round(Math.abs(gap) * 1000) <= CHART_SURFACE_MAX_FROM_LAT * 1000)
+    return null;
+  return `Chart datum ${fit.chart_datum} is ${Math.abs(gap).toFixed(2)} m ${gap > 0 ? "above" : "below"} the fit's LAT, more than ${CHART_SURFACE_MAX_FROM_LAT} m`;
+}
+
 /** Check tidal range gate. Returns issue string or null. */
 export function checkTidalRange(
   station: Station,
   stationMap: Map<string, Station>,
 ): string | null {
   const record = datumRecord(station, stationMap);
-  if (!record) return null;
+  // A fit is judged on the range its constants predict, so one Stillwell
+  // predicts no datums for has no range to pass on.
+  const fit = stillwellFit(station) !== undefined;
+  if (!record)
+    return fit ? "Tidal range unavailable: the record has no datums" : null;
   // Observed means include what seiches and seasons add, so a record that
   // has them is judged on the range its constants predict: every TICON
-  // record's, and any other's that stores it.
+  // record's, every fit's read from Stillwell, and any other's that
+  // stores it.
   const modeled =
     record.datums_source === "observed" &&
     (record.id.startsWith("ticon/") ||
+      fit ||
       record.harmonic_mean_range !== undefined);
   let range = modeled
     ? record.harmonic_mean_range
@@ -390,6 +432,7 @@ function checkGates(
   const datum = checkDatumOrdering(station, stationMap);
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
+  fail("chart_datum", checkChartDatum(station));
   fail("range", checkTidalRange(station, stationMap));
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
@@ -634,9 +677,8 @@ export function scoreSource(station: Station): number {
   // agencies: TICON's record of the gauge is an analysis of GESLA's copy of
   // that series. The score's other factors, the length and age of the
   // record, then decide between the two.
-  const fit = (station.source as { stillwell?: unknown }).stillwell;
   const priority =
-    isAuthoritative(station) || fit
+    isAuthoritative(station) || stillwellFit(station)
       ? 0
       : station.id.startsWith("ticon/")
         ? getSourcePriority(station.source.id)

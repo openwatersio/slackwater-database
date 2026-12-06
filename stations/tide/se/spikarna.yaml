@@ -1,11 +1,35 @@
 sources:
+  - smhi/2061
   - ticon/spikarna-2061-swe-smhi
   - ticon/spikarna-spi-swe-cmems
 redirect_from:
+  - /tides/se/spikarna-smhi-2061/
   - /tides/se/spikarna-vaesternorrland/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/2061:
+      position: [62.3633, 17.5311]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.158) < MHW (0.159)
+          - MLWS (0.067) > MLW (0.037)
+          - MHWS (0.084) < MHW (0.159)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 1.60cm < 2cm threshold
+          - "Seasonal curve peak (0.137m) exceeds the principal tide M2+S2+K1+O1 (0.020m): the yearly swing exceeds the daily one"
     ticon/spikarna-2061-swe-smhi:
       position: [62.3633, 17.5311]
       coastline: unverifiable

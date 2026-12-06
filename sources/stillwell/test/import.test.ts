@@ -71,28 +71,28 @@ describe("planImport", () => {
     );
   });
 
-  test("holds a fit whose station asks for a credit the source's doesn't give", () => {
+  test("refuses a station that asks for a credit the source's doesn't give", () => {
     const stations = files.stations.map((s) =>
       s.id === "smhi/2104" ? { ...s, attribution: "SMHI; Port of Varberg" } : s,
     );
-    const outcomes = planImport("smhi", { ...files, stations }, context);
-    expect(outcomes[2]).toMatchObject({
-      status: "held",
-      reason:
-        "its credit, SMHI; Port of Varberg, isn't one SOURCES lists for smhi",
-    });
+    expect(() => planImport("smhi", { ...files, stations }, context)).toThrow(
+      "smhi/2104: its credit, SMHI; Port of Varberg, isn't one SOURCES lists for smhi",
+    );
   });
 
-  test("holds a fit whose station has no chart datum in Stillwell", () => {
+  test("writes a fit whose station has no chart datum in Stillwell, and says so", () => {
     const stations = files.stations.map((s) =>
       s.id === "smhi/2104" ? { ...s, chart_datum: null } : s,
     );
     const outcomes = planImport("smhi", { ...files, stations }, context);
-    expect(outcomes[2]).toMatchObject({
-      status: "held",
-      reason: "Stillwell gives its station no chart datum",
+    expect(outcomes[2]!.status).toBe("saved");
+    const record = outcomes[2]!.record!;
+    expect((record.source as { stillwell?: object }).stillwell).toMatchObject({
+      chart_datum: null,
     });
-    expect(outcomes[2]!.record).toBeUndefined();
+    // Every record carries one, so this is the database's own for Sweden.
+    expect(record.chart_datum).toBe(outcomes[1]!.record!.chart_datum);
+    expect(validate({ id: "smhi/2104", ...record })).toBe(true);
   });
 
   test("takes the chart datum Stillwell chose, not this database's for the country", () => {
@@ -120,56 +120,20 @@ describe("planImport", () => {
     expect(validate({ id: "smhi/2069", ...record })).toBe(true);
   });
 
-  test("holds a fit whose agency surface is far from its LAT", () => {
-    const withSurface = (offset: number) =>
-      planImport(
-        "smhi",
-        {
-          ...files,
-          stations: files.stations.map((s) =>
-            s.id === "smhi/2069"
-              ? {
-                  ...s,
-                  chart_datum: "SKN",
-                  datums: { SKN: offset },
-                  datums_source: { SKN: "source" },
-                }
-              : s,
-          ),
-        },
-        context,
-      )[1]!;
-    const lat = withSurface(0).record!.datums!["LAT"]!;
-    expect(withSurface(-(lat + 0.49)).status).toBe("saved");
-    expect(withSurface(-(lat + 1.98))).toEqual({
-      id: "smhi/2069",
-      status: "held",
-      reason: "its chart datum, SKN, is 1.98 m above the fit's LAT",
-    });
-    expect(withSurface(-(lat - 4.89)).reason).toBe(
-      "its chart datum, SKN, is 4.89 m below the fit's LAT",
+  test("writes a fit whose agency surface is far from its LAT, at Stillwell's height", () => {
+    const stations = files.stations.map((s) =>
+      s.id === "smhi/2069"
+        ? {
+            ...s,
+            chart_datum: "SKN",
+            datums: { SKN: -3 },
+            datums_source: { SKN: "source" },
+          }
+        : s,
     );
-  });
-
-  test("holds a station without a chart datum before reading its datums", () => {
-    const outcomes = planImport(
-      "smhi",
-      {
-        ...files,
-        stations: files.stations.map((s) =>
-          s.id === "smhi/2069" ? { ...s, chart_datum: null } : s,
-        ),
-        datums: files.datums.map((d) =>
-          d.id === "smhi/2069" ? { ...d, predicted: null } : d,
-        ),
-      },
-      context,
-    );
-    expect(outcomes[1]).toEqual({
-      id: "smhi/2069",
-      status: "held",
-      reason: "Stillwell gives its station no chart datum",
-    });
+    const outcome = planImport("smhi", { ...files, stations }, context)[1]!;
+    expect(outcome.status).toBe("saved");
+    expect(outcome.record!.datums!["SKN"]).toBe(3);
   });
 
   test("refuses a chart datum the record's datums don't hold", () => {

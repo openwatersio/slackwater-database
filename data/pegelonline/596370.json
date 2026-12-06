@@ -1,0 +1,67 @@
+{
+  "name": "ELDENA OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.232037,
+  "longitude": 11.428277,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596370",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596370",
+    "stillwell": {
+      "series": "pegelonline/596370",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "7914cae77ef3c614",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 164301,
+      "years": 19,
+      "inputs": "1b5c657168575347",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.012238347364568709,
+        "variance_explained": 0.0003346186512489524,
+        "ratio": 1.103540752630596
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.994,
+    "LAT": 0.992,
+    "MHHW": 1.01,
+    "MHW": 1.01,
+    "MSL": 0.993,
+    "MTL": 0.99,
+    "MLW": 0.969,
+    "MLLW": 0.969
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26280,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [],
+  "datum_epoch": {
+    "start": "2016-11-01",
+    "end": "2019-10-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

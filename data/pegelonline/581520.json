@@ -1,0 +1,99 @@
+{
+  "name": "BISCHOFSWERDER OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.892874,
+  "longitude": 13.381069,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581520",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581520",
+    "stillwell": {
+      "series": "pegelonline/581520",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "eb67c7a1997098b4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 162715,
+      "years": 19,
+      "inputs": "7ed5f3aed98bed90",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.01744819015385208,
+        "variance_explained": 0.01752167599579546,
+        "ratio": 1.023842151186788
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.684,
+    "LAT": 4.652,
+    "MHHW": 4.711,
+    "MHW": 4.711,
+    "MSL": 4.671,
+    "MTL": 4.668,
+    "MLW": 4.626,
+    "MLLW": 4.625
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 60,
+    "observed_hours": 43848,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.01,
+      "phase": 293.04
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 203.7
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 213.33
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 221.44
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 198.38
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 141.53
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

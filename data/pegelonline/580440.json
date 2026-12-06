@@ -1,0 +1,91 @@
+{
+  "name": "BRANDENBURG OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.420872,
+  "longitude": 12.580816,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580440",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580440",
+    "stillwell": {
+      "series": "pegelonline/580440",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "9d206b78ad0400d6",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165436,
+      "years": 19,
+      "inputs": "a8971d0402c710c4",
+      "held_out": {
+        "year": 2024,
+        "hours": 8478,
+        "rms_m": 0.009298972313183232,
+        "variance_explained": 0.018554384378852706,
+        "ratio": 0.9250371483559121
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.153,
+    "LAT": 2.143,
+    "MHWS": 2.149,
+    "MLWS": 2.147,
+    "MHHW": 2.171,
+    "MHW": 2.171,
+    "MSL": 2.148,
+    "MTL": 2.141,
+    "MLW": 2.111,
+    "MLLW": 2.111
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 120,
+    "observed_hours": 87672,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 124.86
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 157.25
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 198.87
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 223.73
+    }
+  ],
+  "datum_epoch": {
+    "start": "2011-12-01",
+    "end": "2021-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

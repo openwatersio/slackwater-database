@@ -1,0 +1,89 @@
+{
+  "name": "HESSIGHEIM SCHLEUSE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.993138,
+  "longitude": 9.192174,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23800420",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23800420",
+    "stillwell": {
+      "series": "pegelonline/23800420",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "8bf3364e77b26b94",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 152546,
+      "years": 17,
+      "inputs": "8cbc0abcc734151f",
+      "held_out": {
+        "year": 2024,
+        "hours": 8554,
+        "rms_m": 0.07776618290226549,
+        "variance_explained": 0.0005256745793543738,
+        "ratio": 1.0211585669290886
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.279,
+    "LAT": 2.183,
+    "MHHW": 2.319,
+    "MHW": 2.32,
+    "MSL": 2.227,
+    "MTL": 2.241,
+    "MLW": 2.161,
+    "MLLW": 2.142
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.004,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 156,
+    "observed_hours": 113918,
+    "inferred_hours": 58
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.038,
+      "phase": 328.36
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.014,
+      "phase": 235.87
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 11.03
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 50.42
+    }
+  ],
+  "datum_epoch": {
+    "start": "2007-10-01",
+    "end": "2020-09-30"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2023-12-31"
+  }
+}

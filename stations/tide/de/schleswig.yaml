@@ -1,5 +1,8 @@
 sources:
   - ticon/schleswigtg-sch-deu-cmems
+  - pegelonline/9610040
+redirect_from:
+  - /tides/de/schleswig-pegelonline-9610040/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -19,3 +22,22 @@ computed:
         issues:
           - MLWS (0.113) > MLW (0.052)
           - MHWS (0.169) < MHW (0.268)
+    pegelonline/9610040:
+      position: [54.511432, 9.569059]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - HAT (5.192) < MHHW (5.211)
+          - MLWS (5.052) > MLW (4.986)
+          - MHWS (5.115) < MHW (5.2)
+          - Stillwell names no chart datum for its station

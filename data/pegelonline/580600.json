@@ -1,0 +1,96 @@
+{
+  "name": "PLAUE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.402965,
+  "longitude": 12.394772,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580600",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580600",
+    "stillwell": {
+      "series": "pegelonline/580600",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "6e191fd46b8b2857",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165756,
+      "years": 19,
+      "inputs": "9909fc828e3a9163",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.007697896524788849,
+        "variance_explained": -0.012664000077191817,
+        "ratio": 0.6897938221879224
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.084,
+    "LAT": 1.43,
+    "MHWS": 1.69,
+    "MLWS": 1.689,
+    "MHHW": 1.747,
+    "MHW": 1.748,
+    "MSL": 1.689,
+    "MTL": 1.685,
+    "MLW": 1.623,
+    "MLLW": 1.625
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26280,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.285,
+      "phase": 332.53
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.079,
+      "phase": 352.89
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 179.48
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 199.6
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.047,
+      "phase": 193.24
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-12-01",
+    "end": "2019-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

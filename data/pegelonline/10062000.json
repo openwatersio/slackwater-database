@@ -1,0 +1,89 @@
+{
+  "name": "SCHWABELWEIS",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.023583,
+  "longitude": 12.138693,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "10062000",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=10062000",
+    "stillwell": {
+      "series": "pegelonline/10062000",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "643c58ff5848d1c2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "0e75cc52bf59f809",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.034182115396021055,
+        "variance_explained": -0.019334883113979684,
+        "ratio": 0.9390296111243687
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.255,
+    "LAT": 3.031,
+    "MHHW": 3.191,
+    "MHW": 3.192,
+    "MSL": 3.145,
+    "MTL": 3.121,
+    "MLW": 3.049,
+    "MLLW": 3.045
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.013,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.105,
+      "phase": 2.73
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 64.24
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 123.53
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 124
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

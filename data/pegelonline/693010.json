@@ -1,0 +1,111 @@
+{
+  "name": "RUHLSDORF OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.839183,
+  "longitude": 13.566246,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "693010",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=693010",
+    "stillwell": {
+      "series": "pegelonline/693010",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "00d1a9c7f757f193",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 124177,
+      "years": 14,
+      "inputs": "0c798ab119b2e386",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010111366897167844,
+        "variance_explained": -0.0204473966397396,
+        "ratio": 0.9006498577568772
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.832,
+    "LAT": 2.793,
+    "MHWS": 2.815,
+    "MLWS": 2.814,
+    "MHHW": 2.841,
+    "MHW": 2.841,
+    "MSL": 2.815,
+    "MTL": 2.809,
+    "MLW": 2.777,
+    "MLLW": 2.777
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.009,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 180,
+    "observed_hours": 131496,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.015,
+      "phase": 302.42
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 209.68
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 235.82
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.005,
+      "phase": 262.14
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 352
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 311.86
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.001,
+      "phase": 199.02
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 109.35
+    }
+  ],
+  "datum_epoch": {
+    "start": "2010-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "LEXFÄHRE OBERWASSER",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 54.222472,
+  "longitude": 9.436143,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9520020",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9520020",
+    "stillwell": {
+      "series": "pegelonline/9520020",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e516a11e9e1bd51e",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165238,
+      "years": 19,
+      "inputs": "629df2f0195270dc",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.016619569037060147,
+        "variance_explained": 0.004016736126243203,
+        "ratio": 0.9778445699712772
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.717,
+    "LAT": 4.67,
+    "MHWS": 4.694,
+    "MLWS": 4.69,
+    "MHHW": 4.725,
+    "MHW": 4.725,
+    "MSL": 4.692,
+    "MTL": 4.688,
+    "MLW": 4.652,
+    "MLLW": 4.651
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.003,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 144,
+    "observed_hours": 105191,
+    "inferred_hours": 1
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.02,
+      "phase": 126.26
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.001,
+      "phase": 41.3
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 146.35
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 211.5
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 219.52
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 221.51
+    }
+  ],
+  "datum_epoch": {
+    "start": "2013-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,11 +1,6 @@
 import { DATUM_EPOCH } from "@slackwater/datums";
 import { describe, expect, test } from "vitest";
-import {
-  chartDatumHeight,
-  fitDatums,
-  fitLicense,
-  stationName,
-} from "../record.ts";
+import { chartDatumHeight, fitDatums, fitLicense } from "../record.ts";
 import type { DatumRow } from "../store.ts";
 
 const predicted = {
@@ -81,6 +76,36 @@ describe("fitDatums", () => {
     expect(result.datum_epoch).toBeUndefined();
   });
 
+  test("keeps the observed means alone where Stillwell predicts no datums", () => {
+    const result = fitDatums(
+      datumRow({
+        predicted: null,
+        predicted_since: null,
+        predicted_until: null,
+      }),
+    );
+    expect(result.datums).toEqual(datumRow({}).observed);
+    expect(result.datums_source).toBe("observed");
+  });
+
+  test("gives no datums where Stillwell has neither family", () => {
+    expect(
+      fitDatums(
+        datumRow({
+          reason:
+            "no whole year of complete months with a high and a low water",
+          observed: null,
+          since: null,
+          until: null,
+          months: null,
+          predicted: null,
+          predicted_since: null,
+          predicted_until: null,
+        }),
+      ),
+    ).toEqual({});
+  });
+
   test("refuses datums predicted over another epoch", () => {
     expect(() =>
       fitDatums(
@@ -115,10 +140,15 @@ describe("fitDatums", () => {
       );
   });
 
-  test("refuses observed datums that lack a mean", () => {
+  test("keeps the observed means a row has, and refuses one without MSL", () => {
+    const observed = { MHW: 0.55, MSL: 0.02, MTL: 0.01, MLW: -0.53 };
+    const { datums } = fitDatums(datumRow({ observed }));
+    expect(datums).toMatchObject(observed);
+    expect(datums).not.toHaveProperty("MHHW");
+    expect(datums).toHaveProperty("LAT");
     expect(() =>
       fitDatums(datumRow({ observed: { MHW: 0.5, MLW: -0.5 } })),
-    ).toThrow("observed datums without MHHW, MSL, MTL, MLLW");
+    ).toThrow("observed datums without MSL");
   });
 });
 
@@ -205,23 +235,5 @@ describe("chartDatumHeight", () => {
     expect(() =>
       chartDatumHeight({ ...station, datums: { SKN: NaN } }),
     ).toThrow("its offset to SKN isn't a number");
-  });
-});
-
-describe("stationName", () => {
-  test("recases a name written in capitals and keeps gauge abbreviations", () => {
-    expect(stationName("PINNAU-SPERRWERK AP")).toBe("Pinnau-Sperrwerk AP");
-    expect(stationName("BRUNSBÜTTEL MPM")).toBe("Brunsbüttel MPM");
-    expect(stationName("HAMBURG ST. PAULI")).toBe("Hamburg St. Pauli");
-    expect(stationName("NOK KIEL AUSSEN")).toBe("NOK Kiel Aussen");
-    expect(stationName("LIST AUF SYLT")).toBe("List auf Sylt");
-    expect(stationName("BREMEN (WESER)")).toBe("Bremen (Weser)");
-    expect(stationName("ST.PAULI (AP)")).toBe("St.Pauli (AP)");
-    expect(stationName("GROßE STRAßE")).toBe("Große Straße");
-  });
-
-  test("leaves a cased name as the source wrote it", () => {
-    expect(stationName("Stockholm")).toBe("Stockholm");
-    expect(stationName("E4 bron Södertälje")).toBe("E4 bron Södertälje");
   });
 });

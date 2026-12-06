@@ -1,0 +1,86 @@
+{
+  "name": "NIERSTEIN-OPPENHEIM",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.864981,
+  "longitude": 8.352376,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "23900600",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=23900600",
+    "stillwell": {
+      "series": "pegelonline/23900600",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "99920505a8ce528e",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "5661292b69b10d31",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.02508873363363167,
+        "variance_explained": 0.0029479373846749146,
+        "ratio": 0.9560675199489714
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.084,
+    "LAT": 2.091,
+    "MHWS": 2.639,
+    "MLWS": 2.638,
+    "MHHW": 2.973,
+    "MHW": 2.973,
+    "MSL": 2.638,
+    "MTL": 2.69,
+    "MLW": 2.406,
+    "MLLW": 2.406
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.005,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.365,
+      "phase": 43.37
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.214,
+      "phase": 207.32
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 156.37
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

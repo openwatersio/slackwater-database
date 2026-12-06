@@ -1,0 +1,76 @@
+{
+  "name": "MÜHLBERG",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.43735,
+  "longitude": 13.191762,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "501160",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=501160",
+    "stillwell": {
+      "series": "pegelonline/501160",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "d5af554c1a4fd4f4",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166421,
+      "years": 19,
+      "inputs": "32784f0d3a98e4c7",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.03228814281401895,
+        "variance_explained": 3.635388311495902e-7,
+        "ratio": 0.9216386511195005
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 2.904,
+    "MHW": 2.902,
+    "MSL": 2.906,
+    "MTL": 2.77,
+    "MLW": 2.638,
+    "MLLW": 2.64
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 108,
+    "observed_hours": 78888,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.61,
+      "phase": 337.03
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.185,
+      "phase": 339.58
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-10-01",
+    "end": "2015-09-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

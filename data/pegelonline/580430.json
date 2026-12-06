@@ -1,0 +1,86 @@
+{
+  "name": "KETZIN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.463153,
+  "longitude": 12.856784,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580430",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580430",
+    "stillwell": {
+      "series": "pegelonline/580430",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "361b2dcd8fa25f3a",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165144,
+      "years": 19,
+      "inputs": "18100121808f4299",
+      "held_out": {
+        "year": 2024,
+        "hours": 8590,
+        "rms_m": 0.004705019225290152,
+        "variance_explained": 0.01832842308478655,
+        "ratio": 0.9564301625838519
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.982,
+    "LAT": 0.889,
+    "MHWS": 0.936,
+    "MLWS": 0.935,
+    "MHHW": 0.974,
+    "MHW": 0.972,
+    "MSL": 0.936,
+    "MTL": 0.94,
+    "MLW": 0.907,
+    "MLLW": 0.906
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 84,
+    "observed_hours": 61368,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.045,
+      "phase": 315
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 207.91
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 222.21
+    }
+  ],
+  "datum_epoch": {
+    "start": "2015-12-01",
+    "end": "2022-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

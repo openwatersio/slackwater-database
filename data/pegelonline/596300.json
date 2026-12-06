@@ -1,0 +1,104 @@
+{
+  "name": "KLEIN LAASCH WEHR OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.358156,
+  "longitude": 11.59191,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596300",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596300",
+    "stillwell": {
+      "series": "pegelonline/596300",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "f79c89d28076f2d8",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 154097,
+      "years": 17,
+      "inputs": "075c06df59264233",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.014946620751867855,
+        "variance_explained": -0.03517337162281886,
+        "ratio": 0.6310807551431916
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.074,
+    "LAT": 1.017,
+    "MHHW": 1.084,
+    "MHW": 1.081,
+    "MSL": 1.045,
+    "MTL": 1.044,
+    "MLW": 1.007,
+    "MLLW": 1.008
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 168,
+    "observed_hours": 122736,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.017,
+      "phase": 286.39
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.011,
+      "phase": 298.94
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 36.64
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 107.21
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 241.37
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 185.81
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.001,
+      "phase": 45.83
+    }
+  ],
+  "datum_epoch": {
+    "start": "2011-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2023-12-31"
+  }
+}

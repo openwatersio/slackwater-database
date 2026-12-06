@@ -1,0 +1,26 @@
+sources:
+  - pegelonline/47900107
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/47900107:
+      position: [52.693099, 9.225581]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.956
+        issues:
+          - MLW (2.597) < MLLW (2.604)
+          - MHW (2.828) <= MSL (2.997)
+          - Stillwell names no chart datum for its station
+          - "Missing constituents for prediction: M2, O1"
+          - "Seasonal curve peak (1.049m) exceeds the principal tide M2+S2+K1+O1 (0.016m): the yearly swing exceeds the daily one"

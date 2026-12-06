@@ -1,0 +1,156 @@
+{
+  "name": "PASSAU DONAU",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 48.576133,
+  "longitude": 13.459076,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "10091008",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=10091008",
+    "stillwell": {
+      "series": "pegelonline/10091008",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "bfcb0dee059d9906",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "d69f24cacf93939d",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.06955086549148462,
+        "variance_explained": 0.01032261426068759,
+        "ratio": 1.0384748620309694
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 5.339,
+    "LAT": 4.51,
+    "MHWS": 4.887,
+    "MLWS": 4.868,
+    "MHHW": 4.899,
+    "MHW": 4.82,
+    "MSL": 4.877,
+    "MTL": 4.745,
+    "MLW": 4.67,
+    "MLLW": 4.728
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.022,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.373,
+      "phase": 73.75
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.088,
+      "phase": 192.95
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.003,
+      "phase": 245.41
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.005,
+      "phase": 66.5
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 328.89
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 66.65
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.003,
+      "phase": 28.11
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.002,
+      "phase": 349
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.001,
+      "phase": 235.63
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 65.74
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.009,
+      "phase": 44.98
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.003,
+      "phase": 14.39
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 353.94
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 280.11
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.001,
+      "phase": 44.42
+    },
+    {
+      "name": "ST4",
+      "amplitude": 0.001,
+      "phase": 68.43
+    },
+    {
+      "name": "2SK2",
+      "amplitude": 0.002,
+      "phase": 292.74
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

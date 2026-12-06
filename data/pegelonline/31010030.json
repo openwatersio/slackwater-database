@@ -1,0 +1,119 @@
+{
+  "name": "BAD ESSEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.324541,
+  "longitude": 8.34252,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "31010030",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=31010030",
+    "stillwell": {
+      "series": "pegelonline/31010030",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "4f39c7aec9401042",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 96108,
+      "years": 11,
+      "inputs": "cc7bf4664d88b530",
+      "held_out": {
+        "year": 2024,
+        "hours": 7936,
+        "rms_m": 0.01709796749825861,
+        "variance_explained": 0.24701989549010794,
+        "ratio": 1.2526765167338767
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 50.334,
+    "LAT": 50.292,
+    "MHHW": 50.34,
+    "MHW": 50.34,
+    "MSL": 50.315,
+    "MTL": 50.307,
+    "MLW": 50.274,
+    "MLLW": 50.274
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.015,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8755,
+    "inferred_hours": 5
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.006,
+      "phase": 248.6
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.004,
+      "phase": 311.36
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.001,
+      "phase": 257.51
+    },
+    {
+      "name": "pi1",
+      "amplitude": 0.001,
+      "phase": 131.24
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 186.26
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.009,
+      "phase": 169.26
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 206.88
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 23.23
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 9.05
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.001,
+      "phase": 102.33
+    }
+  ],
+  "datum_epoch": {
+    "start": "2023-02-01",
+    "end": "2024-01-31"
+  },
+  "epoch": {
+    "start": "2011-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "TIECKOW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.472729,
+  "longitude": 12.447503,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580601",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580601",
+    "stillwell": {
+      "series": "pegelonline/580601",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "7feedf382263221f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 154038,
+      "years": 19,
+      "inputs": "662fb6414473008d",
+      "held_out": {
+        "year": 2024,
+        "hours": 8466,
+        "rms_m": 0.005085010472173668,
+        "variance_explained": -0.000009931100621418665,
+        "ratio": 0.8788988423013182
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 2.197,
+    "MHW": 2.248,
+    "MSL": 2.079,
+    "MTL": 2.144,
+    "MLW": 2.04,
+    "MLLW": 1.905
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.267,
+      "phase": 334.64
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.077,
+      "phase": 351.68
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.042,
+      "phase": 193.27
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-03-01",
+    "end": "2023-02-28"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

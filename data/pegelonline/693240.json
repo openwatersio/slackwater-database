@@ -1,0 +1,81 @@
+{
+  "name": "LIEPE UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.84947,
+  "longitude": 13.954023,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "693240",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=693240",
+    "stillwell": {
+      "series": "pegelonline/693240",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "43f9aed059982541",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 123060,
+      "years": 14,
+      "inputs": "3a3c98b1fad95edd",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010678318563757836,
+        "variance_explained": -0.0008313595936568774,
+        "ratio": 0.8579378742813251
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.515,
+    "LAT": 0.504,
+    "MHWS": 0.51,
+    "MLWS": 0.509,
+    "MHHW": 0.54,
+    "MHW": 0.54,
+    "MSL": 0.51,
+    "MTL": 0.508,
+    "MLW": 0.476,
+    "MLLW": 0.476
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 168,
+    "observed_hours": 122736,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 301.36
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.003,
+      "phase": 212.4
+    }
+  ],
+  "datum_epoch": {
+    "start": "2011-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

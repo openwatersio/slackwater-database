@@ -1,8 +1,35 @@
 sources:
+  - smhi/35124
   - ticon/holmsund-hol-swe-cmems
+  - ticon/holmsund_sjov-35124-swe-smhi
+redirect_from:
+  - /tides/se/holmsund-sjov/
+  - /tides/se/holmsund-smhi-35124/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/35124:
+      position: [63.7027, 20.347]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.859
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.208) < MHW (0.218)
+          - MLWS (0.09) > MLW (0.085)
+          - MHWS (0.099) < MHW (0.218)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 0.80cm < 2cm threshold
+          - "Seasonal curve peak (0.135m) exceeds the principal tide M2+S2+K1+O1 (0.009m): the yearly swing exceeds the daily one"
     ticon/holmsund-hol-swe-cmems:
       position: [63.655499, 20.341]
       coastline: unverifiable
@@ -24,3 +51,24 @@ computed:
           - MHWS (0.105) < MHW (0.23)
           - Modeled tidal range 0.90cm < 2cm threshold
           - "Seasonal curve peak (0.152m) exceeds the principal tide M2+S2+K1+O1 (0.010m): the yearly swing exceeds the daily one"
+    ticon/holmsund_sjov-35124-swe-smhi:
+      position: [63.6803, 20.3331]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: range
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.869
+          recency: 0.99
+          source: 0.919
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.208) < MHW (0.218)
+          - MLWS (0.09) > MLW (0.085)
+          - MHWS (0.098) < MHW (0.218)
+          - Modeled tidal range 0.80cm < 2cm threshold
+          - "Seasonal curve peak (0.140m) exceeds the principal tide M2+S2+K1+O1 (0.009m): the yearly swing exceeds the daily one"

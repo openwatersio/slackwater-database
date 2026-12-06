@@ -1,0 +1,76 @@
+{
+  "name": "VLOTHO",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.176396,
+  "longitude": 8.862407,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "45900208",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=45900208",
+    "stillwell": {
+      "series": "pegelonline/45900208",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "45a19e24a2f8d808",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 160757,
+      "years": 19,
+      "inputs": "c27281a8480d7891",
+      "held_out": {
+        "year": 2024,
+        "hours": 8504,
+        "rms_m": 0.029883544359070285,
+        "variance_explained": -0.0000011654332614519092,
+        "ratio": 1.1737863176731744
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 2.23,
+    "MHW": 2.209,
+    "MSL": 1.987,
+    "MTL": 1.982,
+    "MLW": 1.754,
+    "MLLW": 1.765
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.625,
+      "phase": 333.95
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.221,
+      "phase": 285.39
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

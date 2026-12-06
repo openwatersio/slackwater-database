@@ -78,6 +78,9 @@ export interface StillwellProvenance {
   series: string;
   /** The series Stillwell links to the same gauge. */
   same_as: string[];
+  /** The chart datum Stillwell names for the station, null where it names
+   *  none. */
+  chart_datum: string | null;
   /** Stillwell's digest of the fit's window and kept constants. */
   version: string;
   /** When Stillwell ran the fit. */
@@ -117,24 +120,6 @@ const PREDICTED_ONLY = [
 ];
 const OBSERVED_MEANS = ["MHHW", "MHW", "MSL", "MTL", "MLW", "MLLW"];
 
-/** The datums a fit's own row can give. A chart datum of any other name is
- *  an agency's fixed surface. */
-export const FIT_DATUMS: ReadonlySet<string> = new Set([
-  ...PREDICTED_ONLY,
-  ...OBSERVED_MEANS,
-]);
-
-/**
- * How far an agency's chart surface may sit from the fit's LAT, in meters,
- * before the fit is held. A chart is drawn on a low-water surface, and
- * PEGELONLINE's 98 fall into two groups: 88 within 0.39 m of the fit's LAT,
- * the farthest Hamburg St. Pauli, and 10 from 0.52 m to 4.9 m away, where BSH
- * gives NHN as SKN at an upriver gauge outside chart coverage or Stillwell
- * carried the surface from a gauge across a weir. The bound is this
- * database's own, set between the two groups.
- */
-export const CHART_SURFACE_MAX_FROM_LAT = 0.5;
-
 const day = (date: Date) => date.toISOString().slice(0, 10);
 /** The last day of a period whose end is exclusive. */
 const lastDay = (until: Date) => day(new Date(+until - 1));
@@ -152,37 +137,52 @@ type DatumFields = Pick<
  * and a reader predicts about the record's MSL, so an extreme left on the
  * fit's level would sit off the predicted curve by the difference between
  * the two. Without observed datums the whole family is predicted.
+ *
+ * Stillwell predicts no datums for a fit whose constants make no high or low
+ * water, such as a river gauge's seasonal terms. Its record keeps the
+ * observed means alone, or no datums.
  */
 export function fitDatums(row: DatumRow): DatumFields {
   const { predicted, observed } = row;
-  if (!predicted || !row.predicted_since || !row.predicted_until)
-    throw new Error(`${row.id}: its datums row has no predicted datums`);
-  if (
-    +row.predicted_since !== +DATUM_EPOCH.start ||
-    +row.predicted_until !== +DATUM_EPOCH.end
-  )
-    throw new Error(
-      `${row.id}: datums predicted over ${day(row.predicted_since)} to ${day(row.predicted_until)}, not this database's datum epoch`,
-    );
-  const required = [...OBSERVED_MEANS, "HAT", "LAT"];
-  const unusable = [
-    ...required.filter((k) => !(k in predicted)),
-    ...Object.keys(predicted).filter((k) => !Number.isFinite(predicted[k])),
-  ];
-  if (unusable.length)
-    throw new Error(
-      `${row.id}: predicted datums without a finite ${[...new Set(unusable)].join(", ")}`,
-    );
+  if (predicted) {
+    if (!row.predicted_since || !row.predicted_until)
+      throw new Error(`${row.id}: predicted datums without their period`);
+    if (
+      +row.predicted_since !== +DATUM_EPOCH.start ||
+      +row.predicted_until !== +DATUM_EPOCH.end
+    )
+      throw new Error(
+        `${row.id}: datums predicted over ${day(row.predicted_since)} to ${day(row.predicted_until)}, not this database's datum epoch`,
+      );
+    const required = [...OBSERVED_MEANS, "HAT", "LAT"];
+    const unusable = [
+      ...required.filter((k) => !(k in predicted)),
+      ...Object.keys(predicted).filter((k) => !Number.isFinite(predicted[k])),
+    ];
+    if (unusable.length)
+      throw new Error(
+        `${row.id}: predicted datums without a finite ${[...new Set(unusable)].join(", ")}`,
+      );
+  }
   if (row.reason !== null) {
     if (observed)
       throw new Error(`${row.id}: observed datums beside a reason for none`);
-    return {
-      datums: { ...predicted },
-      datums_source: "harmonic",
-      datum_frame: "gauge",
-    };
+    return predicted
+      ? {
+          datums: { ...predicted },
+          datums_source: "harmonic",
+          datum_frame: "gauge",
+        }
+      : {};
   }
-  const missing = OBSERVED_MEANS.filter((k) => !Number.isFinite(observed?.[k]));
+  // Stillwell's row can lack a mean, such as MHHW, and the record keeps the
+  // means it has. Mean sea level places the predicted extremes, so a row
+  // always has it.
+  const means = OBSERVED_MEANS.filter((k) => observed?.[k] != null);
+  const missing = [
+    ...means.filter((k) => !Number.isFinite(observed?.[k])),
+    ...(means.includes("MSL") ? [] : ["MSL"]),
+  ];
   if (
     !observed ||
     missing.length ||
@@ -199,16 +199,16 @@ export function fitDatums(row: DatumRow): DatumFields {
     throw new Error(
       `${row.id}: observed datums without ${missing.join(", ") || "their window"}`,
     );
-  const shift = observed["MSL"]! - predicted["MSL"]!;
+  const shift = predicted ? observed["MSL"]! - predicted["MSL"]! : 0;
   return {
     datums: {
       ...Object.fromEntries(
-        PREDICTED_ONLY.filter((k) => predicted[k] !== undefined).map((k) => [
+        PREDICTED_ONLY.filter((k) => predicted?.[k] !== undefined).map((k) => [
           k,
-          Number((predicted[k]! + shift).toFixed(3)),
+          Number((predicted![k]! + shift).toFixed(3)),
         ]),
       ),
-      ...Object.fromEntries(OBSERVED_MEANS.map((k) => [k, observed[k]!])),
+      ...Object.fromEntries(means.map((k) => [k, observed[k]!])),
     },
     datums_source: "observed",
     datum_frame: "gauge",
@@ -250,38 +250,6 @@ export function chartDatumHeight(
     );
   // `+ 0` keeps a datum at the station's zero from being stored as -0.
   return Number((-offset).toFixed(3)) + 0;
-}
-
-/** Abbreviations German gauge names carry, kept as written: outer and inner
- *  gauges of a barrier (AP, BP), upstream and downstream of a lock or weir
- *  (OP, UP, OW, UW), a bank (UF), a measuring pile (MPM), a barrier (SP), a
- *  lighthouse (LT), the Kiel Canal (NOK), Bremerhaven and Wilhelmshaven. */
-const KEPT_UPPER = new Set(
-  "AP BP OP UP OW UW UF MPM SP LT NOK BHV WHV".split(" "),
-);
-
-/** German words a name writes in lowercase after its first word. */
-const KEPT_LOWER = new Set("AUF AM AN BEI IM IN DER VON ZU".split(" "));
-
-/**
- * A station's name as the record carries it. A source that writes its names
- * in capitals throughout, as PEGELONLINE does, gets each word capitalized
- * and its gauge abbreviations kept, so the station catalog's cleanup reads
- * "Pinnau-Sperrwerk AP" as a cased name with an acronym. Any other name is
- * the source's own. The source's spelling stays: PEGELONLINE writes "SS" for
- * "ß" in capitals, and "GROSSE" comes out "Grosse".
- */
-export function stationName(name: string): string {
-  // "ß" has no capital of its own, so a name in capitals can still hold one.
-  if (/\p{Ll}/u.test(name.replaceAll("ß", ""))) return name;
-  let first = true;
-  return name.replace(/[\p{L}\p{N}]+/gu, (word) => {
-    const start = first;
-    first = false;
-    if (KEPT_UPPER.has(word)) return word;
-    if (!start && KEPT_LOWER.has(word)) return word.toLowerCase();
-    return word.charAt(0) + word.slice(1).toLowerCase();
-  });
 }
 
 export interface RecordInputs {
@@ -344,8 +312,12 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     datums.datums = { ...datums.datums, [chart!]: surface };
   // The tidal range gate judges the tide the stored constants make, so the
   // range comes from them as stored, not from Stillwell's unrounded ones.
+  // Constants Stillwell predicts no datums from have none, nor does a fit
+  // that kept no constituent of 1 mm, and the gate rejects their record.
   const modeled =
-    datums.datums_source === "observed"
+    datums.datums_source === "observed" &&
+    input.datums.predicted &&
+    input.constituents.length
       ? meanTidalRange(
           computeDatums(
             input.constituents,
@@ -354,11 +326,10 @@ export function buildRecord(input: RecordInputs): PartialStationData {
           ).datums,
         )
       : undefined;
-  if (datums.datums_source === "observed" && modeled === undefined)
-    throw new Error(`${fit.id}: its constants predict no mean range`);
   const provenance: StillwellProvenance = {
     series: station.id,
     same_as: [...(station.same_as ?? [])].sort(),
+    chart_datum: station.chart_datum,
     version: fit.version,
     fitted: fit.fitted.toISOString(),
     engine: fit.engine,
@@ -377,7 +348,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   const start = day(fit.since);
   const end = lastDay(fit.until);
   return {
-    name: stationName(station.name),
+    name: station.name,
     country: station.country_code,
     country_code: station.country_code,
     latitude: station.lat,
@@ -394,7 +365,8 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     harmonic_constituents: input.constituents,
     ...datums,
     // Which datum is the chart datum is Stillwell's choice. A station
-    // without one gets none here, and the importer holds its fit.
+    // without one gets `normalize`'s for its country, since every record
+    // has one, and the quality evaluation rejects it on the provenance.
     ...(station.chart_datum === null
       ? {}
       : { chart_datum: station.chart_datum }),

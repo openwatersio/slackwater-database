@@ -1,0 +1,104 @@
+{
+  "name": "LISDORF UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.298685,
+  "longitude": 6.764638,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "26400400",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=26400400",
+    "stillwell": {
+      "series": "pegelonline/26400400",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "82c8640372864834",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166513,
+      "years": 19,
+      "inputs": "bfe09782217f5c75",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.059927060219515736,
+        "variance_explained": -0.004634663021402252,
+        "ratio": 1.589025776882296
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.136,
+    "LAT": 2.071,
+    "MHHW": 2.144,
+    "MHW": 2.139,
+    "MSL": 2.095,
+    "MTL": 2.076,
+    "MLW": 2.014,
+    "MLLW": 2.012
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.015,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166538,
+    "inferred_hours": 22
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.025,
+      "phase": 308.31
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.008,
+      "phase": 256.15
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 280.73
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 205.45
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 352.95
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 122.7
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 10.66
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

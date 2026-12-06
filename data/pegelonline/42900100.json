@@ -1,0 +1,84 @@
+{
+  "name": "GUNTERSHAUSEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.22658,
+  "longitude": 9.469333,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "42900100",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=42900100",
+    "stillwell": {
+      "series": "pegelonline/42900100",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "03cfa989a5c4ff04",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 164460,
+      "years": 19,
+      "inputs": "fc6f79aedd193c5d",
+      "held_out": {
+        "year": 2024,
+        "hours": 8448,
+        "rms_m": 0.04025952547566527,
+        "variance_explained": 0.0012935372840187087,
+        "ratio": 1.370456011632484
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.975,
+    "LAT": 1.546,
+    "MHHW": 1.841,
+    "MHW": 1.83,
+    "MSL": 1.706,
+    "MTL": 1.727,
+    "MLW": 1.623,
+    "MLLW": 1.624
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.003,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17544,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.15,
+      "phase": 310.1
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.119,
+      "phase": 273.94
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 206.56
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-11-01",
+    "end": "2024-10-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

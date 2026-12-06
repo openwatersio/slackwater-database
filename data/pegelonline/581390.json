@@ -1,0 +1,76 @@
+{
+  "name": "MARIENTHAL OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.051363,
+  "longitude": 13.292742,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581390",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581390",
+    "stillwell": {
+      "series": "pegelonline/581390",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "97a0ccb486855e2f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 119041,
+      "years": 14,
+      "inputs": "e39cea800feb135e",
+      "held_out": {
+        "year": 2024,
+        "hours": 7846,
+        "rms_m": 0.006371634463563418,
+        "variance_explained": -0.0013112036982225739,
+        "ratio": 0.9292081320357303
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.79,
+    "MHHW": 2.77,
+    "MHW": 2.77,
+    "MSL": 2.769,
+    "MTL": 2.77,
+    "MLW": 2.769,
+    "MLLW": 2.769,
+    "LAT": 2.737,
+    "MHWS": 2.77,
+    "MLWS": 2.769
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.013,
+      "phase": 311.37
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.011,
+      "phase": 103.59
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.007,
+      "phase": 98.07
+    }
+  ],
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

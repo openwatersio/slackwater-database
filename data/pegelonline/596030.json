@@ -1,0 +1,76 @@
+{
+  "name": "WAREN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.51438,
+  "longitude": 12.674194,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596030",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596030",
+    "stillwell": {
+      "series": "pegelonline/596030",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "279ba2dc7d813b64",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165420,
+      "years": 19,
+      "inputs": "eb7a68342a255870",
+      "held_out": {
+        "year": 2024,
+        "hours": 6405,
+        "rms_m": 0.004792543535222637,
+        "variance_explained": 0.003990612846658803,
+        "ratio": 0.7486166215428243
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.993,
+    "LAT": 1.667,
+    "MHWS": 1.831,
+    "MLWS": 1.83,
+    "MHHW": 1.89,
+    "MHW": 1.895,
+    "MSL": 1.83,
+    "MTL": 1.853,
+    "MLW": 1.812,
+    "MLLW": 1.806
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.326,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 48,
+    "observed_hours": 35064,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.163,
+      "phase": 36.32
+    }
+  ],
+  "datum_epoch": {
+    "start": "2020-01-01",
+    "end": "2023-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

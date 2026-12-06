@@ -1,0 +1,99 @@
+{
+  "name": "SCHODEN UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 49.639524,
+  "longitude": 6.573535,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "26400750",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=26400750",
+    "stillwell": {
+      "series": "pegelonline/26400750",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "48f7c4674fd247f8",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165017,
+      "years": 19,
+      "inputs": "be35dc7cc34c215c",
+      "held_out": {
+        "year": 2024,
+        "hours": 8249,
+        "rms_m": 0.15339118141541833,
+        "variance_explained": -0.0018918516392647522,
+        "ratio": 1.2434205045351232
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.316,
+    "LAT": 2.862,
+    "MHHW": 3.27,
+    "MHW": 3.417,
+    "MSL": 3.043,
+    "MTL": 3.271,
+    "MLW": 3.126,
+    "MLLW": 2.967
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.029,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 48,
+    "observed_hours": 35064,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.115,
+      "phase": 311.53
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.143,
+      "phase": 249.15
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 4.12
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.013,
+      "phase": 302.18
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.005,
+      "phase": 85.51
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.002,
+      "phase": 313.61
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-12-01",
+    "end": "2020-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

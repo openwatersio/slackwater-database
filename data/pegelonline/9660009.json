@@ -1,0 +1,57 @@
+{
+  "name": "AALBUDE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.847927,
+  "longitude": 12.888042,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "9660009",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=9660009",
+    "stillwell": {
+      "series": "pegelonline/9660009",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "00d04ffff3314290",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 140771,
+      "years": 19,
+      "inputs": "727e1cb42445d492",
+      "held_out": {
+        "year": 2024,
+        "hours": 6820,
+        "rms_m": 0.004081971185852137,
+        "variance_explained": 0.0000015386405335382491,
+        "ratio": 0.9290959102169535
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.132,
+      "phase": 322.76
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.064,
+      "phase": 311.62
+    }
+  ],
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

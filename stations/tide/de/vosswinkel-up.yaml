@@ -1,0 +1,23 @@
+sources:
+  - pegelonline/580010
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/580010:
+      position: [53.32054, 13.031542]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.107
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 0
+          coverage: 1
+        issues:
+          - Stillwell names no chart datum for its station
+          - "Tidal range unavailable: the record has no datums"
+          - "Missing constituents for prediction: M2, S2, K1, O1"

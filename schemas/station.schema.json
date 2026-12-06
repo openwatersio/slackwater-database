@@ -147,6 +147,7 @@
           "required": [
             "series",
             "same_as",
+            "chart_datum",
             "version",
             "fitted",
             "engine",
@@ -165,6 +166,10 @@
               "type": "array",
               "items": { "type": "string" },
               "description": "The series Stillwell links to the same gauge, each as `<source>/<source id>`. The quality evaluation ranks the fit against the records of those series."
+            },
+            "chart_datum": {
+              "type": ["string", "null"],
+              "description": "The chart datum Stillwell names for the station, null where it names none. The quality evaluation rejects a record whose station has none."
             },
             "version": {
               "type": "string",

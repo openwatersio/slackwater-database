@@ -1,0 +1,79 @@
+{
+  "name": "GORLEBEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.050282,
+  "longitude": 11.349503,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5910020",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5910020",
+    "stillwell": {
+      "series": "pegelonline/5910020",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "626918241a20b81b",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165994,
+      "years": 19,
+      "inputs": "d14c930591e85e73",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.012333009207274334,
+        "variance_explained": -0.00022333972803267876,
+        "ratio": 1.0820681463504132
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.021,
+    "LAT": 2.051,
+    "MHHW": 2.545,
+    "MHW": 2.542,
+    "MSL": 2.834,
+    "MTL": 2.312,
+    "MLW": 2.082,
+    "MLLW": 2.085
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.969,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52608,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.948,
+      "phase": 336.03
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.247,
+      "phase": 332.96
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-11-01",
+    "end": "2012-10-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

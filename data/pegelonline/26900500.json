@@ -1,0 +1,89 @@
+{
+  "name": "MÜDEN UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 50.182423,
+  "longitude": 7.33687,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "26900500",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=26900500",
+    "stillwell": {
+      "series": "pegelonline/26900500",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "9298651dcbabc18f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166487,
+      "years": 19,
+      "inputs": "29623f049edb5d8e",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.12357175541482879,
+        "variance_explained": -0.0009355662369980866,
+        "ratio": 1.4269366504541887
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.812,
+    "LAT": 2.553,
+    "MHHW": 3.021,
+    "MHW": 2.976,
+    "MSL": 3.032,
+    "MTL": 2.869,
+    "MLW": 2.762,
+    "MLLW": 2.788
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.008,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96432,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.598,
+      "phase": 316.43
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.181,
+      "phase": 257.39
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.003,
+      "phase": 135.54
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 91.02
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-08-01",
+    "end": "2017-07-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

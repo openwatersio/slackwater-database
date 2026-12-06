@@ -316,6 +316,36 @@ export const RESOLVED_P1 = 0.01;
  *  wrong than the coordinates. */
 export const MAX_PROVENANCE_KM = 10;
 
+/** The tidal datums a fit and its series give. A chart datum of any other
+ *  name is an agency's fixed surface, such as Germany's SKN. */
+export const TIDAL_DATUMS: ReadonlySet<string> = new Set([
+  "HAT",
+  "LAT",
+  "HHWLT",
+  "LLWLT",
+  "MHWS",
+  "MLWS",
+  "NLLW",
+  "ALLW",
+  "TLT",
+  "MHHW",
+  "MHW",
+  "MSL",
+  "MTL",
+  "MLW",
+  "MLLW",
+]);
+
+/**
+ * How far an agency's chart surface may sit from a fit's own LAT, in meters,
+ * before the fit is rejected. A chart is drawn on a low-water surface, so a
+ * surface farther off is a land-survey level given where no chart is drawn,
+ * or one carried from another gauge. The bound is this database's own, set
+ * between the gauges whose surface follows their low water and those whose
+ * doesn't.
+ */
+export const CHART_SURFACE_MAX_FROM_LAT = 0.5;
+
 /**
  * The TICON records of a fit's gauge, as Stillwell links them. Stillwell lists
  * the series it holds of the fit's gauge, GESLA's among them, and TICON names

@@ -1,0 +1,84 @@
+{
+  "name": "MAGDEBURG-STROMBRÜCKE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.129698,
+  "longitude": 11.644334,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "502180",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=502180",
+    "stillwell": {
+      "series": "pegelonline/502180",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "90ab04f9db011a88",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166145,
+      "years": 19,
+      "inputs": "a2013b21a7204e09",
+      "held_out": {
+        "year": 2024,
+        "hours": 8586,
+        "rms_m": 0.01270971902046841,
+        "variance_explained": 0.002411044677620988,
+        "ratio": 1.0466401838308275
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.707,
+    "LAT": 1.413,
+    "MHHW": 2.037,
+    "MHW": 2.032,
+    "MSL": 1.904,
+    "MTL": 1.813,
+    "MLW": 1.593,
+    "MLLW": 1.596
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.008,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 108,
+    "observed_hours": 78888,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.616,
+      "phase": 337.8
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.188,
+      "phase": 330.91
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 198.76
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-07-01",
+    "end": "2015-06-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "CALBE GRIZEHNE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.916412,
+  "longitude": 11.812214,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "570940",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=570940",
+    "stillwell": {
+      "series": "pegelonline/570940",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "0fe6807af4845e77",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166536,
+      "years": 19,
+      "inputs": "c9932fe8e074a234",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.03208752246281043,
+        "variance_explained": -0.0027507436103044736,
+        "ratio": 0.7805685145097871
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.587,
+    "LAT": 2.248,
+    "MHHW": 2.437,
+    "MHW": 2.336,
+    "MSL": 2.749,
+    "MTL": 2.259,
+    "MLW": 2.183,
+    "MLLW": 2.267
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.005,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 228,
+    "observed_hours": 166560,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.636,
+      "phase": 327.5
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.203,
+      "phase": 306.97
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 314.24
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 22.62
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 104.69
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 166.44
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

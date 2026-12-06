@@ -1,0 +1,81 @@
+{
+  "name": "HOHENSAATEN-FINOW",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.864738,
+  "longitude": 14.141125,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "603080",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=603080",
+    "stillwell": {
+      "series": "pegelonline/603080",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e1d9a555718ab300",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 165310,
+      "years": 19,
+      "inputs": "6513f70910c005cd",
+      "held_out": {
+        "year": 2024,
+        "hours": 8457,
+        "rms_m": 0.008593980849871546,
+        "variance_explained": -0.0014880368099421393,
+        "ratio": 0.4492704005025844
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.135,
+    "LAT": 2.613,
+    "MHWS": 3.26,
+    "MLWS": 3.259,
+    "MHHW": 3.364,
+    "MHW": 3.36,
+    "MSL": 3.26,
+    "MTL": 3.212,
+    "MLW": 3.065,
+    "MLLW": 3.065
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 1.521,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26280,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.718,
+      "phase": 340.22
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.176,
+      "phase": 358.27
+    }
+  ],
+  "datum_epoch": {
+    "start": "2012-08-01",
+    "end": "2015-07-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

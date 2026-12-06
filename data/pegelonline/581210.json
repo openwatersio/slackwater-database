@@ -1,0 +1,69 @@
+{
+  "name": "TEMPLIN UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.122249,
+  "longitude": 13.494754,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581210",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581210",
+    "stillwell": {
+      "series": "pegelonline/581210",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "889aacbf00a69991",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 142713,
+      "years": 17,
+      "inputs": "2289153ec78f6ac3",
+      "held_out": {
+        "year": 2024,
+        "hours": 8014,
+        "rms_m": 0.004314981111405342,
+        "variance_explained": 0.005047061126332242,
+        "ratio": 0.9346397458242863
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.449,
+    "LAT": 0.447,
+    "MHWS": 0.448,
+    "MLWS": 0.447,
+    "MHHW": 0.496,
+    "MHW": 0.493,
+    "MSL": 0.448,
+    "MTL": 0.46,
+    "MLW": 0.427,
+    "MLLW": 0.42
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [],
+  "datum_epoch": {
+    "start": "2011-11-01",
+    "end": "2012-10-31"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2023-12-31"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "MARIENTHAL UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.051253,
+  "longitude": 13.293603,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "581400",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=581400",
+    "stillwell": {
+      "series": "pegelonline/581400",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "45a1703ec7b879db",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 120867,
+      "years": 14,
+      "inputs": "cc1aad9f5678a8f9",
+      "held_out": {
+        "year": 2024,
+        "hours": 7776,
+        "rms_m": 0.005145950606712106,
+        "variance_explained": 0.0036828293335586793,
+        "ratio": 0.5935693894274858
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.992,
+    "LAT": 0.907,
+    "MHWS": 0.94,
+    "MLWS": 0.939,
+    "MHHW": 1.027,
+    "MHW": 1.024,
+    "MSL": 0.94,
+    "MTL": 0.979,
+    "MLW": 0.933,
+    "MLLW": 0.939
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.002,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.037,
+      "phase": 318.48
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.014,
+      "phase": 258.68
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.001,
+      "phase": 105.3
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 144.82
+    }
+  ],
+  "datum_epoch": {
+    "start": "2011-12-01",
+    "end": "2012-11-30"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

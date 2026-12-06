@@ -1,5 +1,8 @@
 sources:
   - ticon/buxtehude-5950080-deu-wsv
+  - pegelonline/5950080
+redirect_from:
+  - /tides/de/buxtehude-pegelonline-5950080/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -16,3 +19,19 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.151
+    pegelonline/5950080:
+      position: [53.48045, 9.703369]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - Chart datum SKN is 0.64 m above the fit's LAT, more than 0.5 m

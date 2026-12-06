@@ -1,0 +1,71 @@
+{
+  "name": "WITTORF OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.341594,
+  "longitude": 10.383548,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "5940049",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=5940049",
+    "stillwell": {
+      "series": "pegelonline/5940049",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "744f6f530c5d970f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 77982,
+      "years": 9,
+      "inputs": "ade28ffd9c374662",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.059780724548045956,
+        "variance_explained": 7.861802742148427e-8,
+        "ratio": 0.8741542282735493
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "MHHW": 4.365,
+    "MHW": 4.169,
+    "MSL": 4.485,
+    "MTL": 4.093,
+    "MLW": 4.017,
+    "MLLW": 4.219
+  },
+  "datums_source": "observed",
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.118,
+      "phase": 144.22
+    }
+  ],
+  "datum_epoch": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2014-01-01",
+    "end": "2023-12-31"
+  }
+}

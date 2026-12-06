@@ -7,7 +7,7 @@ import { parse } from "yaml";
 import type { StationData } from "@slackwater/database";
 import { DATA_DIR, normalize, save } from "@slackwater/stations";
 import { storedConstituents } from "./constituents.ts";
-import { buildRecord, CHART_SURFACE_MAX_FROM_LAT } from "./record.ts";
+import { buildRecord } from "./record.ts";
 import { readSource, type ConstituentRow, type SourceFiles } from "./store.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -44,9 +44,9 @@ export interface ImportContext {
 
 export interface Outcome {
   id: string;
-  /** `saved`: a record to write. `held`: a fit with constants that waits.
-   *  `unfitted`: Stillwell's row gives a reason and no constants. */
-  status: "saved" | "held" | "unfitted";
+  /** `saved`: a record to write. `unfitted`: Stillwell's row gives a reason
+   *  and no constants. */
+  status: "saved" | "unfitted";
   reason?: string;
   record?: StationData;
 }
@@ -56,10 +56,9 @@ const key = (row: { id: string; version: string | null }) =>
 
 /**
  * What to do with each of a source's fit rows. Every fit with constants
- * becomes a record, whatever other records this database holds of the gauge:
- * which record of a gauge ships is the quality evaluation's to decide. A fit
- * waits only when its record can't say what the station asks of it, a chart
- * datum or a credit.
+ * becomes a record, as Stillwell gives it: whether a record is fit to
+ * publish, and which record of a gauge ships, is the quality evaluation's to
+ * decide.
  * Throws on anything the files shouldn't hold, so a bad row stops the
  * import, not one station.
  */
@@ -124,24 +123,10 @@ export function planImport(
         `${fit.id}: fitted with ${fit.engine}, and this database builds with ${context.engine}`,
       );
 
-    // `normalize` gives a record without a chart datum this database's own
-    // choice, and the choice is Stillwell's, so the fit waits for it. Most
-    // such stations are river gauges above the tide, whose fits needn't
-    // make a record at all, so the hold comes before one is built.
-    if (station.chart_datum === null) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: "Stillwell gives its station no chart datum",
-      });
-      continue;
-    }
-
     const fitKey = `${key(fit)} ${+fit.fitted}`;
     const datumRow = datums.get(fitKey);
     if (!datumRow) throw new Error(`${fit.id}: no row in datums.parquet`);
     const stored = storedConstituents(source, constituents.get(key(fit)) ?? []);
-    if (!stored.length) throw new Error(`${fit.id}: no kept constituents`);
     const record = normalize(
       buildRecord({
         source,
@@ -154,37 +139,21 @@ export function planImport(
     );
     // Checked on the normalized record: `normalize` drops another country's
     // national datums, and keeps a chart datum it is given.
-    if (!Object.hasOwn(record.datums ?? {}, station.chart_datum))
+    if (
+      station.chart_datum !== null &&
+      !Object.hasOwn(record.datums ?? {}, station.chart_datum)
+    )
       throw new Error(
         `${fit.id}: its chart datum, ${station.chart_datum}, isn't among its datums`,
       );
 
-    // An agency's chart surface far from the fit's own LAT isn't a low-water
-    // surface of this gauge: a land-survey level given where no chart is
-    // drawn, or a surface carried from another gauge.
-    // The fit's own row holds the chart datum, or the height is the agency's.
-    const own = { ...datumRow.predicted, ...datumRow.observed };
-    if (!Object.hasOwn(own, station.chart_datum)) {
-      const gap = record.datums![station.chart_datum]! - record.datums!["LAT"]!;
-      if (!(Math.abs(gap) <= CHART_SURFACE_MAX_FROM_LAT)) {
-        outcomes.push({
-          id: fit.id,
-          status: "held",
-          reason: `its chart datum, ${station.chart_datum}, is ${Math.abs(gap).toFixed(2)} m ${gap > 0 ? "above" : "below"} the fit's LAT`,
-        });
-        continue;
-      }
-    }
     // One credit line per source is all a record carries, so a station that
-    // asks for a credit the line doesn't name waits for one of its own.
-    if (!profile.attributions.includes(station.attribution ?? "")) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: `its credit, ${station.attribution}, isn't one SOURCES lists for ${source}`,
-      });
-      continue;
-    }
+    // asks for a credit the line doesn't name is a decision about the
+    // source's credit.
+    if (!profile.attributions.includes(station.attribution ?? ""))
+      throw new Error(
+        `${fit.id}: its credit, ${station.attribution}, isn't one SOURCES lists for ${source}`,
+      );
     outcomes.push({ id: fit.id, status: "saved", record });
   }
   return outcomes;
@@ -242,6 +211,6 @@ if (import.meta.main) {
   const count = (status: Outcome["status"]) =>
     outcomes.filter((o) => o.status === status).length;
   console.error(
-    `${source}: ${count("saved")} saved, ${count("held")} held, ${count("unfitted")} unfitted`,
+    `${source}: ${count("saved")} saved, ${count("unfitted")} unfitted`,
   );
 }

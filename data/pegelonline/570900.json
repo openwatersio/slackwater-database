@@ -1,0 +1,99 @@
+{
+  "name": "BERNBURG OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.795845,
+  "longitude": 11.733834,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "570900",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=570900",
+    "stillwell": {
+      "series": "pegelonline/570900",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "ad214cad961b140e",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166161,
+      "years": 19,
+      "inputs": "ff3c5681071b3266",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.010100771783889628,
+        "variance_explained": -0.07823488148486102,
+        "ratio": 0.5215793075241771
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 4.999,
+    "LAT": 4.793,
+    "MHHW": 4.873,
+    "MHW": 4.868,
+    "MSL": 4.87,
+    "MTL": 4.825,
+    "MLW": 4.783,
+    "MLLW": 4.785
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.003,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 120,
+    "observed_hours": 87672,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.084,
+      "phase": 316.23
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.041,
+      "phase": 290.15
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.001,
+      "phase": 33.9
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 312.62
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 146.56
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.001,
+      "phase": 322.44
+    }
+  ],
+  "datum_epoch": {
+    "start": "2015-01-01",
+    "end": "2024-12-31"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

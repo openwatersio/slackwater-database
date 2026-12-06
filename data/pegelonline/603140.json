@@ -1,0 +1,99 @@
+{
+  "name": "RATZDORF",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.070536,
+  "longitude": 14.752951,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "603140",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=603140",
+    "stillwell": {
+      "series": "pegelonline/603140",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "f5f45496a2e083d2",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166487,
+      "years": 19,
+      "inputs": "dda26518f3991b56",
+      "held_out": {
+        "year": 2024,
+        "hours": 8714,
+        "rms_m": 0.023937913426971685,
+        "variance_explained": -0.09992937954408121,
+        "ratio": 0.8126299665933785
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.434,
+    "LAT": 2.262,
+    "MHHW": 2.867,
+    "MHW": 2.867,
+    "MSL": 2.751,
+    "MTL": 2.786,
+    "MLW": 2.705,
+    "MLLW": 2.705
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.019,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 156,
+    "observed_hours": 113952,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.527,
+      "phase": 342.01
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.158,
+      "phase": 2.51
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 9.17
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.009,
+      "phase": 183.63
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 72.73
+    },
+    {
+      "name": "phi1",
+      "amplitude": 0.002,
+      "phase": 160.5
+    }
+  ],
+  "datum_epoch": {
+    "start": "2006-07-01",
+    "end": "2019-06-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

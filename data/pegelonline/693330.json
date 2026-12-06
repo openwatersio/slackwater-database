@@ -1,0 +1,69 @@
+{
+  "name": "EICHHORST UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.891424,
+  "longitude": 13.638876,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "693330",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=693330",
+    "stillwell": {
+      "series": "pegelonline/693330",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "0b438acc03c72feb",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 115885,
+      "years": 14,
+      "inputs": "2dff40bc728f305b",
+      "held_out": {
+        "year": 2024,
+        "hours": 8057,
+        "rms_m": 0.008177183660438955,
+        "variance_explained": -0.013673258180130432,
+        "ratio": 0.7765356082112613
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.035,
+    "MHHW": 1.034,
+    "MHW": 1.032,
+    "MSL": 1.031,
+    "MTL": 1.031,
+    "MLW": 1.031,
+    "MLLW": 1.029,
+    "LAT": 1.028
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 45.62
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 70.92
+    }
+  ],
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

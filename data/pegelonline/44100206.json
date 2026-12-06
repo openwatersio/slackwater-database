@@ -1,0 +1,64 @@
+{
+  "name": "HELMINGHAUSEN",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.381475,
+  "longitude": 8.73078,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "44100206",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=44100206",
+    "stillwell": {
+      "series": "pegelonline/44100206",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "e56604531c363b90",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 126382,
+      "years": 12,
+      "inputs": "4959b27b56cc5f98",
+      "held_out": {
+        "year": 2023,
+        "hours": 4533,
+        "rms_m": 0.02730221330290811,
+        "variance_explained": 0.00402141821393831,
+        "ratio": 1.609171359567793
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.668,
+    "MHHW": 0.668,
+    "MHW": 0.667,
+    "MSL": 0.666,
+    "MTL": 0.666,
+    "MLW": 0.665,
+    "MLLW": 0.664,
+    "LAT": 0.664
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 52.4
+    }
+  ],
+  "epoch": {
+    "start": "2004-01-01",
+    "end": "2022-12-31"
+  }
+}

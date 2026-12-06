@@ -1,0 +1,79 @@
+{
+  "name": "RISCHMÜHLE OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 51.350199,
+  "longitude": 12.002255,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "570620",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=570620",
+    "stillwell": {
+      "series": "pegelonline/570620",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "3fd17efa249fd57b",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 160598,
+      "years": 19,
+      "inputs": "9b07ec54e0989890",
+      "held_out": {
+        "year": 2024,
+        "hours": 8432,
+        "rms_m": 0.008304652485533663,
+        "variance_explained": -0.0019884277148636276,
+        "ratio": 0.8699200793043065
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.987,
+    "LAT": 2.699,
+    "MHHW": 2.806,
+    "MHW": 2.805,
+    "MSL": 2.809,
+    "MTL": 2.758,
+    "MLW": 2.71,
+    "MLLW": 2.71
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.287,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8760,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.138,
+      "phase": 321.73
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.04,
+      "phase": 298.55
+    }
+  ],
+  "datum_epoch": {
+    "start": "2017-03-01",
+    "end": "2018-02-28"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

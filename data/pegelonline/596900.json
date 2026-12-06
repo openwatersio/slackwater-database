@@ -1,0 +1,64 @@
+{
+  "name": "SCHWERIN WERDERBRÜCKE",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.646392,
+  "longitude": 11.427446,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596900",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596900",
+    "stillwell": {
+      "series": "pegelonline/596900",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "b9057e622830abdb",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 99263,
+      "years": 6,
+      "inputs": "8791536bff37bb5c",
+      "held_out": {
+        "year": 2023,
+        "hours": 7187,
+        "rms_m": 0.004067450099317149,
+        "variance_explained": -0.01294403133835198,
+        "ratio": 1.0343337183096077
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1.23,
+    "MHHW": 1.106,
+    "MHW": 1.106,
+    "MSL": 1.106,
+    "MTL": 1.105,
+    "MLW": 1.105,
+    "MLLW": 1.105,
+    "LAT": 0.981
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.124,
+      "phase": 28.61
+    }
+  ],
+  "epoch": {
+    "start": "2004-01-01",
+    "end": "2022-12-31"
+  }
+}

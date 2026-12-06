@@ -1,0 +1,109 @@
+{
+  "name": "LEESENBRÜCK OP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.837699,
+  "longitude": 13.593943,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "693030",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=693030",
+    "stillwell": {
+      "series": "pegelonline/693030",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "7ee91b2f09798552",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 110999,
+      "years": 13,
+      "inputs": "89ae9ee2a6d0c965",
+      "held_out": {
+        "year": 2023,
+        "hours": 5273,
+        "rms_m": 0.008590614210903189,
+        "variance_explained": -0.1294824658955931,
+        "ratio": 0.6370976681639371
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 3.183,
+    "LAT": 3.153,
+    "MHHW": 3.209,
+    "MHW": 3.209,
+    "MSL": 3.164,
+    "MTL": 3.164,
+    "MLW": 3.119,
+    "MLLW": 3.119
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 12,
+    "observed_hours": 8784,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.009,
+      "phase": 153.07
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 253.86
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 276.03
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.002,
+      "phase": 326.89
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 166.95
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 98.18
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 279.71
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 313
+    }
+  ],
+  "datum_epoch": {
+    "start": "2015-12-01",
+    "end": "2016-11-30"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2022-12-31"
+  }
+}

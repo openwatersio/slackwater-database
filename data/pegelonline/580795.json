@@ -1,0 +1,79 @@
+{
+  "name": "TRÜBENGRABEN POLDER",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 52.817574,
+  "longitude": 12.097664,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "580795",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=580795",
+    "stillwell": {
+      "series": "pegelonline/580795",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "c7715a387d33dd68",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 117137,
+      "years": 14,
+      "inputs": "d1bd9b138b5c1f54",
+      "held_out": {
+        "year": 2024,
+        "hours": 8415,
+        "rms_m": 0.014952885527915653,
+        "variance_explained": -0.0000478874423242015,
+        "ratio": 1.0273819104458788
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 2.413,
+    "LAT": 1.48,
+    "MHHW": 1.965,
+    "MHW": 1.968,
+    "MSL": 2.045,
+    "MTL": 1.893,
+    "MLW": 1.817,
+    "MLLW": 1.818
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.933,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17544,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.466,
+      "phase": 334.4
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.099,
+      "phase": 125.32
+    }
+  ],
+  "datum_epoch": {
+    "start": "2022-05-01",
+    "end": "2024-04-30"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2023-12-31"
+  }
+}

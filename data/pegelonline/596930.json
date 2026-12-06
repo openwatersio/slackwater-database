@@ -1,0 +1,101 @@
+{
+  "name": "BANZKOW UP",
+  "country_code": "DE",
+  "country": "Germany",
+  "continent": "Europe",
+  "latitude": 53.522837,
+  "longitude": 11.521817,
+  "timezone": "Europe/Berlin",
+  "source": {
+    "name": "German Federal Waterways and Shipping Administration",
+    "id": "596930",
+    "published_harmonics": false,
+    "url": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=596930",
+    "stillwell": {
+      "series": "pegelonline/596930",
+      "same_as": [],
+      "chart_datum": null,
+      "version": "5882ca298ffda92f",
+      "fitted": "2026-12-01T22:11:18.084Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166000,
+      "years": 19,
+      "inputs": "eda0be081a7b71bd",
+      "held_out": {
+        "year": 2024,
+        "hours": 8467,
+        "rms_m": 0.009107751909794548,
+        "variance_explained": 0.09308845478960714,
+        "ratio": 0.8266123461796163
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 1,
+    "LAT": 0.955,
+    "MHWS": 0.981,
+    "MLWS": 0.98,
+    "MHHW": 1.024,
+    "MHW": 1.023,
+    "MSL": 0.98,
+    "MTL": 0.991,
+    "MLW": 0.958,
+    "MLLW": 0.958
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.006,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52584,
+    "inferred_hours": 0
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.016,
+      "phase": 256.77
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 359.89
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.003,
+      "phase": 32.87
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.001,
+      "phase": 92.68
+    },
+    {
+      "name": "psi1",
+      "amplitude": 0.001,
+      "phase": 322.46
+    },
+    {
+      "name": "Sta",
+      "amplitude": 0.004,
+      "phase": 328.01
+    }
+  ],
+  "datum_epoch": {
+    "start": "2016-12-01",
+    "end": "2022-11-30"
+  },
+  "epoch": {
+    "start": "2005-01-01",
+    "end": "2023-12-31"
+  }
+}

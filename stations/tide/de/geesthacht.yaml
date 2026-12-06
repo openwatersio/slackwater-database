@@ -1,0 +1,27 @@
+sources:
+  - pegelonline/5930060
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    pegelonline/5930060:
+      position: [53.426505, 10.374522]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        score: 0
+        factors:
+          epoch: 0.752
+          recency: 0.97
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.051
+        issues:
+          - MLW (4.087) < LAT (4.104)
+          - HAT (4.148) < MHHW (4.171)
+          - MLWS (4.12) > MLW (4.087)
+          - MHWS (4.13) < MHW (4.17)
+          - Chart datum SKN is 4.89 m below the fit's LAT, more than 0.5 m
+          - Modeled tidal range 0.60cm < 2cm threshold
+          - "Missing constituents for prediction: K1, O1"
