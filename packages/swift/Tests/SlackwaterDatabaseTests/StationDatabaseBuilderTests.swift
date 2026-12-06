@@ -63,6 +63,10 @@ final class StationDatabaseBuilderTests: XCTestCase {
     eq(a.constituents, b.constituents, "constituents")
     eq(a.datums, b.datums, "datums")
     eq(a.chartDatum, b.chartDatum, "chartDatum")
+    eq(a.stillwellGauge, b.stillwellGauge, "stillwellGauge")
+    eq(a.chsStationCode, b.chsStationCode, "chsStationCode")
+    eq(a.legacyId, b.legacyId, "legacyId")
+    eq(a.chsLive, b.chsLive, "chsLive")
     eq(a.chartDatumShift, b.chartDatumShift, "chartDatumShift")
     eq(a.astronomicalBounds?.lat, b.astronomicalBounds?.lat, "astronomicalBounds.lat")
     eq(a.astronomicalBounds?.hat, b.astronomicalBounds?.hat, "astronomicalBounds.hat")
@@ -77,7 +81,15 @@ final class StationDatabaseBuilderTests: XCTestCase {
 
   func testRoundTripsTheFixtureFieldForField() throws {
     let original = try fixture()
+    let originalReference = try XCTUnwrap(original.station(id: "test/reference"))
+    XCTAssertEqual(originalReference.stillwellGauge, "coops/9447130")
+    XCTAssertEqual(originalReference.chsStationCode, "07120")
+    XCTAssertEqual(
+      originalReference.chsLive,
+      ChsLive(available: false, checkedAt: "2026-12-06T12:00:00.000Z"))
     let rebuilt = try rebuild(original)
+    XCTAssertEqual(original.station(id: "chs-test-legacy")?.id, "test/reference")
+    XCTAssertEqual(rebuilt.station(id: "chs-test-legacy")?.id, "test/reference")
     XCTAssertEqual(rebuilt.version, original.version)
     XCTAssertEqual(rebuilt.count, original.count)
     XCTAssertEqual(rebuilt.constituentDefinitions, original.constituentDefinitions)

@@ -195,6 +195,7 @@ export function createStationReader(db: Root) {
 
   const indexCache = new Map<string, number>();
   const stationCache = new Map<number, Station>();
+  let legacyIndexes: Map<string, number> | undefined;
   let all: Station[] | undefined;
   let accepted: Station[] | undefined;
   let qualities: Map<string, StationQuality> | undefined;
@@ -230,7 +231,17 @@ export function createStationReader(db: Root) {
 
   function byId(id: string): Station | undefined {
     const index = findIndex(id);
-    return index === undefined ? undefined : at(index);
+    if (index !== undefined) return at(index);
+    if (!id.startsWith("chs-")) return undefined;
+    if (!legacyIndexes) {
+      legacyIndexes = new Map();
+      for (let i = 0; i < db.stationsLength(); i++) {
+        const legacyId = db.stations(i)!.legacyId();
+        if (legacyId !== null) legacyIndexes.set(legacyId, i);
+      }
+    }
+    const legacyIndex = legacyIndexes.get(id);
+    return legacyIndex === undefined ? undefined : at(legacyIndex);
   }
 
   function isAccepted(index: number): boolean {
@@ -532,6 +543,19 @@ export function createStationReader(db: Root) {
 
     const chartDatum = t.chartDatum();
     if (chartDatum !== null) station.chart_datum = chartDatum;
+    const stillwellGauge = t.stillwellGauge();
+    if (stillwellGauge !== null) station.stillwell_gauge = stillwellGauge;
+    const chsStationCode = t.chsStationCode();
+    if (chsStationCode !== null) station.chs_station_code = chsStationCode;
+    const legacyId = t.legacyId();
+    if (legacyId !== null) station.legacy_id = legacyId;
+    const chsLive = t.chsLive();
+    if (chsLive) {
+      station.chs_live = {
+        available: chsLive.available(),
+        checked_at: chsLive.checkedAt()!,
+      };
+    }
 
     const source = t.source();
     if (source) {

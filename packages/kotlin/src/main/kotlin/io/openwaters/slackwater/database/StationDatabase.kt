@@ -85,7 +85,10 @@ class StationDatabase(buffer: ByteBuffer) : AbstractList<Station>(), RandomAcces
     }
 
     /** Binary search on the id-sorted stations vector; no scan, no decode. */
-    fun station(id: String): Station? = root.stationsByKey(id)?.let { Station(it, root) }
+    fun station(id: String): Station? {
+        root.stationsByKey(id)?.let { return Station(it, root) }
+        return if (id.startsWith("chs-")) firstOrNull { it.legacyId == id } else null
+    }
 
     /** Binary search on the slug-sorted route vector. */
     fun stationRoute(kind: StationRouteKind, slug: String): StationRoute? = when (kind) {

@@ -158,6 +158,11 @@ class StationDatabaseTest {
     fun readsDatumsAndDerivesTheChartDatumShift() {
         val station = db.require("test/reference")
         assertEquals("MLLW", station.chartDatum)
+        assertEquals("coops/9447130", station.stillwellGauge)
+        assertEquals("07120", station.chsStationCode)
+        assertEquals("test/reference", db.station("chs-test-legacy")?.id)
+        assertEquals(ChsLive(false, "2026-12-06T12:00:00.000Z"), station.chsLive)
+        assertNull(db.require("test/subordinate-fixed").chsLive)
         assertEquals(2.419, station.datums.getValue("MLLW"), 1e-6)
         assertEquals(4.443, station.datums.getValue("MSL"), 1e-6)
         assertEquals(4.443 - 2.419, assertNotNull(station.chartDatumShift), 1e-6)

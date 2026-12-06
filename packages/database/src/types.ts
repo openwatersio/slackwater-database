@@ -145,6 +145,15 @@ export interface StationData {
   // The chart datum key used as the vertical reference (e.g., "MLLW", "LAT")
   chart_datum?: string;
 
+  /** Stillwell gauge serving this tide record on its chart datum. */
+  stillwell_gauge?: string;
+  /** Dated observation of IWLS availability. Absence means unknown. */
+  chs_live?: { available: boolean; checked_at: string };
+  /** Five-digit public Canadian Hydrographic Service station code. */
+  chs_station_code?: string;
+  /** Pre-migration Slackwater CHS key. */
+  legacy_id?: string;
+
   // Source-reported analysis or datum period; TICON uses its constituent fit period.
   epoch?: {
     start: string; // Date in YYYY-MM-DD format

@@ -1414,6 +1414,52 @@ public struct Slackwater_Quality: FlatBufferObject, Verifiable {
   }
 }
 
+///  Result of a dated check for recent IWLS observations at a curated tide port.
+public struct Slackwater_ChsLive: FlatBufferObject, Verifiable {
+
+  static func validateVersion() { FlatBuffersVersion_25_9_23() }
+  public var __buffer: ByteBuffer! { return _accessor.bb }
+  private var _accessor: Table
+
+  public static var id: String { "TCDB" } 
+  public static func finish(_ fbb: inout FlatBufferBuilder, end: Offset, prefix: Bool = false) { fbb.finish(offset: end, fileId: Slackwater_ChsLive.id, addPrefix: prefix) }
+  private init(_ t: Table) { _accessor = t }
+  public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
+
+  private enum VTOFFSET: VOffset {
+    case available = 4
+    case checkedAt = 6
+    var v: Int32 { Int32(self.rawValue) }
+    var p: VOffset { self.rawValue }
+  }
+
+  public var available: Bool { let o = _accessor.offset(VTOFFSET.available.v); return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o) }
+  public var checkedAt: String! { let o = _accessor.offset(VTOFFSET.checkedAt.v); return _accessor.string(at: o) }
+  public var checkedAtSegmentArray: [UInt8]! { return _accessor.getVector(at: VTOFFSET.checkedAt.v) }
+  public static func startChsLive(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 2) }
+  public static func add(available: Bool, _ fbb: inout FlatBufferBuilder) { fbb.add(element: available, def: false,
+   at: VTOFFSET.available.p) }
+  public static func add(checkedAt: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: checkedAt, at: VTOFFSET.checkedAt.p) }
+  public static func endChsLive(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [6]); return end }
+  public static func createChsLive(
+    _ fbb: inout FlatBufferBuilder,
+    available: Bool = false,
+    checkedAtOffset checkedAt: Offset
+  ) -> Offset {
+    let __start = Slackwater_ChsLive.startChsLive(&fbb)
+    Slackwater_ChsLive.add(available: available, &fbb)
+    Slackwater_ChsLive.add(checkedAt: checkedAt, &fbb)
+    return Slackwater_ChsLive.endChsLive(&fbb, start: __start)
+  }
+
+  public static func verify<T>(_ verifier: inout Verifier, at position: Int, of type: T.Type) throws where T: Verifiable {
+    var _v = try verifier.visitTable(at: position)
+    try _v.visit(field: VTOFFSET.available.p, fieldName: "available", required: false, type: Bool.self)
+    try _v.visit(field: VTOFFSET.checkedAt.p, fieldName: "checkedAt", required: true, type: ForwardOffset<String>.self)
+    _v.finish()
+  }
+}
+
 public struct Slackwater_Station: FlatBufferObject, Verifiable {
 
   static func validateVersion() { FlatBuffersVersion_25_9_23() }
@@ -1460,6 +1506,10 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
     case datumEpoch = 66
     case datumFrame = 68
     case datumCoverage = 70
+    case stillwellGauge = 72
+    case chsLive = 74
+    case chsStationCode = 76
+    case legacyId = 78
     var v: Int32 { Int32(self.rawValue) }
     var p: VOffset { self.rawValue }
   }
@@ -1540,7 +1590,17 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
   public var datumEpoch: Slackwater_Epoch? { let o = _accessor.offset(VTOFFSET.datumEpoch.v); return o == 0 ? nil : Slackwater_Epoch(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
   public var datumFrame: Slackwater_DatumFrame { let o = _accessor.offset(VTOFFSET.datumFrame.v); return o == 0 ? .unknown : Slackwater_DatumFrame(rawValue: _accessor.readBuffer(of: UInt8.self, at: o)) ?? .unknown }
   public var datumCoverage: Slackwater_DatumCoverage? { let o = _accessor.offset(VTOFFSET.datumCoverage.v); return o == 0 ? nil : Slackwater_DatumCoverage(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
-  public static func startStation(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 34) }
+  ///  Stillwell gauge serving this tide record on its chart datum.
+  public var stillwellGauge: String? { let o = _accessor.offset(VTOFFSET.stillwellGauge.v); return o == 0 ? nil : _accessor.string(at: o) }
+  public var stillwellGaugeSegmentArray: [UInt8]? { return _accessor.getVector(at: VTOFFSET.stillwellGauge.v) }
+  public var chsLive: Slackwater_ChsLive? { let o = _accessor.offset(VTOFFSET.chsLive.v); return o == 0 ? nil : Slackwater_ChsLive(_accessor.bb, o: _accessor.indirect(o + _accessor.position)) }
+  ///  Public Canadian Hydrographic Service station code, preserving leading zeroes.
+  public var chsStationCode: String? { let o = _accessor.offset(VTOFFSET.chsStationCode.v); return o == 0 ? nil : _accessor.string(at: o) }
+  public var chsStationCodeSegmentArray: [UInt8]? { return _accessor.getVector(at: VTOFFSET.chsStationCode.v) }
+  ///  Pre-migration Slackwater CHS key for resolving saved station references.
+  public var legacyId: String? { let o = _accessor.offset(VTOFFSET.legacyId.v); return o == 0 ? nil : _accessor.string(at: o) }
+  public var legacyIdSegmentArray: [UInt8]? { return _accessor.getVector(at: VTOFFSET.legacyId.v) }
+  public static func startStation(_ fbb: inout FlatBufferBuilder) -> UOffset { fbb.startTable(with: 38) }
   public static func add(id: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: id, at: VTOFFSET.id.p) }
   public static func add(name: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: name, at: VTOFFSET.name.p) }
   public static func add(kind: Slackwater_Kind, _ fbb: inout FlatBufferBuilder) { fbb.add(element: kind.rawValue, def: 0, at: VTOFFSET.kind.p) }
@@ -1583,6 +1643,10 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
   public static func add(datumEpoch: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: datumEpoch, at: VTOFFSET.datumEpoch.p) }
   public static func add(datumFrame: Slackwater_DatumFrame, _ fbb: inout FlatBufferBuilder) { fbb.add(element: datumFrame.rawValue, def: 0, at: VTOFFSET.datumFrame.p) }
   public static func add(datumCoverage: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: datumCoverage, at: VTOFFSET.datumCoverage.p) }
+  public static func add(stillwellGauge: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: stillwellGauge, at: VTOFFSET.stillwellGauge.p) }
+  public static func add(chsLive: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: chsLive, at: VTOFFSET.chsLive.p) }
+  public static func add(chsStationCode: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: chsStationCode, at: VTOFFSET.chsStationCode.p) }
+  public static func add(legacyId: Offset, _ fbb: inout FlatBufferBuilder) { fbb.add(offset: legacyId, at: VTOFFSET.legacyId.p) }
   public static func endStation(_ fbb: inout FlatBufferBuilder, start: UOffset) -> Offset { let end = Offset(offset: fbb.endTable(at: start)); fbb.require(table: end, fields: [4, 6, 20, 58]); return end }
   public static func createStation(
     _ fbb: inout FlatBufferBuilder,
@@ -1619,7 +1683,11 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
     citiesVectorOffset cities: Offset = Offset(),
     datumEpochOffset datumEpoch: Offset = Offset(),
     datumFrame: Slackwater_DatumFrame = .unknown,
-    datumCoverageOffset datumCoverage: Offset = Offset()
+    datumCoverageOffset datumCoverage: Offset = Offset(),
+    stillwellGaugeOffset stillwellGauge: Offset = Offset(),
+    chsLiveOffset chsLive: Offset = Offset(),
+    chsStationCodeOffset chsStationCode: Offset = Offset(),
+    legacyIdOffset legacyId: Offset = Offset()
   ) -> Offset {
     let __start = Slackwater_Station.startStation(&fbb)
     Slackwater_Station.add(id: id, &fbb)
@@ -1656,6 +1724,10 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
     Slackwater_Station.add(datumEpoch: datumEpoch, &fbb)
     Slackwater_Station.add(datumFrame: datumFrame, &fbb)
     Slackwater_Station.add(datumCoverage: datumCoverage, &fbb)
+    Slackwater_Station.add(stillwellGauge: stillwellGauge, &fbb)
+    Slackwater_Station.add(chsLive: chsLive, &fbb)
+    Slackwater_Station.add(chsStationCode: chsStationCode, &fbb)
+    Slackwater_Station.add(legacyId: legacyId, &fbb)
     return Slackwater_Station.endStation(&fbb, start: __start)
   }
   public static func sortVectorOfStation(offsets:[Offset], _ fbb: inout FlatBufferBuilder) -> Offset {
@@ -1720,6 +1792,10 @@ public struct Slackwater_Station: FlatBufferObject, Verifiable {
     try _v.visit(field: VTOFFSET.datumEpoch.p, fieldName: "datumEpoch", required: false, type: ForwardOffset<Slackwater_Epoch>.self)
     try _v.visit(field: VTOFFSET.datumFrame.p, fieldName: "datumFrame", required: false, type: Slackwater_DatumFrame.self)
     try _v.visit(field: VTOFFSET.datumCoverage.p, fieldName: "datumCoverage", required: false, type: ForwardOffset<Slackwater_DatumCoverage>.self)
+    try _v.visit(field: VTOFFSET.stillwellGauge.p, fieldName: "stillwellGauge", required: false, type: ForwardOffset<String>.self)
+    try _v.visit(field: VTOFFSET.chsLive.p, fieldName: "chsLive", required: false, type: ForwardOffset<Slackwater_ChsLive>.self)
+    try _v.visit(field: VTOFFSET.chsStationCode.p, fieldName: "chsStationCode", required: false, type: ForwardOffset<String>.self)
+    try _v.visit(field: VTOFFSET.legacyId.p, fieldName: "legacyId", required: false, type: ForwardOffset<String>.self)
     _v.finish()
   }
 }

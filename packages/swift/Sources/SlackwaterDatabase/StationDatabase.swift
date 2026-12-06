@@ -458,6 +458,10 @@ public struct StationDatabase: RandomAccessCollection, @unchecked Sendable {
     try requireText(s.region, s.regionSegmentArray)
     try requireText(s.continent, s.continentSegmentArray)
     try requireText(s.chartDatum, s.chartDatumSegmentArray)
+    try requireText(s.stillwellGauge, s.stillwellGaugeSegmentArray)
+    try requireText(s.chsStationCode, s.chsStationCodeSegmentArray)
+    try requireText(s.legacyId, s.legacyIdSegmentArray)
+    if let live = s.chsLive { try requireText(live.checkedAt) }
     try requireText(s.disclaimers, s.disclaimersSegmentArray)
     try requireText(s.attribution, s.attributionSegmentArray)
     try requireText(s.locality, s.localitySegmentArray)
@@ -513,7 +517,9 @@ public struct StationDatabase: RandomAccessCollection, @unchecked Sendable {
 
   /// Binary search on the id-sorted stations vector; no scan, no decode.
   public func station(id: String) -> Station? {
-    root.stationsBy(key: id).map { Station(raw: $0, root: root) }
+    if let raw = root.stationsBy(key: id) { return Station(raw: raw, root: root) }
+    guard id.hasPrefix("chs-") else { return nil }
+    return first { $0.legacyId == id }
   }
 
   /// Binary search on the slug-sorted route vector.
@@ -944,6 +950,13 @@ public struct Station: Identifiable, @unchecked Sendable {
 
   /// The datum key heights on charts are referenced to, e.g. "MLLW".
   public var chartDatum: String? { raw.chartDatum }
+  public var stillwellGauge: String? { raw.stillwellGauge }
+  public var chsStationCode: String? { raw.chsStationCode }
+  public var legacyId: String? { raw.legacyId }
+  public var chsLive: ChsLive? {
+    guard let live = raw.chsLive, let checkedAt = live.checkedAt else { return nil }
+    return ChsLive(available: live.available, checkedAt: checkedAt)
+  }
 
   // MARK: Attribution
 
@@ -1042,4 +1055,15 @@ private func requireText(_ value: String?) throws {
 /// bytes that read as nil are not UTF-8.
 private func requireText(_ value: String?, _ bytes: [UInt8]?) throws {
   if bytes != nil, value == nil { throw InvalidStationDatabase() }
+}
+
+/// Dated result of checking a curated tide port for recent IWLS observations.
+public struct ChsLive: Sendable, Equatable {
+  public let available: Bool
+  public let checkedAt: String
+
+  public init(available: Bool, checkedAt: String) {
+    self.available = available
+    self.checkedAt = checkedAt
+  }
 }

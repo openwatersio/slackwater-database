@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  chsId,
   distanceKm,
   identity,
   reconcile,
@@ -18,7 +17,7 @@ function iwls(
 ): IwlsStation {
   return {
     id: `x${code}`,
-    code,
+    code: code.padStart(5, "0"),
     officialName,
     alternativeName,
     latitude,
@@ -36,15 +35,6 @@ function record(
 }
 
 const none = { ports: [], taken: [] };
-
-describe("chsId", () => {
-  it("slugs the name under a chs- prefix, folding accents", () => {
-    expect(chsId("Île d'Orléans")).toBe("chs-ile-d-orleans");
-  });
-  it("never returns a bare prefix", () => {
-    expect(chsId("?!")).toBe("chs-station");
-  });
-});
 
 describe("distanceKm", () => {
   it("measures great-circle distance", () => {
@@ -120,7 +110,7 @@ describe("reconcile", () => {
       none,
     );
     expect(out.find((s) => s.latitude === 45.0001)?.id).toBe("chs-twin");
-    expect(out.find((s) => s.latitude === 45.0015)?.id).toBe("chs-twin-2");
+    expect(out.find((s) => s.latitude === 45.0015)?.id).toBe("chs/00001");
   });
 
   it("drops a station within 0.2 km of a registry tide port", () => {
@@ -136,15 +126,16 @@ describe("reconcile", () => {
       ports: [{ latitude: 49.337, longitude: -123.254 }],
       taken: [],
     });
-    expect(out.map((s) => s.id)).toEqual(["chs-nearby-bay"]);
+    expect(out.map((s) => s.id)).toEqual(["chs/00001"]);
   });
 
-  it("never mints an id that is taken, including a removed station's retired id", () => {
-    const out = reconcile([iwls("1", "Gone Point", 50, -125)], [], {
-      ports: [],
-      taken: ["chs-gone-point"],
-    });
-    expect(out.map((s) => s.id)).toEqual(["chs-gone-point-2"]);
+  it("refuses to reuse a retired canonical key", () => {
+    expect(() =>
+      reconcile([iwls("1", "Gone Point", 50, -125)], [], {
+        ports: [],
+        taken: ["chs/00001"],
+      }),
+    ).toThrow(/chs\/00001.*reserved/);
   });
 
   it("keeps a record no station matches, so a gap in IWLS never costs a station its id", () => {
@@ -163,7 +154,7 @@ describe("reconcile", () => {
       ...none,
       prune: true,
     });
-    expect(out.map((s) => s.id)).toEqual(["chs-seal-cove-2"]);
+    expect(out.map((s) => s.id)).toEqual(["chs/00001"]);
   });
 
   it("falls back on the nearest record of the same name", () => {
@@ -178,13 +169,13 @@ describe("reconcile", () => {
     expect(out.map((s) => s.id)).toEqual(["chs-seal-cove-2"]);
   });
 
-  it("mints suffixes in IWLS code order, so a rerun is stable", () => {
+  it("keeps the public code for two stations with the same name", () => {
     const stations = [
       iwls("20", "Same Name", 46, -60),
       iwls("10", "Same Name", 47, -61),
     ];
     const first = reconcile(stations, [], none);
-    expect(first.find((s) => s.latitude === 47)?.id).toBe("chs-same-name");
+    expect(first.find((s) => s.latitude === 47)?.id).toBe("chs/00010");
     expect(reconcile([...stations].reverse(), [], none)).toEqual(first);
   });
 });
