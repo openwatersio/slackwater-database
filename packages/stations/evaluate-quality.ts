@@ -243,7 +243,8 @@ export function checkDatumOrdering(
 const stillwellFit = (
   station: Station,
 ): { chart_datum: string | null } | undefined =>
-  (station.source as { stillwell?: { chart_datum: string | null } }).stillwell;
+  (station.source as { stillwell?: { chart_datum: string | null } } | undefined)
+    ?.stillwell;
 
 /**
  * Reject a fit read from Stillwell whose station has no chart datum there.
@@ -253,7 +254,8 @@ const stillwellFit = (
  */
 export function checkChartDatum(station: Station): string | null {
   const fit = stillwellFit(station);
-  if (fit && fit.chart_datum === null)
+  // A record imported before it kept the field says nothing, so it fails too.
+  if (fit && fit.chart_datum == null)
     return "Stillwell names no chart datum for its station";
   return null;
 }

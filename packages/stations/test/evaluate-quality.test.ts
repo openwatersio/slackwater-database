@@ -188,6 +188,7 @@ test("a fit whose station has no chart datum in Stillwell is rejected", () => {
     "Stillwell names no chart datum for its station",
   );
   expect(checkChartDatum(fit("MSL"))).toBeNull();
+  expect(checkChartDatum(fit(undefined as unknown as null))).not.toBeNull();
   // A record that isn't a fit keeps the chart datum of its country.
   expect(
     checkChartDatum({

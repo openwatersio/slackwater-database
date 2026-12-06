@@ -48,7 +48,7 @@ export function stillwellReport(
   const rejected = fits.filter((s) => !quality.get(s.id)!.accepted);
   const groups = new Map<string, Fit[]>();
   for (const station of rejected) {
-    const reason = quality.get(station.id)!.reason!;
+    const reason = quality.get(station.id)!.reason ?? "unknown";
     (groups.get(reason) ?? groups.set(reason, []).get(reason)!).push(station);
   }
   // In the order the checks run, with any reason this list doesn't know last.
