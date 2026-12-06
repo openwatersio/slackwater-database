@@ -2,6 +2,16 @@
 
 The reference data the database builder derives station fields from, and where each comes from. The provenance of the stations this repo owns, field by field, is in [stations/README.md](../stations/README.md#provenance).
 
+## CHS station codes
+
+`chs-station-codes.json` matches Slackwater's own station IDs to five-digit codes linked from the [public CHS station directory](https://tides.gc.ca/en/stations). Refresh it with `npm run --silent check:chs-codes -w packages/stations`, then review the output before replacing the snapshot. The checker takes names and coordinates from the current IWLS station response to resolve identity, requires the corresponding station code and series in the public directory, and rejects unresolved or duplicate matches. It records only the cross-reference. For example, [Victoria Harbour](https://tides.gc.ca/en/stations/07120) publishes code `07120`. Malibu Rapids is a Slackwater-derived current gate without a corresponding CHS current station.
+
+## Live water levels
+
+`stillwell-gauges.json` is selected from the [Stillwell station catalogue](https://stillwell.openwaters.io/stations.parquet), credited to Stillwell, Open Waters, under CC BY 4.0. Refresh it with `npm run refresh:stillwell-gauges -w packages/stations`. The selector takes active, commercially usable gauges with recent observations in the gauge frame at intervals of 15 minutes or less. The database uses those links where the gauge and tide record agree on chart datum and the record includes the necessary offsets.
+
+`chs-live.json` records availability checks for operating IWLS gauges that advertise observations and match a Slackwater tide record by public CHS station code. Run `npm run --silent check:chs-live -w packages/stations`, review the output, and replace the snapshot after a successful check. The check covers the preceding hour. The snapshot contains public station codes, a check time and availability results.
+
 ## Place names
 
 The database builder uses **GeoNames cities500, CC BY 4.0** to derive locality, subdivision, country, and fallback context fields when curated and provider data do not supply them. For an opaque TICON source name, the nearest place within 50 km of the resolved station position supplies the display name. This fallback can name a city section or a place across a border; a curated name takes priority.

@@ -14,6 +14,9 @@
     "refresh:water-bodies": "node fetch-water-bodies.ts",
     "refresh:maritime-zones": "node fetch-maritime-zones.ts",
     "refresh:places": "node fetch-places.ts",
+    "check:chs-codes": "node --experimental-transform-types check-chs-codes.ts",
+    "check:chs-live": "node --experimental-transform-types check-chs-live.ts",
+    "refresh:stillwell-gauges": "node fetch-stillwell-gauges.mjs",
     "refresh:chs-fit": "node fetch-chs-fit.ts",
     "validate:chs-fit": "node verify-chs-fit-snapshots.ts",
     "report:chs-fit-age": "node check-chs-fit-age.ts",
@@ -42,6 +45,8 @@
     "@types/make-fetch-happen": "^10.0.4",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
+    "fzstd": "0.1.1",
+    "hyparquet": "1.33.1",
     "prettier": "^3.10.1",
     "vitest": "^5.1.1"
   }

@@ -125,6 +125,10 @@ const stations: StationInput[] = [
     cities: ["Seattle"],
     type: "reference",
     chart_datum: "MLLW",
+    stillwell_gauge: "coops/9447130",
+    chs_station_code: "07120",
+    legacy_id: "chs-test-legacy",
+    chs_live: { available: false, checked_at: "2026-12-06T12:00:00.000Z" },
     datums_source: "observed",
     datum_frame: "gauge",
     datum_coverage: { months: 24, observed_hours: 17520, inferred_hours: 24 },
@@ -162,6 +166,8 @@ const stations: StationInput[] = [
     // Subordinates carry a chart datum of their own but no datums; the values
     // come from the reference.
     chart_datum: "MLLW",
+    stillwell_gauge: "coops/9447130",
+    chs_live: { available: false, checked_at: "2026-12-06T12:00:00.000Z" },
     offsets: {
       reference: "test/reference",
       time: { high: 12, low: -6 },

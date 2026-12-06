@@ -1,12 +1,7 @@
 /**
- * Identity for CHS tide stations: name, aliases and position, and never the
- * IWLS station code. A consumer resolves the code at runtime by position, which
- * keeps provider-minted ids out of this repository (stations/README.md#provenance).
- *
- * Ids are Slackwater iOS's, which devices key fitted models by, so a record
- * keeps its id for as long as any IWLS station matches it.
+ * The geometry and names used to maintain Slackwater's CHS tide identities.
+ * Fitted models use these IDs, so IWLS refreshes reconcile them by position and name.
  */
-
 export interface ChsStation {
   id: string;
   name: string;
@@ -15,7 +10,7 @@ export interface ChsStation {
   longitude: number;
 }
 
-/** The fields of an IWLS `/stations` row this reads. Never persisted. */
+/** Fields used to reconcile station identities against IWLS. */
 export interface IwlsStation {
   id: string;
   code: string;
@@ -54,16 +49,8 @@ export function distanceKm(a: Position, b: Position): number {
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
-/** The app's id rule, so a station minted here reads like one minted there. */
-export function chsId(name: string): string {
-  const slug = name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `chs-${slug || "station"}`;
-}
+const canMatch = (record: ChsStation, station: IwlsStation) =>
+  !record.id.startsWith("chs/") || record.id === `chs/${station.code}`;
 
 /**
  * IWLS's one bilingual officialName. Both spellings are keyed: the feed served
@@ -138,7 +125,10 @@ export function reconcile(
         km: distanceKm(record, station),
       })),
     )
-    .filter(({ km }) => km <= SAME_WATER_KM)
+    .filter(
+      ({ km, record, station }) =>
+        km <= SAME_WATER_KM && canMatch(record, station),
+    )
     .sort((a, b) => a.km - b.km);
   for (const { station, record } of pairs) {
     if (matched.has(station) || !unclaimed.has(record.id)) continue;
@@ -151,6 +141,7 @@ export function reconcile(
     const [record] = [...unclaimed.values()]
       .filter(
         (candidate) =>
+          canMatch(candidate, station) &&
           candidate.name === name &&
           distanceKm(candidate, station) <= SAME_NAME_KM,
       )
@@ -167,9 +158,11 @@ export function reconcile(
       const { name, aliases } = identity(station);
       let id = matched.get(station);
       if (!id) {
-        const base = chsId(name);
-        id = base;
-        for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+        if (!/^\d{5}$/.test(station.code)) {
+          throw new Error(`Invalid public CHS station code ${station.code}`);
+        }
+        id = `chs/${station.code}`;
+        if (used.has(id)) throw new Error(`CHS key ${id} is already reserved`);
         used.add(id);
       }
       return {

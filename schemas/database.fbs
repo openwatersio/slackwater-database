@@ -240,6 +240,12 @@ table Quality {
   seasonal_dominant: bool;
 }
 
+/// Result of a dated check for recent IWLS observations at a CHS tide station.
+table ChsLive {
+  available: bool;
+  checked_at: string (required);
+}
+
 table Station {
   // ---- identity: what a scan reads ----
   id: string (key, required);
@@ -299,6 +305,13 @@ table Station {
   datum_epoch: Epoch;
   datum_frame: DatumFrame;
   datum_coverage: DatumCoverage;
+  /// Stillwell gauge serving this tide record on its chart datum.
+  stillwell_gauge: string;
+  chs_live: ChsLive;
+  /// Public Canadian Hydrographic Service station code, preserving leading zeroes.
+  chs_station_code: string;
+  /// Pre-migration Slackwater CHS key for resolving saved station references.
+  legacy_id: string;
 }
 
 root_type Root;

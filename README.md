@@ -164,7 +164,7 @@ The sources and what each one asks for:
 - **Japan Meteorological Agency** — [PDL 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) permits use under CC BY 4.0. [JMA](https://www.jma.go.jp/jma/kishou/info/coment.html) requires source attribution and an editing notice, carried by each station.
 - **Japan Coast Guard, Hydrographic and Oceanographic Department** — source credit and an editing notice are required by [JHOD's Government Standard Terms of Use 2.0](https://www1.kaiho.mlit.go.jp/copyright.html). The station notice identifies JHOD and states that Open Waters converted constituent names, units and phases and derived tidal datums.
 - **NOAA CO-OPS** — a United States government work in the public domain. Attribution is not required, but is appreciated, so the project credit stands alone.
-- **Canadian Hydrographic Service** — names the agency operating a current station whose record was authored in this repository under MIT (see [stations/README.md](./stations/README.md#provenance)). No data is redistributed from CHS, so no credit is owed to it.
+- **Canadian Hydrographic Service** — the source for public station codes. Each cross-reference links to its CHS station page. Slackwater's station records are maintained under MIT. See the [station provenance](./stations/README.md#provenance).
 
 The credit is written into the database file itself, so every reader gets it without keeping a table of sources. Each source declares its credit in its own `sources/<name>/metadata.yaml`, the one place the string lives; a station whose source has no `metadata.yaml` fails the build.
 

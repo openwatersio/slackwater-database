@@ -51,6 +51,10 @@ public struct StationInput: Sendable, Equatable {
   public var datums: [String: Double]
   public var datumsSource: StationDatumsSource?
   public var chartDatum: String?
+  public var stillwellGauge: String?
+  public var chsStationCode: String?
+  public var legacyId: String?
+  public var chsLive: ChsLive?
   public var datumFrame: StationDatumFrame?
   public var datumCoverage: StationDatumCoverage?
   public var epoch: StationEpoch?
@@ -108,6 +112,10 @@ public struct StationInput: Sendable, Equatable {
       datumsSource: raw.datumsSource == .observed
         ? .observed : raw.datumsSource == .harmonic ? .harmonic : nil,
       chartDatum: station.chartDatum,
+      stillwellGauge: station.stillwellGauge,
+      chsStationCode: station.chsStationCode,
+      legacyId: station.legacyId,
+      chsLive: station.chsLive,
       datumFrame: station.storedDatumFrame,
       datumCoverage: station.storedDatumCoverage,
       epoch: station.storedEpoch,
@@ -161,6 +169,10 @@ public struct StationInput: Sendable, Equatable {
     datums: [String: Double] = [:],
     datumsSource: StationDatumsSource? = nil,
     chartDatum: String? = nil,
+    stillwellGauge: String? = nil,
+    chsStationCode: String? = nil,
+    legacyId: String? = nil,
+    chsLive: ChsLive? = nil,
     datumFrame: StationDatumFrame? = nil,
     datumCoverage: StationDatumCoverage? = nil,
     epoch: StationEpoch? = nil,
@@ -200,6 +212,10 @@ public struct StationInput: Sendable, Equatable {
     self.datums = datums
     self.datumsSource = datumsSource
     self.chartDatum = chartDatum
+    self.stillwellGauge = stillwellGauge
+    self.chsStationCode = chsStationCode
+    self.legacyId = legacyId
+    self.chsLive = chsLive
     self.datumFrame = datumFrame
     self.datumCoverage = datumCoverage
     self.epoch = epoch
@@ -751,6 +767,16 @@ private struct DatabaseWriter {
     let continent = str(s.continent)
     let context = str(s.context)
     let chartDatum = str(s.chartDatum)
+    let stillwellGauge = str(s.stillwellGauge)
+    let chsStationCode = str(s.chsStationCode)
+    let legacyId = str(s.legacyId)
+    var chsLive = Offset()
+    if let live = s.chsLive {
+      let checkedAt = str(live.checkedAt)
+      chsLive = Slackwater_ChsLive.createChsLive(
+        &fbb, available: live.available, checkedAtOffset: checkedAt
+      )
+    }
     let disclaimers = str(s.disclaimers)
     let aliases =
       s.aliases.isEmpty ? Offset() : sharedStrings(unique(s.aliases.map { $0.lowercased() }))
@@ -787,6 +813,10 @@ private struct DatabaseWriter {
     case nil: break
     }
     Slackwater_Station.add(chartDatum: chartDatum, &fbb)
+    Slackwater_Station.add(stillwellGauge: stillwellGauge, &fbb)
+    Slackwater_Station.add(chsStationCode: chsStationCode, &fbb)
+    Slackwater_Station.add(legacyId: legacyId, &fbb)
+    Slackwater_Station.add(chsLive: chsLive, &fbb)
     Slackwater_Station.add(offsets: offsets, &fbb)
     Slackwater_Station.add(current: current, &fbb)
     Slackwater_Station.add(epoch: epoch, &fbb)
