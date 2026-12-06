@@ -1,0 +1,84 @@
+{
+  "name": "Gävle Hamn",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 60.6967,
+  "longitude": 17.2314,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "35236",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35236.json",
+    "stillwell": {
+      "series": "smhi/35236",
+      "same_as": [
+        "cmems/GavleHamn",
+        "gesla/gavle_hamn-35236-swe-smhi"
+      ],
+      "chart_datum": null,
+      "version": "8acb7a6f911e93a0",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 8052,
+      "years": 1,
+      "inputs": "363969bff99abb39",
+      "held_out": {
+        "year": 2025,
+        "hours": 8062,
+        "rms_m": 0.039209957313825365,
+        "variance_explained": 0.013515217005225177,
+        "ratio": 0.9152715714445637
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.124,
+    "MHHW": 0.117,
+    "MHW": 0.113,
+    "MSL": 0.104,
+    "MTL": 0.104,
+    "MLW": 0.095,
+    "MLLW": 0.092,
+    "LAT": 0.086,
+    "MHWS": 0.116,
+    "MLWS": 0.092
+  },
+  "datums_source": "harmonic",
+  "datum_frame": "gauge",
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "S1",
+      "amplitude": 0.006,
+      "phase": 353.12
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.002,
+      "phase": 9.39
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.007,
+      "phase": 29.07
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.005,
+      "phase": 41.77
+    }
+  ],
+  "epoch": {
+    "start": "2023-01-01",
+    "end": "2024-12-31"
+  }
+}

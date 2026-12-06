@@ -1,11 +1,34 @@
 sources:
+  - smhi/2056
   - ticon/ratan-2056-swe-smhi
   - ticon/ratan-rat-swe-cmems
 redirect_from:
+  - /tides/se/ratan-smhi-2056/
   - /tides/se/ratan-vaesterbotten/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/2056:
+      position: [63.9861, 20.895]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.225) < MHW (0.227)
+          - MLWS (0.106) > MLW (0.059)
+          - MHWS (0.116) < MHW (0.227)
+          - Stillwell names no chart datum for its station
+          - "Seasonal curve peak (0.145m) exceeds the principal tide M2+S2+K1+O1 (0.021m): the yearly swing exceeds the daily one"
     ticon/ratan-2056-swe-smhi:
       position: [63.9861, 20.895]
       coastline: unverifiable

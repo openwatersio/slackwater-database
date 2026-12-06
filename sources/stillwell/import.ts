@@ -37,9 +37,9 @@ export interface ImportContext {
 
 export interface Outcome {
   id: string;
-  /** `saved`: a record to write. `held`: a fit with constants that waits.
-   *  `unfitted`: Stillwell's row gives a reason and no constants. */
-  status: "saved" | "held" | "unfitted";
+  /** `saved`: a record to write. `unfitted`: Stillwell's row gives a reason
+   *  and no constants. */
+  status: "saved" | "unfitted";
   reason?: string;
   record?: StationData;
 }
@@ -49,10 +49,9 @@ const key = (row: { id: string; version: string | null }) =>
 
 /**
  * What to do with each of a source's fit rows. Every fit with constants
- * becomes a record, whatever other records this database holds of the gauge:
- * which record of a gauge ships is the quality evaluation's to decide. A fit
- * waits only when its record can't say what the station asks of it, a chart
- * datum or a credit.
+ * becomes a record, as Stillwell gives it: whether a record is fit to
+ * publish, and which record of a gauge ships, is the quality evaluation's to
+ * decide.
  * Throws on anything the files shouldn't hold, so a bad row stops the
  * import, not one station.
  */
@@ -142,26 +141,12 @@ export function planImport(
         `${fit.id}: its chart datum, ${station.chart_datum}, isn't among its datums`,
       );
 
-    // `normalize` gives a record without a chart datum this database's own
-    // choice, and the choice is Stillwell's, so the fit waits for it.
-    if (station.chart_datum === null) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: "Stillwell gives its station no chart datum",
-      });
-      continue;
-    }
     // One credit line per source is all a record carries, so a station that
-    // asks for another waits for a credit of its own.
-    if (station.attribution !== profile.attribution) {
-      outcomes.push({
-        id: fit.id,
-        status: "held",
-        reason: `its credit, ${station.attribution}, isn't the one SOURCES gives ${source}`,
-      });
-      continue;
-    }
+    // asks for another is a decision about the source's credit.
+    if (station.attribution !== profile.attribution)
+      throw new Error(
+        `${fit.id}: its credit, ${station.attribution}, isn't the one SOURCES gives ${source}`,
+      );
     outcomes.push({ id: fit.id, status: "saved", record });
   }
   return outcomes;
@@ -219,6 +204,6 @@ if (import.meta.main) {
   const count = (status: Outcome["status"]) =>
     outcomes.filter((o) => o.status === status).length;
   console.error(
-    `${source}: ${count("saved")} saved, ${count("held")} held, ${count("unfitted")} unfitted`,
+    `${source}: ${count("saved")} saved, ${count("unfitted")} unfitted`,
   );
 }

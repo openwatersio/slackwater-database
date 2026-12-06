@@ -238,6 +238,26 @@ export function checkDatumOrdering(
   return { fatal, warnings };
 }
 
+/** A fit read from Stillwell (sources/stillwell), with what its record keeps
+ *  of the station there. */
+const stillwellFit = (
+  station: Station,
+): { chart_datum: string | null } | undefined =>
+  (station.source as { stillwell?: { chart_datum: string | null } }).stillwell;
+
+/**
+ * Reject a fit read from Stillwell whose station has no chart datum there.
+ * Every record carries a chart datum, so such a record holds this database's
+ * own for the country, and which datum a gauge's heights are published on is
+ * Stillwell's to name.
+ */
+export function checkChartDatum(station: Station): string | null {
+  const fit = stillwellFit(station);
+  if (fit && fit.chart_datum === null)
+    return "Stillwell names no chart datum for its station";
+  return null;
+}
+
 /** Check tidal range gate. Returns issue string or null. */
 export function checkTidalRange(
   station: Station,
@@ -390,6 +410,7 @@ function checkGates(
   const datum = checkDatumOrdering(station, stationMap);
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
+  fail("chart_datum", checkChartDatum(station));
   fail("range", checkTidalRange(station, stationMap));
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
@@ -634,9 +655,8 @@ export function scoreSource(station: Station): number {
   // agencies: TICON's record of the gauge is an analysis of GESLA's copy of
   // that series. The score's other factors, the length and age of the
   // record, then decide between the two.
-  const fit = (station.source as { stillwell?: unknown }).stillwell;
   const priority =
-    isAuthoritative(station) || fit
+    isAuthoritative(station) || stillwellFit(station)
       ? 0
       : station.id.startsWith("ticon/")
         ? getSourcePriority(station.source.id)

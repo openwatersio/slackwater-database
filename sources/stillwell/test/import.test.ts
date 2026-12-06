@@ -71,28 +71,28 @@ describe("planImport", () => {
     );
   });
 
-  test("holds a fit whose station asks for a credit the source's doesn't give", () => {
+  test("refuses a station that asks for a credit the source's doesn't give", () => {
     const stations = files.stations.map((s) =>
       s.id === "smhi/2104" ? { ...s, attribution: "SMHI; Port of Varberg" } : s,
     );
-    const outcomes = planImport("smhi", { ...files, stations }, context);
-    expect(outcomes[2]).toMatchObject({
-      status: "held",
-      reason:
-        "its credit, SMHI; Port of Varberg, isn't the one SOURCES gives smhi",
-    });
+    expect(() => planImport("smhi", { ...files, stations }, context)).toThrow(
+      "smhi/2104: its credit, SMHI; Port of Varberg, isn't the one SOURCES gives smhi",
+    );
   });
 
-  test("holds a fit whose station has no chart datum in Stillwell", () => {
+  test("writes a fit whose station has no chart datum in Stillwell, and says so", () => {
     const stations = files.stations.map((s) =>
       s.id === "smhi/2104" ? { ...s, chart_datum: null } : s,
     );
     const outcomes = planImport("smhi", { ...files, stations }, context);
-    expect(outcomes[2]).toMatchObject({
-      status: "held",
-      reason: "Stillwell gives its station no chart datum",
+    expect(outcomes[2]!.status).toBe("saved");
+    const record = outcomes[2]!.record!;
+    expect((record.source as { stillwell?: object }).stillwell).toMatchObject({
+      chart_datum: null,
     });
-    expect(outcomes[2]!.record).toBeUndefined();
+    // Every record carries one, so this is the database's own for Sweden.
+    expect(record.chart_datum).toBe(outcomes[1]!.record!.chart_datum);
+    expect(validate({ id: "smhi/2104", ...record })).toBe(true);
   });
 
   test("takes the chart datum Stillwell chose, not this database's for the country", () => {

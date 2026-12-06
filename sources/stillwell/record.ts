@@ -71,6 +71,9 @@ export interface StillwellProvenance {
   series: string;
   /** The series Stillwell links to the same gauge. */
   same_as: string[];
+  /** The chart datum Stillwell names for the station, null where it names
+   *  none. */
+  chart_datum: string | null;
   /** Stillwell's digest of the fit's window and kept constants. */
   version: string;
   /** When Stillwell ran the fit. */
@@ -262,6 +265,7 @@ export function buildRecord(input: RecordInputs): PartialStationData {
   const provenance: StillwellProvenance = {
     series: station.id,
     same_as: [...(station.same_as ?? [])].sort(),
+    chart_datum: station.chart_datum,
     version: fit.version,
     fitted: fit.fitted.toISOString(),
     engine: fit.engine,
@@ -297,7 +301,8 @@ export function buildRecord(input: RecordInputs): PartialStationData {
     harmonic_constituents: input.constituents,
     ...datums,
     // Which datum is the chart datum is Stillwell's choice. A station
-    // without one gets none here, and the importer holds its fit.
+    // without one gets `normalize`'s for its country, since every record
+    // has one, and the quality evaluation rejects it on the provenance.
     ...(station.chart_datum === null
       ? {}
       : { chart_datum: station.chart_datum }),

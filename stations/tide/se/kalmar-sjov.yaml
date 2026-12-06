@@ -1,5 +1,8 @@
 sources:
   - ticon/kalmar_sjov-35105-swe-smhi
+  - smhi/35105
+redirect_from:
+  - /tides/se/kalmar-2/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
@@ -22,3 +25,25 @@ computed:
           - MLWS (0.167) > MLW (0.136)
           - MHWS (0.189) < MHW (0.24)
           - "Seasonal curve peak (0.103m) exceeds the principal tide M2+S2+K1+O1 (0.030m): the yearly swing exceeds the daily one"
+    smhi/35105:
+      position: [56.6589, 16.3782]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 0.859
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.03
+        issues:
+          - MHHW (0.253) < MHW (0.254)
+          - MLWS (0.182) > MLW (0.15)
+          - MHWS (0.203) < MHW (0.254)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 1.50cm < 2cm threshold
+          - "Seasonal curve peak (0.098m) exceeds the principal tide M2+S2+K1+O1 (0.029m): the yearly swing exceeds the daily one"

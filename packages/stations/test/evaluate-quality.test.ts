@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
+  checkChartDatum,
   checkConstituents,
   checkDatumOrdering,
   checkTidalRange,
@@ -175,6 +176,25 @@ describe("checkTidalRange", () => {
     s.datums = { MHW: 0.141, MLW: 0.122 };
     expect(checkTidalRange(s, new Map())).toContain("Tidal range");
   });
+});
+
+test("a fit whose station has no chart datum in Stillwell is rejected", () => {
+  const fit = (chart_datum: string | null) =>
+    ({
+      id: "smhi/1",
+      source: { id: "1", name: "SMHI", stillwell: { chart_datum } },
+    }) as unknown as Parameters<typeof checkChartDatum>[0];
+  expect(checkChartDatum(fit(null))).toBe(
+    "Stillwell names no chart datum for its station",
+  );
+  expect(checkChartDatum(fit("MSL"))).toBeNull();
+  // A record that isn't a fit keeps the chart datum of its country.
+  expect(
+    checkChartDatum({
+      id: "noaa/1",
+      source: { id: "1", name: "NOAA" },
+    } as unknown as Parameters<typeof checkChartDatum>[0]),
+  ).toBeNull();
 });
 
 test("fits use a fixed source rank regardless of station ID spelling", () => {

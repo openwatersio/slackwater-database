@@ -47,6 +47,7 @@ These checks are pass or fail. A record that fails any of them is rejected and g
 | Position               | it sits at the (0°, 0°) placeholder                                                                   | Engineering choice       |
 | Clock error            | its source's times are off by a measured amount                                                       | Measured on this data    |
 | Datum consistency      | its datums contradict their definitions                                                               | NOAA and IHO definitions |
+| Chart datum            | it is a fit read from Stillwell whose station has no chart datum there                                | Editorial choice         |
 | Tidal range            | its mean range is under 2 cm, modeled for TICON records with observed datums and others that store it | Engineering choice       |
 | Superseded relay       | it relays a gauge whose operator publishes its own constants                                          | Editorial choice         |
 | Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1                                                | Equilibrium tide         |
@@ -95,6 +96,12 @@ NOAA’s published mean datums receive the observed-mean bound allowance even wh
 - National low-water chart datums (Japan's NLLW, Korea's ALLW, Canada's LLWLT, China's TLT) above MLW, or more than 0.5 m below LAT. The ISLW-family datums, MSL minus the sum of the M2, S2, K1 and O1 amplitudes, fall below LAT at about 3% of stations by construction, because the four constituents never all peak together. The 0.5 m allowance is an engineering choice that tolerates this while still flagging an implausible datum.
 
 **Limitations.** A subordinate station is judged on its reference station's datums, so one bad reference rejects all of its subordinates. A record with no datums, or missing one side of a comparison, passes that comparison. The check finds datums that contradict one another, not a whole set shifted by a constant.
+
+### Chart datum
+
+**What it catches.** A [fit read from Stillwell](../sources/stillwell/README.md) whose station has no chart datum there. Which datum a gauge's heights are published on is Stillwell's to name. Every record carries a chart datum, so such a record holds this database's own for its country ([docs/datums.md](datums.md)), which nobody chose for the gauge.
+
+**Limitations.** The check reads what the record keeps of Stillwell's station, so a chart datum Stillwell names later reaches the record only when its fit is imported again.
 
 ### Tidal range
 
@@ -297,12 +304,14 @@ The evaluation is [packages/stations/evaluate-quality.ts](../packages/stations/e
 npm run report:quality -w packages/stations
 ```
 
+`npm run report:stillwell -w packages/stations` prints the records read from Stillwell that the evaluation rejects, grouped by `reason`.
+
 ### Stored result
 
 | Field               | Meaning                                                                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `accepted`          | Whether the record is published.                                                                                                               |
-| `reason`            | `coordinates`, `timing`, `datum`, `range`, `superseded`, `constituents`, `seasonal`, or `duplicate`. Absent when accepted.                     |
+| `reason`            | `coordinates`, `timing`, `datum`, `chart_datum`, `range`, `superseded`, `constituents`, `seasonal`, or `duplicate`. Absent when accepted.      |
 | `redundant`         | For a duplicate, or a relay superseded by its operator's record, the id of the record published for its gauge.                                 |
 | `seasonal_dominant` | `true` for the seasonal label.                                                                                                                 |
 | `score`             | The composite score. 0 for a record rejected by a check; a duplicate keeps the score it was compared on.                                       |
@@ -312,7 +321,7 @@ npm run report:quality -w packages/stations
 ### Order of operations
 
 1. `loadAllStations` reads every JSON file under `data/`, sorting directories and file names, so records are processed in record-id order.
-2. `checkGates` runs `checkCoordinates`, `checkTiming`, `checkDatumOrdering`, `checkTidalRange`, `checkConstituents` and `checkSeasonalContamination` on every record. `checkSuperseded` then runs on each relay, using those results for the operator's record, and takes its place after the range check. The first failure sets `reason`, and every failure's message goes into `issues`. Then `checkSeasonalDominance` and five factors are computed.
+2. `checkGates` runs `checkCoordinates`, `checkTiming`, `checkDatumOrdering`, `checkChartDatum`, `checkTidalRange`, `checkConstituents` and `checkSeasonalContamination` on every record. `checkSuperseded` then runs on each relay, using those results for the operator's record, and takes its place after the range check. The first failure sets `reason`, and every failure's message goes into `issues`. Then `checkSeasonalDominance` and five factors are computed.
 3. `scoreCoverage` runs once every record has been checked, against the records that passed.
 4. `computeCompositeScore` sets the score of each record that passed the checks.
 5. `countSubordinates` counts each reference's accepted subordinates. The count is not updated as duplicates are rejected.

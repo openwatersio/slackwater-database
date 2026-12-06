@@ -1,0 +1,125 @@
+{
+  "name": "Holmsund",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 63.7027,
+  "longitude": 20.347,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "35124",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35124.json",
+    "stillwell": {
+      "series": "smhi/35124",
+      "same_as": [
+        "cmems/Holmsund",
+        "gesla/holmsund-hol-swe-cmems",
+        "gesla/holmsund_sjov-35124-swe-smhi"
+      ],
+      "chart_datum": null,
+      "version": "2aba6f57463effec",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 133630,
+      "years": 15,
+      "inputs": "156e40001f9fbec3",
+      "held_out": {
+        "year": 2025,
+        "hours": 8293,
+        "rms_m": 0.03319987885673981,
+        "variance_explained": 0.01731886730321497,
+        "ratio": 0.9836131823342233
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.218,
+    "LAT": -0.049,
+    "MHWS": 0.099,
+    "MLWS": 0.09,
+    "MHHW": 0.208,
+    "MHW": 0.218,
+    "MSL": 0.094,
+    "MTL": 0.151,
+    "MLW": 0.085,
+    "MLLW": 0.075
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.008,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 72,
+    "observed_hours": 52586,
+    "inferred_hours": 22
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.094,
+      "phase": 245.46
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.053,
+      "phase": 242.2
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.002,
+      "phase": 49.94
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 306.65
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.003,
+      "phase": 51.68
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 279.2
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.003,
+      "phase": 345.18
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 0.41
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 48.33
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 0.02
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-05-01",
+    "end": "2025-04-30"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2024-12-31"
+  }
+}

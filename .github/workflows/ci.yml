@@ -74,6 +74,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run report:chs-fit-age -w packages/stations
 
+      - name: Report the Stillwell records the quality evaluation rejects
+        if: ${{ !cancelled() }}
+        run: npm run -s report:stillwell -w packages/stations >> "$GITHUB_STEP_SUMMARY"
+
       - name: Pack npm module
         run: npm pack --ignore-scripts -w packages/database
 
