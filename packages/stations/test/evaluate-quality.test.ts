@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
+  checkChartDatum,
   checkConstituents,
   checkDatumOrdering,
   checkTidalRange,
@@ -147,6 +148,19 @@ describe("checkTidalRange", () => {
     expect(checkTidalRange(s, new Map())).toBeNull();
   });
 
+  test("judges any record that stores a modeled range with observed datums on it", () => {
+    const s = station(BASE);
+    s.id = "smhi/2056";
+    s.datums_source = "observed";
+    s.datums = { MHW: 0.3, MLW: 0.1 };
+    s.harmonic_mean_range = 0.013;
+    expect(checkTidalRange(s, new Map())).toBe(
+      "Modeled tidal range 1.30cm < 2cm threshold",
+    );
+    s.datums_source = "harmonic";
+    expect(checkTidalRange(s, new Map())).toBeNull();
+  });
+
   test.each([
     [0.142, 0.122],
     [0.036, 0.016],
@@ -164,7 +178,27 @@ describe("checkTidalRange", () => {
   });
 });
 
-test("DMI prediction fits use a fixed source rank regardless of station ID spelling", () => {
+test("a fit whose station has no chart datum in Stillwell is rejected", () => {
+  const fit = (chart_datum: string | null) =>
+    ({
+      id: "smhi/1",
+      source: { id: "1", name: "SMHI", stillwell: { chart_datum } },
+    }) as unknown as Parameters<typeof checkChartDatum>[0];
+  expect(checkChartDatum(fit(null))).toBe(
+    "Stillwell names no chart datum for its station",
+  );
+  expect(checkChartDatum(fit("MSL"))).toBeNull();
+  expect(checkChartDatum(fit(undefined as unknown as null))).not.toBeNull();
+  // A record that isn't a fit keeps the chart datum of its country.
+  expect(
+    checkChartDatum({
+      id: "noaa/1",
+      source: { id: "1", name: "NOAA" },
+    } as unknown as Parameters<typeof checkChartDatum>[0]),
+  ).toBeNull();
+});
+
+test("fits use a fixed source rank regardless of station ID spelling", () => {
   for (const id of ["25149", "future-dmi"])
     expect(
       scoreSource({
@@ -172,6 +206,13 @@ test("DMI prediction fits use a fixed source rank regardless of station ID spell
         source: { id, name: "Danish Meteorological Institute" },
       } as Station),
     ).toBe(0.495);
+  // `wsv` is a TICON provider suffix with a rank of its own.
+  expect(
+    scoreSource({
+      id: "dmi/gauge-wsv",
+      source: { id: "gauge-wsv", name: "Danish Meteorological Institute" },
+    } as Station),
+  ).toBe(0.495);
 });
 
 describe("exceeds", () => {
@@ -417,7 +458,10 @@ test("a superseded research-quality sibling keeps a conflicting fast-delivery re
     ...station({ ...BASE, M2: 0.8 }, "ticon/minamitorishima-049-jpn-uhslc_fd"),
     source: { id: "minamitorishima-049-jpn-uhslc_fd", name: "TICON-4" },
   } as Station;
-  const direct = station(BASE, "jma/MC");
+  const direct = {
+    ...station(BASE, "jma/MC"),
+    source: { id: "MC", name: "Japan Meteorological Agency" },
+  } as Station;
   const results = new Map([
     [
       rq.id,
@@ -445,6 +489,106 @@ test("a superseded research-quality sibling keeps a conflicting fast-delivery re
     redundant: direct.id,
   });
   expect(results.get(direct.id)!.accepted).toBe(true);
+});
+
+test("a fit is ranked by score against the relays Stillwell links to its gauge", () => {
+  const SMHI = "Swedish Meteorological and Hydrological Institute";
+  const at = (latitude: number, s: Station) =>
+    ({ ...s, latitude, longitude: 12.84 }) as Station;
+  const relay = at(56.6488, {
+    ...station(BASE, "ticon/halmstad_sjov-35115-swe-smhi"),
+    source: { id: "halmstad_sjov-35115-swe-smhi", name: "TICON-4" },
+  } as Station);
+  // Another provider's relay of the gauge, under a gauge code of its own.
+  const copy = at(56.6488, {
+    ...station(BASE, "ticon/halmstad-hal-swe-cmems"),
+    source: { id: "halmstad-hal-swe-cmems", name: "TICON-4" },
+  } as Station);
+  // Placed 15 km off: the link is Stillwell's, whatever the positions say.
+  const linked = (same_as: string[]) =>
+    at(56.79, {
+      ...station(BASE, "smhi/35115"),
+      source: { id: "35115", name: SMHI, stillwell: { same_as } },
+    } as unknown as Station);
+  const rank = (fit: Station, scores: Record<string, number>) => {
+    const all = [relay, copy, fit];
+    const results = new Map(
+      all.map((s) => [
+        s.id,
+        { id: s.id, accepted: true, score: scores[s.id]!, issues: [] },
+      ]),
+    );
+    deduplicateByGauge(
+      all.map((s) => s.id),
+      new Map(all.map((s) => [s.id, s])),
+      results as any,
+      new Map(),
+    );
+    return results;
+  };
+  const fit = linked(["gesla/halmstad_sjov-35115-swe-smhi", "uhslc/1"]);
+  const won = rank(fit, { [fit.id]: 82, [relay.id]: 70, [copy.id]: 60 });
+  expect(won.get(relay.id)).toMatchObject({
+    accepted: false,
+    reason: "duplicate",
+    redundant: fit.id,
+  });
+  expect(won.get(copy.id)!.accepted).toBe(true);
+  // A short or century-old fit scores below the relay and loses to it.
+  const lost = rank(fit, { [fit.id]: 60, [relay.id]: 79, [copy.id]: 50 });
+  expect(lost.get(fit.id)).toMatchObject({
+    accepted: false,
+    reason: "duplicate",
+    redundant: relay.id,
+  });
+  expect(scoreSource(fit)).toBe(1);
+  // Linked to both relays, the fit makes one gauge of the three records.
+  const both = linked([
+    "gesla/halmstad-hal-swe-cmems",
+    "gesla/halmstad_sjov-35115-swe-smhi",
+  ]);
+  const one = rank(both, { [both.id]: 82, [relay.id]: 70, [copy.id]: 60 });
+  expect([...one.values()].filter((r) => r.accepted).map((r) => r.id)).toEqual([
+    both.id,
+  ]);
+  // Relays superseded by different operators stay two gauges.
+  const apart = new Map<string, any>([
+    [both.id, { id: both.id, accepted: true, score: 82, issues: [] }],
+    ...[relay, copy].map((s, i): [string, any] => [
+      s.id,
+      {
+        id: s.id,
+        accepted: false,
+        reason: "superseded",
+        redundant: `noaa/${i}`,
+        score: 0,
+        issues: [],
+      },
+    ]),
+  ]);
+  expect(() =>
+    deduplicateByGauge(
+      [relay.id, copy.id, both.id],
+      new Map(
+        [
+          relay,
+          copy,
+          both,
+          station(BASE, "noaa/0"),
+          station(BASE, "noaa/1"),
+        ].map((s) => [s.id, s]),
+      ),
+      apart,
+      new Map(),
+    ),
+  ).not.toThrow();
+  // Without a link the fit joins no relay.
+  const alone = rank(linked([]), {
+    [fit.id]: 82,
+    [relay.id]: 70,
+    [copy.id]: 60,
+  });
+  expect([...alone.values()].every((r) => r.accepted)).toBe(true);
 });
 
 test("a relay with its own UHSLC metadata does not inherit a sibling operator", () => {

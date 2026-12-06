@@ -1,11 +1,34 @@
 sources:
+  - smhi/2055
   - ticon/furuogrund-2055-swe-smhi
   - ticon/furuogrund-fur-swe-cmems
 redirect_from:
+  - /tides/se/furuogrund-byske-vasterbotten/
   - /tides/se/furuogrund-vaesterbotten/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/2055:
+      position: [64.9156, 21.2307]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 1
+        issues:
+          - MHHW (0.233) < MHW (0.236)
+          - MLWS (0.1) > MLW (0.047)
+          - MHWS (0.108) < MHW (0.236)
+          - Stillwell names no chart datum for its station
+          - "Seasonal curve peak (0.148m) exceeds the principal tide M2+S2+K1+O1 (0.019m): the yearly swing exceeds the daily one"
     ticon/furuogrund-2055-swe-smhi:
       position: [64.9158, 21.2306]
       coastline: unverifiable

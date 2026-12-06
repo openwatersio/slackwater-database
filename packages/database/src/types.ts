@@ -129,7 +129,8 @@ export interface StationData {
   // Astronomical bounds can be synthesized even when the means are observed.
   datums_source?: "observed" | "harmonic";
 
-  // Modeled MHW minus MLW in metres for TICON records with observed datums.
+  // Modeled MHW minus MLW in metres for TICON records and Stillwell fits with
+  // observed datums.
   // Source JSON metadata used at build time by the quality gate.
   harmonic_mean_range?: number;
 

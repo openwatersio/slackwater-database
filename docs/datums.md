@@ -122,9 +122,11 @@ TICON estimates that family's gauge offset only from complete prepared months co
 Reconstruction cannot correct an undetected gauge datum shift or a bad
 harmonic model, and stored millimetres are rounding precision, not accuracy.
 
-TICON source JSON also stores `harmonic_mean_range` for records with observed means. The [tidal range gate](quality-evaluation.md#tidal-range) uses this modeled range for prediction eligibility. The database continues to expose the observed MHW and MLW.
+TICON source JSON, and that of a fit read from Stillwell, also stores `harmonic_mean_range` for records with observed means. The [tidal range gate](quality-evaluation.md#tidal-range) uses this modeled range for prediction eligibility. The database continues to expose the observed MHW and MLW.
 
 ## Chart datum by country
+
+Stillwell applies the same mapping to its stations, and a record read from it carries the chart datum Stillwell names ([sources/stillwell](../sources/stillwell/README.md)). Where Stillwell names none, the record carries this mapping's datum for its country and the quality evaluation rejects it.
 
 The per-country mapping follows the IHO Resolution (adopt **Lowest Astronomical
 Tide (LAT)**, _or a datum as closely equivalent as is practical_, as chart

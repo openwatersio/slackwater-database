@@ -1,0 +1,145 @@
+{
+  "name": "Västervik Lucernahamnen",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 57.7483,
+  "longitude": 16.6753,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "35151",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35151.json",
+    "stillwell": {
+      "series": "smhi/35151",
+      "same_as": [
+        "cmems/Vastervik",
+        "gesla/vastervik-vas-swe-cmems",
+        "gesla/vastervik_sjov-35151-swe-smhi"
+      ],
+      "chart_datum": "MSL",
+      "version": "d064851ca88bc00e",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 128038,
+      "years": 15,
+      "inputs": "a6733b1031d0caf9",
+      "held_out": {
+        "year": 2025,
+        "hours": 8614,
+        "rms_m": 0.027506010286562247,
+        "variance_explained": 0.18734978957309378,
+        "ratio": 0.9961082839468066
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.273,
+    "LAT": 0.022,
+    "MHWS": 0.161,
+    "MLWS": 0.143,
+    "MHHW": 0.213,
+    "MHW": 0.221,
+    "MSL": 0.152,
+    "MTL": 0.175,
+    "MLW": 0.129,
+    "MLLW": 0.12
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.021,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 60,
+    "observed_hours": 43805,
+    "inferred_hours": 43
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.077,
+      "phase": 234.78
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.045,
+      "phase": 233.83
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.006,
+      "phase": 86.13
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.004,
+      "phase": 51.06
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 348.71
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.009,
+      "phase": 77.3
+    },
+    {
+      "name": "mu2",
+      "amplitude": 0.001,
+      "phase": 21.77
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.003,
+      "phase": 119.38
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.006,
+      "phase": 124.78
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.001,
+      "phase": 217.9
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 117.37
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.001,
+      "phase": 3.4
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 108.69
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.001,
+      "phase": 188.85
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-04-01",
+    "end": "2024-03-31"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2024-12-31"
+  }
+}

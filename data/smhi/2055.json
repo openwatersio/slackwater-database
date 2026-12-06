@@ -1,0 +1,110 @@
+{
+  "name": "Furuögrund",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 64.9156,
+  "longitude": 21.2307,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "2055",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/2055.json",
+    "stillwell": {
+      "series": "smhi/2055",
+      "same_as": [
+        "cmems/Furuogrund",
+        "gesla/furuogrund-2055-swe-smhi",
+        "gesla/furuogrund-fur-swe-cmems"
+      ],
+      "chart_datum": null,
+      "version": "9c944613b37aa887",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 166369,
+      "years": 19,
+      "inputs": "3adc16f3db5913db",
+      "held_out": {
+        "year": 2025,
+        "hours": 8690,
+        "rms_m": 0.0450092520516601,
+        "variance_explained": 0.0669563325346424,
+        "ratio": 0.722724947206917
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.257,
+    "LAT": -0.061,
+    "MHWS": 0.108,
+    "MLWS": 0.1,
+    "MHHW": 0.233,
+    "MHW": 0.236,
+    "MSL": 0.104,
+    "MTL": 0.141,
+    "MLW": 0.047,
+    "MLLW": 0.044
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.022,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 132,
+    "observed_hours": 96420,
+    "inferred_hours": 12
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.114,
+      "phase": 240.9
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.05,
+      "phase": 224.65
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.006,
+      "phase": 273.42
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.002,
+      "phase": 144.67
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.01,
+      "phase": 300.83
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.002,
+      "phase": 35.11
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.001,
+      "phase": 35.25
+    }
+  ],
+  "datum_epoch": {
+    "start": "2010-07-01",
+    "end": "2021-06-30"
+  },
+  "epoch": {
+    "start": "2006-01-01",
+    "end": "2024-12-31"
+  }
+}

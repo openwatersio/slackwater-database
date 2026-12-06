@@ -2,10 +2,12 @@
  * Which tide routes publish the same physical gauge, and so should become one
  * station with one URL.
  *
- * Four kinds of evidence join routes. A TICON relay that declares its
+ * These kinds of evidence join routes. A TICON relay that declares its
  * originator (see sources/ticon/provenance.ts) joins the originator's route
  * when the two sit within MAX_PROVENANCE_KM and their M2 does not contradict
  * it; an unambiguous declaration skips the M2 check within MAX_GAUGE_CODE_KM.
+ * A fit read from Stillwell joins the TICON relays Stillwell links to its
+ * gauge, with no test of this repository's own.
  * A relay quality marks as superseded by its operator's record passed the same
  * tests, so its link counts as provenance. A CMEMS record joins the one
  * station of its name within MAX_COPY_KM whose M2, amplitude and phase,
@@ -35,6 +37,7 @@ import {
   gaugeKey,
   isAuthoritative,
   m2Contradicts,
+  linkedRelays,
   MAX_PROVENANCE_KM,
 } from "./filtering.ts";
 import { toSlug } from "./routes.ts";
@@ -327,6 +330,11 @@ export function planMerges(
       refused.push({ id: station.id, target, reason: "M2 amplitudes differ" });
     else join(station.id, target, "provenance");
   }
+
+  // A fit read from Stillwell joins the relays Stillwell links to its gauge.
+  for (const station of stations)
+    for (const relay of linkedRelays(station))
+      if (byId.has(relay)) join(relay, station.id, "provenance");
 
   // A declared originator outranks an inferred duplicate: UHSLC 259B names
   // Ferry Reach even though quality pairs it with St George's 0.75 km away.

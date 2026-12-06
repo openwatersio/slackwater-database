@@ -1,0 +1,71 @@
+sources:
+  - smhi/35118
+  - ticon/oxelosund_vinterklasen_sjov-35118-swe-smhi
+  - ticon/oxelosundvinterklasen-oxe-swe-cmems
+redirect_from:
+  - /tides/se/oxelosund-vinterklasen-sjov/
+  - /tides/se/oxelosund-vinterklasen/
+# Written by `npm run stations`. Do not edit.
+computed:
+  sources:
+    smhi/35118:
+      position: [58.6617, 17.1248]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 82
+        factors:
+          epoch: 0.859
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MHHW (0.194) < MHW (0.198)
+          - MLWS (0.126) > MLW (0.113)
+          - MHWS (0.15) < MHW (0.198)
+          - "Seasonal curve peak (0.102m) exceeds the principal tide M2+S2+K1+O1 (0.026m): the yearly swing exceeds the daily one"
+    ticon/oxelosund_vinterklasen_sjov-35118-swe-smhi:
+      position: [58.6617, 17.1247]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/35118
+        seasonal_dominant: true
+        score: 81
+        factors:
+          epoch: 0.869
+          recency: 0.99
+          source: 0.919
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MHHW (0.181) < MHW (0.187)
+          - MLWS (0.112) > MLW (0.103)
+          - MHWS (0.136) < MHW (0.187)
+          - "Seasonal curve peak (0.100m) exceeds the principal tide M2+S2+K1+O1 (0.026m): the yearly swing exceeds the daily one"
+    ticon/oxelosundvinterklasen-oxe-swe-cmems:
+      position: [58.661701, 17.1248]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/35118
+        seasonal_dominant: true
+        score: 52
+        factors:
+          epoch: 0.322
+          recency: 0.99
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MHHW (0.19) < MHW (0.198)
+          - MLWS (0.126) > MLW (0.112)
+          - MHWS (0.15) < MHW (0.198)
+          - "Seasonal curve peak (0.115m) exceeds the principal tide M2+S2+K1+O1 (0.026m): the yearly swing exceeds the daily one"

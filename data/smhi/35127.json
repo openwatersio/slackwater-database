@@ -1,0 +1,130 @@
+{
+  "name": "Ljusne Lotsstation",
+  "country_code": "SE",
+  "country": "Sweden",
+  "continent": "Europe",
+  "latitude": 61.2069,
+  "longitude": 17.1456,
+  "timezone": "Europe/Stockholm",
+  "source": {
+    "name": "Swedish Meteorological and Hydrological Institute",
+    "id": "35127",
+    "published_harmonics": false,
+    "url": "https://opendata-download-ocobs.smhi.se/api/version/latest/parameter/6/station/35127.json",
+    "stillwell": {
+      "series": "smhi/35127",
+      "same_as": [
+        "cmems/LjusneLotsstation",
+        "gesla/ljusne_sjov-35127-swe-smhi",
+        "gesla/ljusnelotsstation-lju-swe-cmems"
+      ],
+      "chart_datum": "MSL",
+      "version": "3ce49d84b92703b3",
+      "fitted": "2026-12-01T17:30:06.987Z",
+      "engine": "@slackwater/engine@1.0.0-beta.17",
+      "node_corrections": "schureman",
+      "hours": 87515,
+      "years": 9,
+      "inputs": "1ea1523212b0384b",
+      "held_out": {
+        "year": 2025,
+        "hours": 8459,
+        "rms_m": 0.03585004143070448,
+        "variance_explained": 0.06826486705896873,
+        "ratio": 0.9980215921953148
+      }
+    }
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datums": {
+    "HAT": 0.237,
+    "LAT": -0.024,
+    "MHWS": 0.136,
+    "MLWS": 0.114,
+    "MHHW": 0.198,
+    "MHW": 0.201,
+    "MSL": 0.125,
+    "MTL": 0.142,
+    "MLW": 0.083,
+    "MLLW": 0.08
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 0.019,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 36,
+    "observed_hours": 26268,
+    "inferred_hours": 36
+  },
+  "chart_datum": "MSL",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "Sa",
+      "amplitude": 0.08,
+      "phase": 236.23
+    },
+    {
+      "name": "Ssa",
+      "amplitude": 0.054,
+      "phase": 251.63
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.006,
+      "phase": 67.97
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.002,
+      "phase": 57.85
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.004,
+      "phase": 326.85
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.006,
+      "phase": 80.16
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.001,
+      "phase": 349.88
+    },
+    {
+      "name": "nu2",
+      "amplitude": 0.001,
+      "phase": 47.43
+    },
+    {
+      "name": "M2",
+      "amplitude": 0.008,
+      "phase": 26.98
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.003,
+      "phase": 39.56
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.001,
+      "phase": 36.18
+    }
+  ],
+  "datum_epoch": {
+    "start": "2019-03-01",
+    "end": "2022-02-28"
+  },
+  "epoch": {
+    "start": "2009-01-01",
+    "end": "2024-12-31"
+  }
+}

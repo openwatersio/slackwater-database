@@ -17,6 +17,7 @@ Tide stations:
 - [**JMA**](sources/jma/README.md): Japan Meteorological Agency. Published harmonic constants for 70 Japanese gauges.
 - [**JHOD**](sources/jhod/README.md): Japan Coast Guard, Hydrographic and Oceanographic Department. Published harmonic constants for 20 Japanese gauges.
 - [**DMI**](sources/dmi/README.md): the Danish Meteorological Institute. Harmonics fitted from its astronomical predictions for Denmark, Greenland and the Faroe Islands.
+- [**SMHI**](sources/stillwell/README.md): the Swedish Meteorological and Hydrological Institute. Harmonics fitted by [Stillwell](https://stillwell.openwaters.io) from SMHI's observed sea levels at Swedish gauges.
 - [**CHS**](sources/chs/README.md): the Canadian Hydrographic Service. Identity and position for Canadian tide stations, with no constituents; consumers fetch predictions from CHS at runtime.
 
 Tidal currents:
@@ -158,6 +159,7 @@ Under a CC licence that string carries all three things [CC BY 4.0 section 3(a)(
 The sources and what each one asks for:
 
 - **Danish Meteorological Institute** — Danish Meteorological Institute (DMI), https://www.dmi.dk. Credit, a license link and disclosure of changes are required under [DMI's CC BY 4.0 API terms](https://www.dmi.dk/friedata/dokumentation/terms-of-use).
+- **Swedish Meteorological and Hydrological Institute** — Swedish Meteorological and Hydrological Institute (SMHI), https://www.smhi.se; harmonic analysis by Stillwell, Open Waters, https://stillwell.openwaters.io. Credit required under CC BY 4.0, for SMHI's observations and for Stillwell's fits.
 - **Kartverket / Norwegian Mapping Authority, Hydrographic Service** — © Kartverket / Norwegian Mapping Authority, Hydrographic Service, https://www.kartverket.no. Credit required under CC BY 4.0, and [Kartverket's terms](https://www.kartverket.no/en/api-and-data/terms-of-use) ask for it as "©Kartverket" with a link to kartverket.no.
 - **Toitū Te Whenua Land Information New Zealand** — "This work is based on Toitū Te Whenua Land Information New Zealand data which are licensed by Toitū Te Whenua Land Information New Zealand for re-use under the Creative Commons Attribution 4.0 International licence." Credit required under CC BY 4.0, and [LINZ's copyright terms](https://www.linz.govt.nz/copyright) ask for that statement on adapted data, in writing, never by its logo or crest.
 - **TICON-4** — Hart-Davis, Michael; Dettmering, Denise; Seitz, Florian (2025). _TICON-4: TIdal CONstants based on GESLA-4 sea-level records._ SEANOE. https://doi.org/10.17882/109129. Credit required.
@@ -185,5 +187,7 @@ For LINZ stations, published harmonic phases are converted from NZST (UTC+12) to
 For JHOD stations, local-meridian phases are converted to Greenwich, centimetres are converted to metres, Greek constituent names are spelled out and JHOD's `M1` is mapped by frequency to `M1C`. Published MSL and depth datum are retained; other tidal datums are derived from the constituents. See [sources/jhod](./sources/jhod/README.md) for the pinned responses, gauge matches and prediction comparison.
 
 For DMI stations, harmonics are fitted here from astronomical predictions, with Greenwich phases and heights converted from centimetres to metres. API LAT and MLWS are preserved; remaining datums are synthesized from the fitted harmonics, with HAT omitted without an annual constituent. Every accepted fit passes held-out height and sampling-stability gates. See [sources/dmi](./sources/dmi/README.md) for the source contract, provenance and validation method.
+
+For SMHI stations, harmonic constants and tidal datums are fitted by Stillwell from SMHI's observed sea levels, with amplitudes stored to 1 mm and phases to 0.01°, and constituents under 0.5 mm left out. See [sources/stillwell](./sources/stillwell/README.md).
 
 For JMA stations, centimetres become metres and local-meridian phases become Greenwich phases using the published arcsecond longitude. Constituent names are mapped by name and frequency. Records store datums relative to MSL, retain JMA’s published tide-table zero as CD, and derive NLLW separately. Curated positions retain the reviewed TICON JMA gauge coordinates. See [sources/jma](sources/jma/README.md) for the pinned responses, reviewed gauge crosswalk and seasonal prediction comparison.

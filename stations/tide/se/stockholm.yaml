@@ -1,18 +1,43 @@
 sources:
+  - smhi/2069
   - ticon/stockholm-2069-swe-smhi
+  - ticon/stockholm-826-swe-uhslc_fd
+  - ticon/stockholm-826a-swe-uhslc_rq
   - ticon/stockholm-sto-swe-cmems
 redirect_from:
+  - /tides/se/stockholm-soedermalm-stockholm/
+  - /tides/se/stockholm-stockholm/
+  - /tides/se/stockholm-ticon-stockholm-826a-swe-uhslc-rq/
   - /tides/se/stockholm-ticon-stockholm-sto-swe-cmems/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/2069:
+      position: [59.3242, 18.0817]
+      coastline: unverifiable
+      quality:
+        accepted: true
+        seasonal_dominant: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0
+        issues:
+          - MHHW (0.195) < MHW (0.197)
+          - MLWS (0.126) > MLW (0.113)
+          - MHWS (0.154) < MHW (0.197)
+          - "Seasonal curve peak (0.118m) exceeds the principal tide M2+S2+K1+O1 (0.027m): the yearly swing exceeds the daily one"
     ticon/stockholm-2069-swe-smhi:
       position: [59.3242, 18.0817]
       coastline: unverifiable
       quality:
         accepted: false
         reason: duplicate
-        redundant: ticon/stockholm-826-swe-uhslc_fd
+        redundant: smhi/2069
         seasonal_dominant: true
         score: 83
         factors:
@@ -27,13 +52,55 @@ computed:
           - MLWS (0.128) > MLW (0.113)
           - MHWS (0.152) < MHW (0.197)
           - "Seasonal curve peak (0.136m) exceeds the principal tide M2+S2+K1+O1 (0.025m): the yearly swing exceeds the daily one"
+    ticon/stockholm-826-swe-uhslc_fd:
+      position: [59.317, 18.083]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/2069
+        seasonal_dominant: true
+        score: 85
+        factors:
+          epoch: 1
+          recency: 0.99
+          source: 0.99
+          quality: 1
+          amplitude: 1
+          coverage: 0.016
+        issues:
+          - MHHW (6.994) < MHW (6.997)
+          - MLWS (6.922) > MLW (6.913)
+          - MHWS (6.946) < MHW (6.997)
+          - "Seasonal curve peak (0.138m) exceeds the principal tide M2+S2+K1+O1 (0.025m): the yearly swing exceeds the daily one"
+    ticon/stockholm-826a-swe-uhslc_rq:
+      position: [59.325, 18.082]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: smhi/2069
+        seasonal_dominant: true
+        score: 84
+        factors:
+          epoch: 1
+          recency: 0.88
+          source: 0.99
+          quality: 1
+          amplitude: 1
+          coverage: 0.002
+        issues:
+          - MHHW (7.016) < MHW (7.018)
+          - MLWS (6.947) > MLW (6.935)
+          - MHWS (6.971) < MHW (7.018)
+          - "Seasonal curve peak (0.138m) exceeds the principal tide M2+S2+K1+O1 (0.024m): the yearly swing exceeds the daily one"
     ticon/stockholm-sto-swe-cmems:
       position: [59.3242, 18.081699]
       coastline: unverifiable
       quality:
         accepted: false
         reason: duplicate
-        redundant: ticon/stockholm-826-swe-uhslc_fd
+        redundant: smhi/2069
         seasonal_dominant: true
         score: 65
         factors:

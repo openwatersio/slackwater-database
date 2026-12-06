@@ -31,7 +31,9 @@ import {
   authoritativeDuplicateWinner,
   getSourceSuffix,
   getSourcePriority,
+  DEFAULT_PRIORITY,
   gaugeKey,
+  linkedRelays,
   coordinatePrecision,
   isAuthoritative,
   hasQualityIssues,
@@ -236,6 +238,28 @@ export function checkDatumOrdering(
   return { fatal, warnings };
 }
 
+/** A fit read from Stillwell (sources/stillwell), with what its record keeps
+ *  of the station there. */
+const stillwellFit = (
+  station: Station,
+): { chart_datum: string | null } | undefined =>
+  (station.source as { stillwell?: { chart_datum: string | null } } | undefined)
+    ?.stillwell;
+
+/**
+ * Reject a fit read from Stillwell whose station has no chart datum there.
+ * Every record carries a chart datum, so such a record holds this database's
+ * own for the country, and which datum a gauge's heights are published on is
+ * Stillwell's to name.
+ */
+export function checkChartDatum(station: Station): string | null {
+  const fit = stillwellFit(station);
+  // A record imported before it kept the field says nothing, so it fails too.
+  if (fit && fit.chart_datum == null)
+    return "Stillwell names no chart datum for its station";
+  return null;
+}
+
 /** Check tidal range gate. Returns issue string or null. */
 export function checkTidalRange(
   station: Station,
@@ -243,8 +267,13 @@ export function checkTidalRange(
 ): string | null {
   const record = datumRecord(station, stationMap);
   if (!record) return null;
+  // Observed means include what seiches and seasons add, so a record that
+  // has them is judged on the range its constants predict: every TICON
+  // record's, and any other's that stores it.
   const modeled =
-    record.id.startsWith("ticon/") && record.datums_source === "observed";
+    record.datums_source === "observed" &&
+    (record.id.startsWith("ticon/") ||
+      record.harmonic_mean_range !== undefined);
   let range = modeled
     ? record.harmonic_mean_range
     : meanTidalRange(record.datums);
@@ -383,6 +412,7 @@ function checkGates(
   const datum = checkDatumOrdering(station, stationMap);
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
+  fail("chart_datum", checkChartDatum(station));
   fail("range", checkTidalRange(station, stationMap));
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
@@ -618,14 +648,21 @@ export function scoreRecency(
   return toFixed(Math.max(0, Math.min(1, 1 - age / 100)));
 }
 
-/** Source confidence: agency authority, DMI prediction-fit rank, or TICON provider priority. */
+/** Source confidence: agency authority, a fit of the originator's own series, TICON provider priority, or the midrank. */
 export function scoreSource(station: Station): number {
-  // Prediction fits have no gauge-authority claim; their midrank is independent of TICON suffixes.
-  const priority = isAuthoritative(station)
-    ? 0
-    : station.id.startsWith("dmi/")
-      ? 50
-      : getSourcePriority(station.source.id);
+  // SOURCE_PRIORITY ranks TICON's providers by the suffix of a TICON id. A
+  // record that is neither authoritative nor TICON's has no such suffix, so
+  // it takes the midrank whatever its id ends in.
+  // A fit Stillwell made of the originator's own series ranks with the
+  // agencies: TICON's record of the gauge is an analysis of GESLA's copy of
+  // that series. The score's other factors, the length and age of the
+  // record, then decide between the two.
+  const priority =
+    isAuthoritative(station) || stillwellFit(station)
+      ? 0
+      : station.id.startsWith("ticon/")
+        ? getSourcePriority(station.source.id)
+        : DEFAULT_PRIORITY;
   return toFixed(Math.max(0, 1 - priority / 99));
 }
 
@@ -1033,8 +1070,11 @@ function precedence(
     if (subsA !== subsB) return subsA ? -1 : 1;
     const score = resultsMap.get(idB)!.score - resultsMap.get(idA)!.score;
     if (score !== 0) return score;
-    const relayA = getSourceSuffix(a.source.id) === "cmems";
-    const relayB = getSourceSuffix(b.source.id) === "cmems";
+    // The suffix names a provider only in a TICON id.
+    const relay = (s: Station) =>
+      s.id.startsWith("ticon/") && getSourceSuffix(s.source.id) === "cmems";
+    const relayA = relay(a);
+    const relayB = relay(b);
     if (relayA !== relayB) return relayA ? 1 : -1;
     const precision =
       coordinatePrecision(b.latitude, b.longitude) -
@@ -1044,7 +1084,7 @@ function precedence(
   };
 }
 
-/** Shared TICON gauge IDs unify moved segments (#112); supersession must retain that identity and each relay’s own declaration. */
+/** Shared TICON gauge IDs unify moved segments (#112), and a fit read from Stillwell joins the relays Stillwell links to its gauge; supersession must retain that identity and each relay’s own declaration. */
 export function deduplicateByGauge(
   stationIds: string[],
   stationMap: Map<string, Station>,
@@ -1058,15 +1098,42 @@ export function deduplicateByGauge(
     const key = gaugeKey(station.source.id);
     (groups.get(key) ?? groups.set(key, []).get(key)!).push(id);
   }
+  // A fit read from Stillwell is a record of every relay Stillwell links to
+  // its gauge, so their groups become one. Two groups whose relays are
+  // superseded by different operators stay apart, as planMerges refuses to
+  // join two authoritative records.
+  const operatorsOf = (ids: string[]) =>
+    ids
+      .filter((id) => resultsMap.get(id)!.reason === "superseded")
+      .flatMap((id) => resultsMap.get(id)!.redundant ?? []);
+  const listed = new Set(stationIds);
+  const groupOf = new Map<string, string>();
+  for (const [key, ids] of groups) for (const id of ids) groupOf.set(id, key);
+  for (const id of stationIds) {
+    const relays = linkedRelays(stationMap.get(id)!).filter((relay) =>
+      listed.has(relay),
+    );
+    const key = relays.length ? groupOf.get(relays[0]!)! : undefined;
+    if (!key) continue;
+    const group = groups.get(key)!;
+    group.push(id);
+    for (const relay of relays) {
+      const other = groupOf.get(relay)!;
+      if (other === key) continue;
+      const operators = [...group, ...groups.get(other)!];
+      if (new Set(operatorsOf(operators)).size > 1) continue;
+      for (const member of groups.get(other)!) {
+        group.push(member);
+        groupOf.set(member, key);
+      }
+      groups.delete(other);
+    }
+  }
 
   const order = precedence(stationMap, resultsMap, subordinateCounts);
   for (const ids of groups.values()) {
     const accepted = ids.filter((id) => resultsMap.get(id)!.accepted);
-    const operators = new Set(
-      ids
-        .filter((id) => resultsMap.get(id)!.reason === "superseded")
-        .flatMap((id) => resultsMap.get(id)!.redundant ?? []),
-    );
+    const operators = new Set(operatorsOf(ids));
     if (operators.size > 1)
       throw new Error(
         `Conflicting operators for gauge ${gaugeKey(stationMap.get(ids[0]!)!.source.id)}`,

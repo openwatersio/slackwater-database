@@ -1,11 +1,34 @@
 sources:
+  - smhi/2083
   - ticon/olands_norra_udde-2083-swe-smhi
   - ticon/olandsnorraudde-ola-swe-cmems
 redirect_from:
   - /tides/se/olands-norra-udde-kalmar/
+  - /tides/se/olands-norra-udde-lottorp-kalmar/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
+    smhi/2083:
+      position: [57.3663, 17.0971]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: chart_datum
+        seasonal_dominant: true
+        score: 0
+        factors:
+          epoch: 1
+          recency: 0.98
+          source: 1
+          quality: 1
+          amplitude: 1
+          coverage: 0.514
+        issues:
+          - MLWS (0.157) > MLW (0.136)
+          - MHWS (0.168) < MHW (0.236)
+          - Stillwell names no chart datum for its station
+          - Modeled tidal range 1.90cm < 2cm threshold
+          - "Seasonal curve peak (0.118m) exceeds the principal tide M2+S2+K1+O1 (0.020m): the yearly swing exceeds the daily one"
     ticon/olands_norra_udde-2083-swe-smhi:
       position: [57.3661, 17.0972]
       coastline: unverifiable
