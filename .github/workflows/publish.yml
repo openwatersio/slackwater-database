@@ -52,7 +52,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
 
       - uses: actions/setup-node@v7.2.0
         with:

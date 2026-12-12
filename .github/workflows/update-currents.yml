@@ -61,7 +61,7 @@ jobs:
 
       - name: Setup mise (flatc)
         if: steps.decide.outputs.run == 'true'
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
 
       - name: Check country pin ancestry
         if: steps.decide.outputs.run == 'true'
