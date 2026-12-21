@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -142,7 +142,7 @@ jobs:
           rm -rf incoming
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8.1.3
+        uses: peter-evans/create-pull-request@v8.1.4
         with:
           add-paths: |
             data/noaa/
