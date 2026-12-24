@@ -8,12 +8,9 @@ test("the prediction engine remains an optional peer", () => {
 });
 
 test.each([
-  ["1.0.0-beta.13", false],
-  ["1.0.0-beta.14", true],
-  ["1.0.1-beta.0", true],
-  ["1.0.1", true],
-  ["2.0.0-alpha.1", false],
-  ["2.0.0-beta.0", true],
+  ["1.0.0-beta.16", false],
+  ["1.0.1", false],
+  ["2.0.0-beta.0", false],
   ["2.0.0-beta.1", true],
   ["2.0.0", true],
   ["2.1.0-beta.0", false],
