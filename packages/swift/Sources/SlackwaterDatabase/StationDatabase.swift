@@ -228,6 +228,13 @@ public struct CurrentRecord: Equatable, Sendable {
   public var minorMeanFlow: Double?
   /// Major-axis bearing in degrees true; nil when unknown.
   public var azimuth: Double?
+  /// The model's cross-axis flow is a large share of its flow along `azimuth`,
+  /// so a strip drawn on that axis leaves much of the water out and apps draw a
+  /// hodograph instead (current-charts §10 in slackwater-ios). False for every
+  /// subordinate, every record that reduces through current offsets, every CHS
+  /// gate and every record without both major and minor-axis constants, and in
+  /// files written before the class existed.
+  public var rotary: Bool
   public var tideReference: String?
   public var offsets: CurrentOffsets?
   public var magnitudeNote: String?
@@ -237,8 +244,9 @@ public struct CurrentRecord: Equatable, Sendable {
   public init(
     floodDirection: Double? = nil, ebbDirection: Double? = nil, meanFlow: Double? = nil,
     minorConstituents: [Station.Constituent]? = nil, minorMeanFlow: Double? = nil,
-    azimuth: Double? = nil, tideReference: String? = nil, offsets: CurrentOffsets? = nil,
-    magnitudeNote: String? = nil, derived: TideDerivedCurrent? = nil, chsFit: ChsFit? = nil
+    azimuth: Double? = nil, rotary: Bool = false, tideReference: String? = nil,
+    offsets: CurrentOffsets? = nil, magnitudeNote: String? = nil,
+    derived: TideDerivedCurrent? = nil, chsFit: ChsFit? = nil
   ) {
     self.floodDirection = floodDirection
     self.ebbDirection = ebbDirection
@@ -246,6 +254,7 @@ public struct CurrentRecord: Equatable, Sendable {
     self.minorConstituents = minorConstituents
     self.minorMeanFlow = minorMeanFlow
     self.azimuth = azimuth
+    self.rotary = rotary
     self.tideReference = tideReference
     self.offsets = offsets
     self.magnitudeNote = magnitudeNote
@@ -449,6 +458,10 @@ public struct StationDatabase: RandomAccessCollection, @unchecked Sendable {
     try requireText(s.region, s.regionSegmentArray)
     try requireText(s.continent, s.continentSegmentArray)
     try requireText(s.chartDatum, s.chartDatumSegmentArray)
+    try requireText(s.stillwellGauge, s.stillwellGaugeSegmentArray)
+    try requireText(s.chsStationCode, s.chsStationCodeSegmentArray)
+    try requireText(s.legacyId, s.legacyIdSegmentArray)
+    if let live = s.chsLive { try requireText(live.checkedAt) }
     try requireText(s.disclaimers, s.disclaimersSegmentArray)
     try requireText(s.attribution, s.attributionSegmentArray)
     try requireText(s.locality, s.localitySegmentArray)
@@ -504,7 +517,9 @@ public struct StationDatabase: RandomAccessCollection, @unchecked Sendable {
 
   /// Binary search on the id-sorted stations vector; no scan, no decode.
   public func station(id: String) -> Station? {
-    root.stationsBy(key: id).map { Station(raw: $0, root: root) }
+    if let raw = root.stationsBy(key: id) { return Station(raw: raw, root: root) }
+    guard id.hasPrefix("chs-") else { return nil }
+    return first { $0.legacyId == id }
   }
 
   /// Binary search on the slug-sorted route vector.
@@ -689,6 +704,7 @@ public struct Station: Identifiable, @unchecked Sendable {
           },
         minorMeanFlow: current.minorMeanFlow.map { Double($0) },
         azimuth: current.azimuth.map { Double($0) },
+        rotary: current.rotary,
         tideReference: current.tideReference,
         offsets: current.offsets.map { offsets in
           CurrentOffsets(
@@ -934,6 +950,13 @@ public struct Station: Identifiable, @unchecked Sendable {
 
   /// The datum key heights on charts are referenced to, e.g. "MLLW".
   public var chartDatum: String? { raw.chartDatum }
+  public var stillwellGauge: String? { raw.stillwellGauge }
+  public var chsStationCode: String? { raw.chsStationCode }
+  public var legacyId: String? { raw.legacyId }
+  public var chsLive: ChsLive? {
+    guard let live = raw.chsLive, let checkedAt = live.checkedAt else { return nil }
+    return ChsLive(available: live.available, checkedAt: checkedAt)
+  }
 
   // MARK: Attribution
 
@@ -1032,4 +1055,15 @@ private func requireText(_ value: String?) throws {
 /// bytes that read as nil are not UTF-8.
 private func requireText(_ value: String?, _ bytes: [UInt8]?) throws {
   if bytes != nil, value == nil { throw InvalidStationDatabase() }
+}
+
+/// Dated result of checking a CHS tide station for recent IWLS observations.
+public struct ChsLive: Sendable, Equatable {
+  public let available: Bool
+  public let checkedAt: String
+
+  public init(available: Bool, checkedAt: String) {
+    self.available = available
+    self.checkedAt = checkedAt
+  }
 }

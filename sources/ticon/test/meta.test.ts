@@ -157,6 +157,26 @@ describe("correctPosition", () => {
     });
   });
 
+  it("uses SHOM's Tubuai longitude only while TICON duplicates latitude", () => {
+    const id = "tubuai-113-fra-refmar";
+    const actual = { lat: -23.341768, lon: -149.475536 };
+    expect(correctPosition(id, { lat: actual.lat, lon: actual.lat })).toEqual(
+      actual,
+    );
+    const relay = JSON.parse(
+      readFileSync(
+        new URL(
+          "../../../data/ticon/tubuaitg_60minute-tub-fra-cmems.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    expect(actual.lat).toBeCloseTo(relay.latitude, 5);
+    expect(actual.lon).toBeCloseTo(relay.longitude, 5);
+    expect(() => correctPosition(id, actual)).toThrow();
+  });
+
   it("throws when TICON moves a corrected gauge", () => {
     expect(() =>
       correctPosition(AMMASSALIK, { lat: 65.61, lon: -37.6 }),
@@ -165,7 +185,7 @@ describe("correctPosition", () => {
     );
   });
 
-  it("takes each correction from UHSLC's metadata for the same series", () => {
+  it("takes each UHSLC correction from UHSLC's metadata for the same series", () => {
     const uhslc: Record<string, { latitude: number; longitude: number }> =
       JSON.parse(
         readFileSync(
@@ -174,6 +194,7 @@ describe("correctPosition", () => {
         ),
       );
     for (const [id, { corrected }] of Object.entries(POSITION_CORRECTIONS)) {
+      if (id === "tubuai-113-fra-refmar") continue;
       const series = id.match(/-(\d+[a-z])-[a-z]{3}-uhslc_rq$/)?.[1];
       const station = uhslc[series!.toUpperCase()];
       // A refresh of uhslc-metadata.json that moves one of these lands here:
@@ -212,6 +233,16 @@ describe("checkCorrections", () => {
       "alotau-069a-png-uhslc_rq: TICON now places the gauge at -10.3, 150.45",
     );
   });
+});
+
+it("assigns both Fontvieille records to Monaco", () => {
+  for (const id of [
+    "monaco_fontvieille-22-fra-refmar",
+    "monacotg_60minute-mon-fra-cmems",
+  ])
+    expect(ticonCountryCodes({ [id]: [{ country: "FRA" }] }).get(id)).toBe(
+      "MC",
+    );
 });
 
 it("assigns the Taiwan research records without changing unrelated gauges", () => {

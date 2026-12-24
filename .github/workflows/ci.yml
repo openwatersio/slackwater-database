@@ -21,30 +21,36 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
+
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        id: rotary
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Pack npm module
-        run: npm pack -w packages/database
-
-      - name: Publish to pkg.pr.new
-        run: npx pkg-pr-new publish ./packages/database
-
-      - name: Upload npm build artifacts
-        uses: actions/upload-artifact@v7.0.2
+      # npm ci builds the database through its prepare script.
+      - name: Save rotary ratios
+        if: steps.rotary.outputs.cache-matched-key != format('rotary-{0}', hashFiles('tmp/rotary/ratios.json'))
+        uses: actions/cache/save@v6.1.0
         with:
-          name: npm-dist
-          path: "*.tgz"
+          path: tmp/rotary
+          key: rotary-${{ hashFiles('tmp/rotary/ratios.json') }}
 
       - name: Run tests
-        run: npm run test
+        run: npm run test:built
 
       - name: Validate station metadata
         # On a pull request, every path the base branch publishes must still
@@ -68,6 +74,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run report:chs-fit-age -w packages/stations
 
+      - name: Pack npm module
+        run: npm pack --ignore-scripts -w packages/database
+
+      - name: Upload npm build artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: npm-dist
+          path: "*.tgz"
+          if-no-files-found: error
+
+      - name: Publish to pkg.pr.new
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: npx pkg-pr-new@0.0.95 publish ./slackwater-database-*.tgz
+
   tcd:
     needs: lockfile
     runs-on: ubuntu-latest
@@ -76,22 +96,26 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
+
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
-        run: npm run build
-
-      - name: Build TCD harmonics files
-        run: npm run build -w packages/tcd
-
+      # pretest:docker builds the TCD files from the installed database.
       - name: Run TCD validation tests
         run: npm run test:docker -w packages/tcd
 
@@ -109,12 +133,21 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
+
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
 
       # The fixture builder imports the Git-pinned country reader, which
       # needs its prepare lifecycle before Swift fixtures can be generated.
@@ -127,6 +160,7 @@ jobs:
         run: |
           npm run generate -w swift
           git diff --exit-code -- packages/swift/Sources
+          test -z "$(git ls-files --others --exclude-standard -- packages/swift/Sources)"
 
       - name: Run Swift tests
         run: npm run test:swift -w swift
@@ -141,17 +175,17 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
 
       # gradle-wrapper.jar is a binary reviewers can't read; check it against
       # Gradle's published checksums before anything runs it.
       - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v6.4.1
+        uses: gradle/actions/wrapper-validation@v6.5.0
 
       - name: Setup Java
         uses: actions/setup-java@v6.3.0
@@ -164,6 +198,15 @@ jobs:
           cache-dependency-path: |
             packages/kotlin/**/*.gradle.kts
             packages/kotlin/gradle/wrapper/gradle-wrapper.properties
+
+      # Saves are keyed by the file's hash, so the newest save restores: this
+      # branch's own, else main's.
+      - name: Restore rotary ratios
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: tmp/rotary
+          key: rotary-${{ github.sha }}
+          restore-keys: rotary-
 
       # The fixture builder imports the Git-pinned country reader, which
       # needs its prepare lifecycle before Kotlin fixtures can be generated.
@@ -203,18 +246,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
-      - name: Setup mise (flatc)
-        uses: jdx/mise-action@v5.3.0
-
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies for Prettier
+        run: npm ci --ignore-scripts
 
-      - name: Run tests
+      - name: Check formatting
         run: npm run lint
 
   # A pull request can slip a package in through package-lock.json, which
@@ -227,7 +267,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .mise.toml
 

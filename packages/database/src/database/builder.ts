@@ -2,6 +2,7 @@ import {
   Constituent,
   ChsFit,
   ChsFitMiss,
+  ChsLive,
   ChsFitTier as FbsChsFitTier,
   Current,
   CurrentOffsets,
@@ -261,6 +262,16 @@ export function buildDatabase(
     const continent = str(s.continent);
     const context = str(s.context);
     const chartDatum = str(s.chart_datum);
+    const stillwellGauge = str(s.stillwell_gauge);
+    const chsStationCode = str(s.chs_station_code);
+    const legacyId = str(s.legacy_id);
+    const chsLive = s.chs_live
+      ? ChsLive.createChsLive(
+          builder,
+          s.chs_live.available,
+          str(s.chs_live.checked_at),
+        )
+      : 0;
     const disclaimers = str(s.disclaimers);
 
     let aliases = 0;
@@ -463,6 +474,7 @@ export function buildDatabase(
       if (c.minor_mean_flow !== undefined)
         Current.addMinorMeanFlow(builder, c.minor_mean_flow);
       if (c.azimuth !== undefined) Current.addAzimuth(builder, c.azimuth);
+      if (c.rotary) Current.addRotary(builder, true);
       current = Current.endCurrent(builder);
     }
 
@@ -497,6 +509,10 @@ export function buildDatabase(
     else if (s.datums_source === "harmonic")
       Station.addDatumsSource(builder, DatumsSource.Harmonic);
     Station.addChartDatum(builder, chartDatum);
+    Station.addStillwellGauge(builder, stillwellGauge);
+    Station.addChsLive(builder, chsLive);
+    Station.addChsStationCode(builder, chsStationCode);
+    Station.addLegacyId(builder, legacyId);
     Station.addOffsets(builder, offsets);
     Station.addCurrent(builder, current);
     Station.addEpoch(builder, epoch);
@@ -651,6 +667,22 @@ function requireIdentity(station: StationInput): void {
       ))
   )
     throw new Error(`${station.id}: invalid minor constituents`);
+  // The class describes a record's own minor-axis model. A subordinate reduces
+  // from its reference's major-axis events and a CHS gate has no minor axis.
+  if (current?.rotary !== undefined) {
+    if (current.rotary !== true)
+      throw new Error(`${station.id}: rotary must be true when present`);
+    if (
+      station.type === "subordinate" ||
+      !station.harmonic_constituents?.length ||
+      !minor?.length ||
+      current.offsets !== undefined ||
+      current.chs_fit !== undefined
+    )
+      throw new Error(
+        `${station.id}: only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary`,
+      );
+  }
   for (const field of ["name", "timezone", "continent"] as const) {
     if (!station[field]?.trim())
       throw new Error(`Station ${station.id} has no ${field}`);

@@ -60,6 +60,24 @@ const stations: StationInput[] = [
     },
   },
   {
+    // A harmonic record whose cross-axis flow is most of its along-axis flow.
+    ...identity,
+    id: "test/vector-rotary",
+    name: "A rotary current",
+    latitude: 48.15,
+    longitude: -122.85,
+    harmonic_constituents: [{ name: "M2", amplitude: 1, phase: 0 }],
+    current: {
+      flood_direction: 90,
+      ebb_direction: 270,
+      mean_flow: 0,
+      minor_constituents: [{ name: "M2", amplitude: 0.9, phase: 90 }],
+      minor_mean_flow: 0,
+      azimuth: 90,
+      rotary: true,
+    },
+  },
+  {
     // The three chs_fit gates sort last so the index-based assertions above hold.
     ...identity,
     id: "test/zfit-bounded",
@@ -107,6 +125,10 @@ const stations: StationInput[] = [
     cities: ["Seattle"],
     type: "reference",
     chart_datum: "MLLW",
+    stillwell_gauge: "coops/9447130",
+    chs_station_code: "07120",
+    legacy_id: "chs-test-legacy",
+    chs_live: { available: false, checked_at: "2026-12-06T12:00:00.000Z" },
     datums_source: "observed",
     datum_frame: "gauge",
     datum_coverage: { months: 24, observed_hours: 17520, inferred_hours: 24 },
@@ -144,6 +166,8 @@ const stations: StationInput[] = [
     // Subordinates carry a chart datum of their own but no datums; the values
     // come from the reference.
     chart_datum: "MLLW",
+    stillwell_gauge: "coops/9447130",
+    chs_live: { available: false, checked_at: "2026-12-06T12:00:00.000Z" },
     offsets: {
       reference: "test/reference",
       time: { high: 12, low: -6 },

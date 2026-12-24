@@ -68,6 +68,21 @@ describe("the shipped database file", () => {
     expect(shipped.constituentDefinitionsLength()).toBeGreaterThan(0);
   });
 
+  // One station on each side of current-charts §10's cutoff.
+  test("classes Stellwagen Basin rotary and Golden Gate reversing", async () => {
+    const { byId, all } = await loadStations(
+      readFileSync(
+        new URL("../src/generated/slackwater.tcdb", import.meta.url),
+      ),
+    );
+    expect(byId("noaa/BOS1130")!.current!.rotary).toBe(true);
+    expect(byId("noaa/SFB1203")!.current).not.toHaveProperty("rotary");
+    for (const station of all.filter(({ current }) => current?.rotary)) {
+      expect(station.type, station.id).toBe("reference");
+      expect(station.current!.minor_constituents, station.id).toBeDefined();
+    }
+  });
+
   test("stations are sorted by id, the vector key", () => {
     let previous = "";
     for (let i = 0; i < shipped.stationsLength(); i++) {
@@ -557,6 +572,65 @@ describe("buildDatabase", () => {
     expect(current).not.toHaveProperty("minor_constituents");
     expect(current).not.toHaveProperty("minor_mean_flow");
     expect(current).not.toHaveProperty("azimuth");
+    expect(current).not.toHaveProperty("rotary");
+  });
+
+  const vector = (current: StationInput["current"]): StationInput => ({
+    ...inputs[2]!,
+    id: "test/vector",
+    harmonic_constituents: [{ name: "M2", amplitude: 2, phase: 100 }],
+    current: {
+      azimuth: 90,
+      minor_constituents: [{ name: "M2", amplitude: 1.5, phase: 10 }],
+      ...current,
+    },
+  });
+
+  test("round-trips the rotary class, written only where true", async () => {
+    const rotary = await loadStations(build([vector({ rotary: true })]));
+    expect(rotary.byId("test/vector")!.current!.rotary).toBe(true);
+    const reversing = build([vector({})]);
+    expect(
+      (await loadStations(reversing)).byId("test/vector")!.current,
+    ).not.toHaveProperty("rotary");
+    const table = openDatabase(reversing).stations(0)!.current()!;
+    expect(table.rotary()).toBe(false);
+  });
+
+  test("refuses the rotary class outside a harmonic record with minor-axis constants", () => {
+    expect(() => build([vector({ rotary: false as unknown as true })])).toThrow(
+      /rotary must be true/,
+    );
+    expect(() =>
+      build([{ ...vector({ rotary: true }), type: "subordinate" }]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([vector({ rotary: true, minor_constituents: [] })]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([
+        vector({
+          rotary: true,
+          chs_fit: { tier: "online", evidence: "fit-2026-10-22-8f85912-r2" },
+        }),
+      ]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([{ ...vector({ rotary: true }), harmonic_constituents: [] }]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
+    expect(() =>
+      build([vector({ rotary: true, offsets: { reference: "test/vector" } })]),
+    ).toThrow(
+      /only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit/,
+    );
   });
 
   test("keeps both axes behind all identity tables", () => {

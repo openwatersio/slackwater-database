@@ -49,6 +49,37 @@ afterEach(() => {
 });
 
 describe("station loading", () => {
+  test("round-trips the public CHS station code as a string", async () => {
+    const db = await loadStations(
+      build([
+        { ...station("chs-victoria"), chs_station_code: "07120" },
+        station("test/a"),
+      ]),
+    );
+    expect(db.byId("chs-victoria")?.chs_station_code).toBe("07120");
+    expect(db.byId("test/a")).not.toHaveProperty("chs_station_code");
+  });
+
+  test("round-trips live observation metadata and leaves missing checks unknown", async () => {
+    const checked_at = "2026-12-06T12:00:00.000Z";
+    const db = await loadStations(
+      build([
+        { ...station("test/a"), stillwell_gauge: "coops/9447130" },
+        { ...station("chs-b"), chs_live: { available: true, checked_at } },
+        { ...station("chs-c"), chs_live: { available: false, checked_at } },
+        station("test/d"),
+      ]),
+    );
+    expect(db.byId("test/a")?.stillwell_gauge).toBe("coops/9447130");
+    expect(db.byId("chs-b")?.chs_live).toEqual({ available: true, checked_at });
+    expect(db.byId("chs-c")?.chs_live).toEqual({
+      available: false,
+      checked_at,
+    });
+    expect(db.byId("test/d")).not.toHaveProperty("stillwell_gauge");
+    expect(db.byId("test/d")).not.toHaveProperty("chs_live");
+  });
+
   test("loading reads no identities or predictions; an ID lookup decodes only its station", async () => {
     const bytes = build(
       Array.from({ length: 256 }, (_, i) =>

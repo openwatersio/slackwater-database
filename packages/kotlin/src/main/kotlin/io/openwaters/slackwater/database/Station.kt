@@ -117,6 +117,7 @@ class Station internal constructor(
                 },
                 minorMeanFlow = current.minorMeanFlow?.toDouble(),
                 azimuth = current.azimuth?.toDouble(),
+                rotary = current.rotary,
                 tideReference = current.tideReference,
                 offsets = current.offsets?.let {
                     CurrentOffsets(
@@ -294,6 +295,10 @@ class Station internal constructor(
 
     /** The datum key heights on charts are referenced to, e.g. "MLLW". */
     val chartDatum: String? get() = raw.chartDatum
+    val stillwellGauge: String? get() = raw.stillwellGauge
+    val chsStationCode: String? get() = raw.chsStationCode
+    val legacyId: String? get() = raw.legacyId
+    val chsLive: ChsLive? get() = raw.chsLive?.let { ChsLive(it.available, it.checkedAt) }
 
     // Attribution
 
@@ -449,3 +454,6 @@ class Station internal constructor(
         }
     }
 }
+
+/** Dated result of checking a CHS tide station for recent IWLS observations. */
+data class ChsLive(val available: Boolean, val checkedAt: String)

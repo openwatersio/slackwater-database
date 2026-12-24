@@ -1,5 +1,8 @@
 import { describe, test, expect } from "vitest";
 import { loadStations } from "../src/index.js";
+import iwls from "../../../metadata/chs-live.json" with { type: "json" };
+import chsCodes from "../../../metadata/chs-station-codes.json" with { type: "json" };
+import stillwell from "../../../metadata/stillwell-gauges.json" with { type: "json" };
 
 const {
   datums,
@@ -161,5 +164,96 @@ describe("lazily loaded station data", () => {
     expect(sub.epoch).toEqual(ref.epoch);
     expect(sub.datums_source).toEqual(ref.datums_source);
     expect(sub.datum_frame).toEqual(ref.datum_frame);
+  });
+});
+
+describe("live observation metadata", () => {
+  test("the canonical CHS key and the legacy lookup share the live record", () => {
+    const victoria = byId("chs/07120");
+    expect(victoria).toMatchObject({
+      id: "chs/07120",
+      legacy_id: "chs-victoria",
+      chs_station_code: "07120",
+      chs_live: {
+        available: iwls.ports["07120"],
+        checked_at: iwls.checked_at,
+      },
+    });
+    expect(byId("chs-victoria")).toBe(victoria);
+    const malibu = byId("slackwater/1-malibu");
+    expect(malibu?.id).toBe("slackwater/1-malibu");
+    expect(byId("chs-malibu-rapids")).toBe(malibu);
+    expect(malibu?.current?.derived?.reference).toBe("chs/07795");
+  });
+
+  test("publishes the verified CHS cross-references with links to the station pages", () => {
+    const codes = allStations.filter(
+      ({ chs_station_code }) => chs_station_code !== undefined,
+    );
+    expect(codes.map(({ id }) => id)).toEqual(
+      allStations
+        .filter(
+          (station) =>
+            station.source?.name === "Canadian Hydrographic Service" &&
+            !station.current?.derived,
+        )
+        .map(({ id }) => id),
+    );
+    expect(
+      Object.fromEntries(
+        codes.map((s) => [s.legacy_id ?? s.id, s.chs_station_code]),
+      ),
+    ).toEqual(chsCodes.stations);
+    expect(
+      new Set(codes.map((s) => `${s.kind}/${s.chs_station_code}`)).size,
+    ).toBe(codes.length);
+    for (const station of codes) {
+      expect(station.chs_station_code).toMatch(/^\d{5}$/);
+      expect(station.source?.url).toBe(
+        `${chsCodes.source}/${station.chs_station_code}${station.kind === "current" ? "/currents" : ""}`,
+      );
+    }
+    expect(byId("chs-victoria")?.chs_station_code).toBe("07120");
+    expect(byId("chs-arran-rapids")?.chs_station_code).toBe("08064");
+    for (const code of ["07279", "07786"] as const) {
+      expect(byId(`chs/${code}`)?.chs_station_code).toBe(code);
+    }
+    expect(byId("chs-malibu-rapids")).not.toHaveProperty("chs_station_code");
+  });
+
+  test("ships Stillwell links on the matching chart datum and CHS results only on the checked ports", () => {
+    const gauges: Readonly<Record<string, { gauge: string; datum: string }>> =
+      stillwell.gauges;
+    const linked = allStations.filter((station) => station.stillwell_gauge);
+    expect(linked.length).toBeGreaterThan(0);
+    for (const station of linked) {
+      const gauge = gauges[station.id]!;
+      expect(station).toMatchObject({
+        kind: "tide",
+        type: "reference",
+        stillwell_gauge: gauge.gauge,
+        chart_datum: gauge.datum,
+      });
+      expect(Number.isFinite(station.datums[gauge.datum])).toBe(true);
+      expect(Number.isFinite(station.datums["MSL"])).toBe(true);
+    }
+    expect(byId("noaa/9447130")?.stillwell_gauge).toBe(
+      gauges["noaa/9447130"]?.gauge,
+    );
+    expect(Object.keys(iwls.ports).length).toBeGreaterThan(10);
+    expect(
+      Object.fromEntries(
+        allStations.flatMap(({ chs_station_code, chs_live }) =>
+          chs_live ? [[chs_station_code, chs_live]] : [],
+        ),
+      ),
+    ).toEqual(
+      Object.fromEntries(
+        Object.entries(iwls.ports).map(([id, available]) => [
+          id,
+          { available, checked_at: iwls.checked_at },
+        ]),
+      ),
+    );
   });
 });

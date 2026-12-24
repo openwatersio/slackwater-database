@@ -2,6 +2,16 @@
 
 The reference data the database builder derives station fields from, and where each comes from. The provenance of the stations this repo owns, field by field, is in [stations/README.md](../stations/README.md#provenance).
 
+## CHS station codes
+
+`chs-station-codes.json` matches Slackwater's own station IDs to five-digit codes linked from the [public CHS station directory](https://tides.gc.ca/en/stations). Refresh it with `npm run --silent check:chs-codes -w packages/stations`, then review the output before replacing the snapshot. The checker takes names and coordinates from the current IWLS station response to resolve identity, requires the corresponding station code and series in the public directory, and rejects unresolved or duplicate matches. It records only the cross-reference. For example, [Victoria Harbour](https://tides.gc.ca/en/stations/07120) publishes code `07120`. Malibu Rapids is a Slackwater-derived current gate without a corresponding CHS current station.
+
+## Live water levels
+
+`stillwell-gauges.json` is selected from the [Stillwell station catalogue](https://stillwell.openwaters.io/stations.parquet), credited to Stillwell, Open Waters, under CC BY 4.0. Refresh it with `npm run refresh:stillwell-gauges -w packages/stations`. The selector takes active, commercially usable gauges with recent observations in the gauge frame at intervals of 15 minutes or less. The database uses those links where the gauge and tide record agree on chart datum and the record includes the necessary offsets.
+
+`chs-live.json` records availability checks for operating IWLS gauges that advertise observations and match a Slackwater tide record by public CHS station code. Run `npm run --silent check:chs-live -w packages/stations`, review the output, and replace the snapshot after a successful check. The check covers the preceding hour. The snapshot contains public station codes, a check time and availability results.
+
 ## Place names
 
 The database builder uses **GeoNames cities500, CC BY 4.0** to derive locality, subdivision, country, and fallback context fields when curated and provider data do not supply them. For an opaque TICON source name, the nearest place within 50 km of the resolved station position supplies the display name. This fallback can name a city section or a place across a border; a curated name takes priority.
@@ -53,9 +63,13 @@ A new station takes its country from the **Marine Regions Maritime Boundaries Ge
 
 Neither snapshot is included in the published database or npm package. Only the derived `context` and country fields reach the TCDB, and neither source publishes tide or current stations.
 
+## TICON position and country corrections
+
+[SHOM station 113](https://refmar.shom.fr/donnees/113) supplies the Tubuai position in `POSITION_CORRECTIONS`. The CMEMS relay agrees to five decimal places. [SHOM station 22](https://refmar.shom.fr/donnees/22) identifies the country of the Fontvieille gauge as Monaco.
+
 ## UHSLC relay metadata
 
-`sources/ticon/uhslc-metadata.json` pins five fields (station name, position, current data provider, originator number, last update) from the per-station metadata the University of Hawaii Sea Level Center publishes with its research-quality records, the Joint Archive for Sea Level (Caldwell, Merrifield and Thompson, 2015, NOAA NCEI, https://doi.org/10.7289/V5V40S7W). It matches a TICON relay to the gauge it copies, and it supplies the position for the four TICON records `POSITION_CORRECTIONS` in `sources/ticon/meta.ts` corrects (see [sources/ticon/README.md](../sources/ticon/README.md#positions)). Those four positions are the only part of it that reaches the published database or npm package. `sources/ticon/fetch-uhslc-metadata.ts` refreshes it; review the diff before committing.
+`sources/ticon/uhslc-metadata.json` pins five fields (station name, position, current data provider, originator number, last update) from the per-station metadata the University of Hawaii Sea Level Center publishes with its research-quality records, the Joint Archive for Sea Level (Caldwell, Merrifield and Thompson, 2015, NOAA NCEI, https://doi.org/10.7289/V5V40S7W). It matches a TICON relay to the gauge it copies, and it supplies the position for the UHSLC records `POSITION_CORRECTIONS` in `sources/ticon/meta.ts` corrects (see [sources/ticon/README.md](../sources/ticon/README.md#positions)). Those UHSLC positions are the only part of it that reaches the published database or npm package. `sources/ticon/fetch-uhslc-metadata.ts` refreshes it; review the diff before committing.
 
 ## CHS current results
 

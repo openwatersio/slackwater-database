@@ -29,6 +29,6 @@ internal fun openShippedDatabase(): StationDatabase {
 }
 
 internal val fixtureIds = listOf(
-    "test/current", "test/reference", "test/subordinate", "test/subordinate-fixed",
+    "test/current", "test/reference", "test/subordinate", "test/subordinate-fixed", "test/vector-rotary",
     "test/zfit-bounded", "test/zfit-online", "test/zfit-unknown",
 )

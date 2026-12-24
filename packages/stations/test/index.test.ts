@@ -799,8 +799,8 @@ describe("seasonal dominance", () => {
   });
 
   test("labels independently of the rejection verdict", () => {
-    expect(labelled.filter((q) => q.accepted)).toHaveLength(387);
-    expect(labelled.filter((q) => !q.accepted)).toHaveLength(615);
+    expect(labelled.filter((q) => q.accepted)).toHaveLength(388);
+    expect(labelled.filter((q) => !q.accepted)).toHaveLength(614);
   });
 
   test("is a different question from the contamination gate", () => {

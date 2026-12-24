@@ -72,13 +72,13 @@ describe("station routes", () => {
     // One route for the curated record and the provider row it names: the
     // registry half first, the harmonics half beside it.
     expect(stationRouteBySlug("tide", "victoria")?.stationIds).toEqual([
-      "chs-victoria",
+      "chs/07120",
       "ticon/victoria_bc-543a-can-uhslc_rq",
       "ticon/victoria_harbour_bc-7120-can-meds",
     ]);
     // A CHS station keeps its slug and takes its MEDS twin's as a redirect.
     expect(stationRouteBySlug("tide", "comox")).toMatchObject({
-      stationIds: ["chs-comox", "ticon/comox_bc-7965-can-meds"],
+      stationIds: ["chs/07965", "ticon/comox_bc-7965-can-meds"],
       formerPaths: ["/tides/ca/bc/comox-bc/"],
     });
     expect(stationRouteBySlug("tide", "victoria")?.path).toBe(
@@ -90,6 +90,10 @@ describe("station routes", () => {
     expect(stationRouteBySlug("tide", "victoria")?.formerPaths).toContain(
       "/tides/ca/bc/victoria-harbour/",
     );
+    expect(stationRouteBySlug("tide", "sandy-cove-bc")?.stationIds).toEqual([
+      "chs/07786",
+      "ticon/sandy_cove_bc-7786-can-meds",
+    ]);
     expect(stationRouteBySlug("current", "boundary-pass")?.stationIds).toEqual([
       "noaa-boundary-pass",
       "noaa/PUG1717",

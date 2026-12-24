@@ -52,7 +52,7 @@ const predictor = createTidePredictor(station.harmonic_constituents, {
 
 `node_corrections` is `"iho"`, `"schureman"` or `"foreman"`. Foreman's formulas take a latitude, `node_corrections_latitude`: the station's own, or its reference's for a tide subordinate. It is undefined for the other sets, which the engine refuses a latitude with. Predicting with `"foreman"` needs `@slackwater/engine` 1.0.0-beta.15 or later. `constituent_definitions` is undefined for a file written before definitions were stored. See [constituent definitions](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#constituent-definitions).
 
-Use `@slackwater/engine` 1.0.0-beta.14 or later for the stored M1 constants. The package declares this baseline as an optional peer dependency. The stored definitions do not carry the engine's M1 nodal correction. See [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
+Use `@slackwater/engine` 2.0.0-beta.1 or later. The package declares this baseline as an optional peer dependency. The constants fitted here follow that engine's IHO amplitude factors and M1 nodal correction, which the stored definitions do not carry. See [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
 
 The loader also accepts a source:
 
@@ -90,6 +90,8 @@ Each station has separate `locality`, `region`, and `country` display fields. `c
 ### Harmonic current vectors
 
 Harmonic currents expose optional `current.minor_constituents`, `current.minor_mean_flow`, and `current.azimuth` for vector predictions. Minor amplitudes and mean flow are knots, phases are Greenwich degrees, and azimuth is degrees true. Missing values return `undefined`; measured zero remains zero. The major constants remain in `harmonic_constituents`. See [the database format](../../docs/database-format.md#current-vectors).
+
+`current.rotary` is `true` at a rotary station, where the water turns through the compass instead of reversing along the azimuth, and absent everywhere else. Draw a hodograph there instead of a major-axis strip. Only harmonic records with minor-axis constants can be rotary; the rule is in [the database format](../../docs/database-format.md#rotary-stations).
 
 ### Stable station routes
 
@@ -258,7 +260,7 @@ What the string contains, and why that is sufficient:
 
 - **The creator credit.** For TICON-4 stations, the citation its authors ask for; for Kartverket, LINZ, JHOD, JMA and DMI, the publishing agency. JHOD and JMA also carry their source editing notices. A source that requires no credit, such as public-domain NOAA data, contributes nothing here.
 - **The licence and its URI**, taken from the station rather than its source. Licence varies within a single source — the TICON stations from CMEMS and two other GESLA sources that restrict commercial use are CC BY-NC while the rest are CC BY — so the notice names the one that actually applies to the station in hand.
-- **An indication that the material was modified**, pointing at [what this project changes](https://github.com/openwatersio/slackwater-database#modifications-to-source-data): derived datums, normalized names, geocoded location fields, re-fit phases for two GESLA sources and three Hong Kong gauges whose clock is one hour early, UHSLC's positions for four TICON gauges that TICON places 17 to 49 km away, and harmonics fitted from DMI predictions.
+- **An indication that the material was modified**, pointing at [what this project changes](https://github.com/openwatersio/slackwater-database#modifications-to-source-data): derived datums, normalized names, geocoded location fields, re-fit phases for two GESLA sources and three Hong Kong gauges whose clock is one hour early, UHSLC's positions for four TICON gauges that TICON places 17 to 49 km away, SHOM’s longitude for Tubuai, Monaco as the country for Fontvieille and MonacoTG, and harmonics fitted from DMI predictions.
 
 JHOD stations name the Government Standard Terms of Use 2.0 and link the publisher's terms. JMA stations use the CC BY 4.0 option explicitly permitted by Public Data License 1.0; their credit includes the JMA source URL and editing notice.
 
@@ -279,3 +281,11 @@ const bytes = buildDatabase(
   { credits, constituents: db.constituents },
 );
 ```
+
+## Administrative regions
+
+Call `administrativeRegion(station)` with a database record. The optional result gives an ISO 3166-2 code, an English display name (`en`) and a German, French or Spanish display name (`local`) for that country's edition. These are reader-facing names, including Spanish forms such as Islas Baleares. Use `stationRoutes` for links. The display code does not determine the URL.
+
+The registry covers reviewed German, Spanish and French records, including alternate sources. Separately coded territories already have country labels. Monaco and the Antarctic gauges have no French region assignment. Unknown IDs, moved stations and conflicting codes return `undefined`. When the inventory test flags a change, verify the source position before editing the registry. A nearby town can be across a border.
+
+The codes follow [ISO 3166-2](https://www.iso.org/obp/ui/#search/code/). We checked German coordinates against [VG250, Länder, © BKG (2026)](https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-ebenen-stand-01-01-vg250-ebenen-01-01.html) ([dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0)) and compared French and Spanish assignments with [Natural Earth administrative boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/). Small islands and offshore gauges need separate checks. See [Alborán](https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/otros-espacios-protegidos-caracter-internacional/zepim/zepim-andalucia/zepim-isla-alboran-fondos-marinos-entorno), [Fontvieille](https://refmar.shom.fr/donnees/22) and [Tubuai](https://refmar.shom.fr/donnees/113).

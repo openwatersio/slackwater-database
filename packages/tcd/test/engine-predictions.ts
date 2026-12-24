@@ -7,6 +7,18 @@ import { createTidePredictor } from "@slackwater/engine";
 import type { Station } from "@slackwater/database";
 import type { TideEvent } from "./xtide.js";
 
+function referenceWindow(
+  start: Date,
+  end: Date,
+  firstOffset: number,
+  secondOffset: number,
+) {
+  return {
+    start: new Date(+start - Math.max(firstOffset, secondOffset) * 60_000),
+    end: new Date(+end - Math.min(firstOffset, secondOffset) * 60_000),
+  };
+}
+
 /**
  * Generate tide predictions from a reference station's harmonic constituents.
  *
@@ -42,13 +54,22 @@ export function getEnginePredictions(
     phase: hc.phase,
   }));
 
-  // Create tide predictor with Z₀ offset (MSL above MLLW)
-  const msl = station.datums?.["MSL"] ?? 0;
-  const mllw = station.datums?.["MLLW"] ?? 0;
-  const z0 = msl && mllw ? msl - mllw : false;
-
+  const datums = station.datums;
+  const chartDatum = station.chart_datum;
+  if (!chartDatum)
+    throw new Error(
+      `${station.id}: cannot compare heights without a chart datum`,
+    );
+  const msl = datums["MSL"];
+  const chartLevel = datums[chartDatum];
+  if (!Number.isFinite(msl) || !Number.isFinite(chartLevel))
+    throw new Error(
+      `${station.id}: cannot compare heights without finite MSL and ${chartDatum} levels`,
+    );
   const predictor = createTidePredictor(constituents, {
-    offset: z0,
+    offset: msl! - chartLevel!,
+    // XTide lists shallow turns that the engine's display threshold suppresses.
+    prominenceThreshold: 0,
   });
 
   // Get extreme predictions (high/low tides)
@@ -89,16 +110,15 @@ export function getSubordinatePredictions(
     );
   }
 
-  // Get reference station predictions
-  const refPredictions = getEnginePredictions(
-    referenceStation,
-    startDate,
-    endDate,
-  );
-
   const offsets = station.offsets;
   const timeHigh = offsets.time?.high ?? 0;
   const timeLow = offsets.time?.low ?? 0;
+  const window = referenceWindow(startDate, endDate, timeHigh, timeLow);
+  const refPredictions = getEnginePredictions(
+    referenceStation,
+    window.start,
+    window.end,
+  );
   const heightType = offsets.height?.type ?? "ratio";
   const heightHigh = offsets.height?.high ?? (heightType === "ratio" ? 1 : 0);
   const heightLow = offsets.height?.low ?? (heightType === "ratio" ? 1 : 0);
@@ -128,7 +148,9 @@ export function getSubordinatePredictions(
     };
   });
 
-  return subordinatePredictions;
+  return subordinatePredictions.filter(
+    ({ time }) => time >= startDate && time < endDate,
+  );
 }
 
 /**
@@ -186,21 +208,29 @@ export function getCurrentPredictions(
 
   const predictor = createTidePredictor(reference.harmonic_constituents, {
     offset: reference.current?.mean_flow ?? 0,
+    prominenceThreshold: 0,
   });
-  const extremes = predictor.getExtremesPrediction({
-    start: startDate,
-    end: endDate,
-  });
-
-  return extremes.map((extreme) => {
+  const window = referenceWindow(
+    startDate,
+    endDate,
+    offsets?.flood_time ?? 0,
+    offsets?.ebb_time ?? 0,
+  );
+  const extremes = predictor.getExtremesPrediction(window);
+  const events: TideEvent[] = [];
+  for (const extreme of extremes) {
     const flood = extreme.high;
+    if (flood ? extreme.level <= 0 : extreme.level >= 0) continue;
     const minutes = (flood ? offsets?.flood_time : offsets?.ebb_time) ?? 0;
     const ratio =
       (flood ? offsets?.flood_speed_ratio : offsets?.ebb_speed_ratio) ?? 1;
-    return {
-      time: new Date(extreme.time.getTime() + minutes * 60 * 1000),
+    const time = new Date(extreme.time.getTime() + minutes * 60_000);
+    if (time < startDate || time >= endDate) continue;
+    events.push({
+      time,
       type: flood ? "high" : "low",
       height: extreme.level * ratio,
-    };
-  });
+    });
+  }
+  return events;
 }

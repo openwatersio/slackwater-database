@@ -145,6 +145,15 @@ export interface StationData {
   // The chart datum key used as the vertical reference (e.g., "MLLW", "LAT")
   chart_datum?: string;
 
+  /** Stillwell gauge serving this tide record on its chart datum. */
+  stillwell_gauge?: string;
+  /** Dated observation of IWLS availability. Absence means unknown. */
+  chs_live?: { available: boolean; checked_at: string };
+  /** Five-digit public Canadian Hydrographic Service station code. */
+  chs_station_code?: string;
+  /** Pre-migration Slackwater CHS key. */
+  legacy_id?: string;
+
   // Source-reported analysis or datum period; TICON uses its constituent fit period.
   epoch?: {
     start: string; // Date in YYYY-MM-DD format
@@ -207,6 +216,14 @@ export interface CurrentData {
   minor_mean_flow?: number;
   /** Published major-axis azimuth, degrees true. */
   azimuth?: number;
+  /**
+   * The model's cross-axis flow is a large share of its flow along `azimuth`,
+   * so a strip drawn on that axis leaves much of the water out and apps draw a
+   * hodograph instead. The database build sets it on harmonic records from
+   * their own model (current-charts §10 in openwatersio/slackwater-ios);
+   * absent everywhere else.
+   */
+  rotary?: true;
   /** Id of the tide station whose extremes pair with this current, if any. */
   tide_reference?: string;
   magnitude_note?: string;

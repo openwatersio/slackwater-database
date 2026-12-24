@@ -177,6 +177,11 @@ table Current {
   minor_constituents: [Constituent];
   minor_mean_flow: float = null;  // knots; null is unknown, distinct from measured zero
   azimuth: float = null;          // major-axis degrees true
+  /// A harmonic record whose model's cross-axis flow reaches the cutoff share
+  /// of its flow along `azimuth`, so a strip drawn on that axis leaves much of
+  /// the water out (current-charts §10 in openwatersio/slackwater-ios).
+  /// False, and unwritten, everywhere else, including every subordinate.
+  rotary: bool;
 }
 
 table Source {
@@ -233,6 +238,12 @@ table Quality {
   /// The quality gates determine acceptance independently of this label.
   /// `issues` gives both heights.
   seasonal_dominant: bool;
+}
+
+/// Result of a dated check for recent IWLS observations at a CHS tide station.
+table ChsLive {
+  available: bool;
+  checked_at: string (required);
 }
 
 table Station {
@@ -294,6 +305,13 @@ table Station {
   datum_epoch: Epoch;
   datum_frame: DatumFrame;
   datum_coverage: DatumCoverage;
+  /// Stillwell gauge serving this tide record on its chart datum.
+  stillwell_gauge: string;
+  chs_live: ChsLive;
+  /// Public Canadian Hydrographic Service station code, preserving leading zeroes.
+  chs_station_code: string;
+  /// Pre-migration Slackwater CHS key for resolving saved station references.
+  legacy_id: string;
 }
 
 root_type Root;

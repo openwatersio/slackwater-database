@@ -51,6 +51,10 @@ public struct StationInput: Sendable, Equatable {
   public var datums: [String: Double]
   public var datumsSource: StationDatumsSource?
   public var chartDatum: String?
+  public var stillwellGauge: String?
+  public var chsStationCode: String?
+  public var legacyId: String?
+  public var chsLive: ChsLive?
   public var datumFrame: StationDatumFrame?
   public var datumCoverage: StationDatumCoverage?
   public var epoch: StationEpoch?
@@ -108,6 +112,10 @@ public struct StationInput: Sendable, Equatable {
       datumsSource: raw.datumsSource == .observed
         ? .observed : raw.datumsSource == .harmonic ? .harmonic : nil,
       chartDatum: station.chartDatum,
+      stillwellGauge: station.stillwellGauge,
+      chsStationCode: station.chsStationCode,
+      legacyId: station.legacyId,
+      chsLive: station.chsLive,
       datumFrame: station.storedDatumFrame,
       datumCoverage: station.storedDatumCoverage,
       epoch: station.storedEpoch,
@@ -161,6 +169,10 @@ public struct StationInput: Sendable, Equatable {
     datums: [String: Double] = [:],
     datumsSource: StationDatumsSource? = nil,
     chartDatum: String? = nil,
+    stillwellGauge: String? = nil,
+    chsStationCode: String? = nil,
+    legacyId: String? = nil,
+    chsLive: ChsLive? = nil,
     datumFrame: StationDatumFrame? = nil,
     datumCoverage: StationDatumCoverage? = nil,
     epoch: StationEpoch? = nil,
@@ -200,6 +212,10 @@ public struct StationInput: Sendable, Equatable {
     self.datums = datums
     self.datumsSource = datumsSource
     self.chartDatum = chartDatum
+    self.stillwellGauge = stillwellGauge
+    self.chsStationCode = chsStationCode
+    self.legacyId = legacyId
+    self.chsLive = chsLive
     self.datumFrame = datumFrame
     self.datumCoverage = datumCoverage
     self.epoch = epoch
@@ -717,6 +733,7 @@ private struct DatabaseWriter {
     Slackwater_Current.addVectorOf(minorConstituents: minor, &fbb)
     Slackwater_Current.add(minorMeanFlow: c.minorMeanFlow.map { Float($0) }, &fbb)
     Slackwater_Current.add(azimuth: c.azimuth.map { Float($0) }, &fbb)
+    if c.rotary { Slackwater_Current.add(rotary: true, &fbb) }
     return Slackwater_Current.endCurrent(&fbb, start: start)
   }
 
@@ -750,6 +767,16 @@ private struct DatabaseWriter {
     let continent = str(s.continent)
     let context = str(s.context)
     let chartDatum = str(s.chartDatum)
+    let stillwellGauge = str(s.stillwellGauge)
+    let chsStationCode = str(s.chsStationCode)
+    let legacyId = str(s.legacyId)
+    var chsLive = Offset()
+    if let live = s.chsLive {
+      let checkedAt = str(live.checkedAt)
+      chsLive = Slackwater_ChsLive.createChsLive(
+        &fbb, available: live.available, checkedAtOffset: checkedAt
+      )
+    }
     let disclaimers = str(s.disclaimers)
     let aliases =
       s.aliases.isEmpty ? Offset() : sharedStrings(unique(s.aliases.map { $0.lowercased() }))
@@ -786,6 +813,10 @@ private struct DatabaseWriter {
     case nil: break
     }
     Slackwater_Station.add(chartDatum: chartDatum, &fbb)
+    Slackwater_Station.add(stillwellGauge: stillwellGauge, &fbb)
+    Slackwater_Station.add(chsStationCode: chsStationCode, &fbb)
+    Slackwater_Station.add(legacyId: legacyId, &fbb)
+    Slackwater_Station.add(chsLive: chsLive, &fbb)
     Slackwater_Station.add(offsets: offsets, &fbb)
     Slackwater_Station.add(current: current, &fbb)
     Slackwater_Station.add(epoch: epoch, &fbb)
@@ -894,6 +925,17 @@ private func requireIdentity(_ station: StationInput) throws {
     minor.contains(where: { $0.name.isEmpty || !$0.amplitude.isFinite || !$0.phase.isFinite })
   {
     throw StationDatabaseBuildError("\(id): invalid minor constituents")
+  }
+  // The class describes a record's own minor-axis model, as the TypeScript
+  // builder requires.
+  if let current = station.current, current.rotary,
+    station.type == .subordinate || station.constituents.isEmpty
+      || (current.minorConstituents ?? []).isEmpty || current.offsets != nil
+      || current.chsFit != nil
+  {
+    throw StationDatabaseBuildError(
+      "\(id): only a harmonic record with major and minor-axis constants and no subordinate offsets or CHS fit can be rotary"
+    )
   }
   for (field, value) in [
     ("name", station.name), ("timezone", station.timezone), ("continent", station.continent),

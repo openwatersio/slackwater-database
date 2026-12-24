@@ -135,7 +135,7 @@ CHS publishes tidal currents at exactly 30 stations nationally, and twenty are h
 
 The stations this repo owns are its own factual registry of tide and current stations, independently authored and reviewed field by field. Contributors obtain and verify each fact from charts, gazetteers, fitting output, direct observation or other documented sources, then write the station file. Provider records enter the database through their own documented import pipelines under `sources/`, not through this registry, and agreement with a provider coordinate does not replace independent authoring and review.
 
-**Never redistribute a provider station export or include a provider-minted identifier.**
+**Never redistribute a provider station export.**
 
 Where each field of an owned station comes from:
 
@@ -146,16 +146,14 @@ Where each field of an owned station comes from:
 - Kind (`stations/tide/` or `stations/current/`): this project's editorial classification against the membership rules above, not a field copied from a provider.
 - `tide_reference` and `derived.reference`: an editorial pairing. The nearest tide reference port in the gate's tidal regime, chosen from the positions in these files and, where one exists, confirmed against published secondary-reference practice. Both sides are this repo's own ids, never a provider handle.
 - `position`: independently derived and verified by a person. Current-gate positions come from the chs-constituents fitting pipeline and currents-vault pass frontmatter, cross-checked against chs-constituents/stations/salish-sea.json. Tide reference-port positions come from CHS's public prediction-station list, matched by position and confirmed in water by the coastline audit. Both are a hand-picked set of factual coordinates that agree with CHS, not a copy of a CHS station export. This is about authoring: how a person sourced a coordinate once.
-- Provider id: deliberately absent. An owned record carries no provider-minted identifier, not even as a reference. A station file may also list provider records beside it (a TICON relay of the same gauge, say); those belong to an imported dataset under its own licence, not to the owned record. Whoever holds a licence to a provider's API resolves its opaque handle at runtime, and the handle never enters this repository. A consumer joins an owned station to live data by name or by position: `signalk-currents` folds the name, with `aliases` covering a provider rename, and `slackwater-web` takes the position within 3 km and lets a name mismatch warn but not gate. Both are safe only after filtering the provider's list to the series wanted: CHS publishes a current station and a tide gauge both named "Porlier Pass", and another pair named "Seymour Narrows", and the tide station Duffus Point sits at the same coordinates as the Big Bras D'Or current station. Inside a series-filtered list both keys resolve every gate uniquely.
+- CHS station code: the release's `chs_station_code` cross-references the five-digit code on the public CHS station page. The code lives in the [reviewed cross-reference](../metadata/PROVENANCE.md#chs-station-codes). Slackwater IDs still key the registry and fitted models. Clients can use the code to look up IWLS's opaque request handle at runtime.
 
-The names, contexts and positions are this project's work, and the one field that would point into a provider's system is the one it does not ship.
-
-`sources/chs/stations.json` is an import pipeline, not part of this registry. It lists every live CHS tide station the registry does not own, with a name, aliases and position for each; it carries no IWLS station code, constituents, datums or predictions, and a consumer resolves the IWLS code at runtime by position. Its ids are the ones Slackwater iOS ships, because devices key fitted models by them, and they stay stable across IWLS refreshes by position and then by name (see [sources/chs/README.md](../sources/chs/README.md)).
+`sources/chs/stations.json` holds the names, aliases and positions of CHS tide identities outside the curated registry. Its Slackwater IDs stay stable across IWLS refreshes by position and then by name. The separate cross-reference covers both collections. See [sources/chs/README.md](../sources/chs/README.md).
 
 Every owned station is reviewed by a person before it lands. Release validation audits positions against the coastline and records each in the station's `computed` block, so a moved position shows in the diff. That review is what turns overlapping facts into this project's own verified work. When adding or correcting an owned station:
 
 - Do not paste a row from a provider's station export. Obtain the name, context and position independently and write them yourself.
-- Do not add a provider id. A workflow that needs the provider's handle resolves it at runtime under its own licence.
+- Record public CHS codes through the cross-reference checker. Resolve opaque API handles at runtime.
 - When a station's facts come from somewhere other than the sources above, say where in a comment in its file, as Boundary Pass does.
 
 Reference data the build derives fields from (GeoNames places, OpenStreetMap water bodies, Marine Regions maritime zones) and the pinned UHSLC relay metadata are described in [metadata/PROVENANCE.md](../metadata/PROVENANCE.md).

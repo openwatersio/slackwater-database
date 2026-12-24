@@ -6,9 +6,8 @@
 // The tarball lands in <directory>, by default the repo's tmp/pack. `npm pack`
 // runs the package's prepare script, which is the full build.
 //
-// The package is stamped with the version a release dispatched today would
-// publish, as publish.yml derives it, so a consumer that reads the release
-// date from the version sees one. package.json is restored afterwards.
+// The release workflow and this local pack use the same UTC version.
+// Local packing restores the original package.json afterwards.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -17,7 +16,7 @@ const root = join(import.meta.dirname, "..", "..", "..");
 const destination = resolve(process.argv[2] ?? join(root, "tmp", "pack"));
 const manifest = join(import.meta.dirname, "..", "package.json");
 
-/** publish.yml's "Set version" step: the floor's last segment becomes the UTC
+/** The floor's last segment becomes the UTC
  *  date, and a prerelease floor must stay a prerelease. */
 export function releaseVersion(floor: string, now = new Date()): string {
   const date = now.toISOString().slice(0, 10).replaceAll("-", "");

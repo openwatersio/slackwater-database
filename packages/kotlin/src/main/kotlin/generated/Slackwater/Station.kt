@@ -369,6 +369,57 @@ internal class Station : Table() {
             null
         }
     }
+    /**
+     * Stillwell gauge serving this tide record on its chart datum.
+     */
+    val stillwellGauge : String?
+        get() {
+            val o = __offset(72)
+            return if (o != 0) {
+                __string(o + bb_pos)
+            } else {
+                null
+            }
+        }
+    val stillwellGaugeAsByteBuffer : ByteBuffer get() = __vector_as_bytebuffer(72, 1)
+    fun stillwellGaugeInByteBuffer(_bb: ByteBuffer) : ByteBuffer = __vector_in_bytebuffer(_bb, 72, 1)
+    val chsLive : Slackwater.ChsLive? get() = chsLive(Slackwater.ChsLive())
+    fun chsLive(obj: Slackwater.ChsLive) : Slackwater.ChsLive? {
+        val o = __offset(74)
+        return if (o != 0) {
+            obj.__assign(__indirect(o + bb_pos), bb)
+        } else {
+            null
+        }
+    }
+    /**
+     * Public Canadian Hydrographic Service station code, preserving leading zeroes.
+     */
+    val chsStationCode : String?
+        get() {
+            val o = __offset(76)
+            return if (o != 0) {
+                __string(o + bb_pos)
+            } else {
+                null
+            }
+        }
+    val chsStationCodeAsByteBuffer : ByteBuffer get() = __vector_as_bytebuffer(76, 1)
+    fun chsStationCodeInByteBuffer(_bb: ByteBuffer) : ByteBuffer = __vector_in_bytebuffer(_bb, 76, 1)
+    /**
+     * Pre-migration Slackwater CHS key for resolving saved station references.
+     */
+    val legacyId : String?
+        get() {
+            val o = __offset(78)
+            return if (o != 0) {
+                __string(o + bb_pos)
+            } else {
+                null
+            }
+        }
+    val legacyIdAsByteBuffer : ByteBuffer get() = __vector_as_bytebuffer(78, 1)
+    fun legacyIdInByteBuffer(_bb: ByteBuffer) : ByteBuffer = __vector_in_bytebuffer(_bb, 78, 1)
     override fun keysCompare(o1: Int, o2: Int, _bb: ByteBuffer) : Int {
          return compareStrings(__offset(4, o1, _bb), __offset(4, o2, _bb), _bb)
     }
@@ -378,10 +429,14 @@ internal class Station : Table() {
             _bb.order(ByteOrder.LITTLE_ENDIAN)
             return (obj.__assign(_bb.getInt(_bb.position()) + _bb.position(), _bb))
         }
-        fun createStation(builder: FlatBufferBuilder, idOffset: Int, nameOffset: Int, kind: UByte, type: UByte, latitude: Double, longitude: Double, timezoneOffset: Int, regionOffset: Int, countryOffset: Int, continentOffset: Int, aliasesOffset: Int, accepted: Boolean, score: UByte, constituentsOffset: Int, datumsOffset: Int, datumsSource: UByte, chartDatumOffset: Int, offsetsOffset: Int, currentOffset: Int, epochOffset: Int, qualityOffset: Int, sourceOffset: Int, licenseOffset: Int, disclaimersOffset: Int, attributionOffset: Int, localityOffset: Int, regionCodeOffset: Int, countryCodeOffset: Int, contextOffset: Int, contextDerived: Boolean, citiesOffset: Int, datumEpochOffset: Int, datumFrame: UByte, datumCoverageOffset: Int) : Int {
-            builder.startTable(34)
+        fun createStation(builder: FlatBufferBuilder, idOffset: Int, nameOffset: Int, kind: UByte, type: UByte, latitude: Double, longitude: Double, timezoneOffset: Int, regionOffset: Int, countryOffset: Int, continentOffset: Int, aliasesOffset: Int, accepted: Boolean, score: UByte, constituentsOffset: Int, datumsOffset: Int, datumsSource: UByte, chartDatumOffset: Int, offsetsOffset: Int, currentOffset: Int, epochOffset: Int, qualityOffset: Int, sourceOffset: Int, licenseOffset: Int, disclaimersOffset: Int, attributionOffset: Int, localityOffset: Int, regionCodeOffset: Int, countryCodeOffset: Int, contextOffset: Int, contextDerived: Boolean, citiesOffset: Int, datumEpochOffset: Int, datumFrame: UByte, datumCoverageOffset: Int, stillwellGaugeOffset: Int, chsLiveOffset: Int, chsStationCodeOffset: Int, legacyIdOffset: Int) : Int {
+            builder.startTable(38)
             addLongitude(builder, longitude)
             addLatitude(builder, latitude)
+            addLegacyId(builder, legacyIdOffset)
+            addChsStationCode(builder, chsStationCodeOffset)
+            addChsLive(builder, chsLiveOffset)
+            addStillwellGauge(builder, stillwellGaugeOffset)
             addDatumCoverage(builder, datumCoverageOffset)
             addDatumEpoch(builder, datumEpochOffset)
             addCities(builder, citiesOffset)
@@ -416,7 +471,7 @@ internal class Station : Table() {
             addKind(builder, kind)
             return endStation(builder)
         }
-        fun startStation(builder: FlatBufferBuilder) = builder.startTable(34)
+        fun startStation(builder: FlatBufferBuilder) = builder.startTable(38)
         fun addId(builder: FlatBufferBuilder, id: Int)  {
             builder.addOffset(id)
             builder.slot(0)
@@ -472,6 +527,10 @@ internal class Station : Table() {
         fun addDatumEpoch(builder: FlatBufferBuilder, datumEpoch: Int) = builder.addOffset(31, datumEpoch, 0)
         fun addDatumFrame(builder: FlatBufferBuilder, datumFrame: UByte) = builder.addByte(32, datumFrame.toByte(), 0)
         fun addDatumCoverage(builder: FlatBufferBuilder, datumCoverage: Int) = builder.addOffset(33, datumCoverage, 0)
+        fun addStillwellGauge(builder: FlatBufferBuilder, stillwellGauge: Int) = builder.addOffset(34, stillwellGauge, 0)
+        fun addChsLive(builder: FlatBufferBuilder, chsLive: Int) = builder.addOffset(35, chsLive, 0)
+        fun addChsStationCode(builder: FlatBufferBuilder, chsStationCode: Int) = builder.addOffset(36, chsStationCode, 0)
+        fun addLegacyId(builder: FlatBufferBuilder, legacyId: Int) = builder.addOffset(37, legacyId, 0)
         fun endStation(builder: FlatBufferBuilder) : Int {
             val o = builder.endTable()
                 builder.required(o, 4)
