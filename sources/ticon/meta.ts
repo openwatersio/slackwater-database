@@ -83,8 +83,8 @@ export function matchMetadata(
   return matched;
 }
 
-// GESLA-4, and so TICON-4, places these UHSLC research-quality records
-// kilometres from their gauges. Each takes the position UHSLC publishes for the
+// GESLA-4, and so TICON-4, places some UHSLC research-quality records
+// kilometres from their gauges. Each UHSLC entry takes the position UHSLC publishes for the
 // same series (uhslc-metadata.json), where a sea-level network's own station
 // list also places the gauge. `published` is TICON's position, so a TICON
 // release that moves or drops the record stops the import instead of being
@@ -93,6 +93,12 @@ export const POSITION_CORRECTIONS: Record<
   string,
   { published: Position; corrected: Position }
 > = {
+  // TICON repeats latitude as longitude. SHOM's station sheet and CMEMS
+  // agree to five decimals. https://refmar.shom.fr/donnees/113
+  "tubuai-113-fra-refmar": {
+    published: { lat: -23.341768, lon: -23.341768 },
+    corrected: { lat: -23.341768, lon: -149.475536 },
+  },
   // IOC's sea level monitoring lists Tasiilaq Harbour (tasw) at 65.614, -37.626,
   // and DMI's Tasiilaq gauge (dmi/2992310) is 0.4 km away. TICON's position is
   // 29 km east.
@@ -157,6 +163,14 @@ export function checkCorrections(positions: Map<string, Position>): void {
 }
 
 export function correctCountry(id: string, published: string): string {
+  // SHOM lists Fontvieille in Monaco. Both positions lie in Monaco.
+  // https://refmar.shom.fr/donnees/22
+  if (
+    (published === "France" || published === "FRA") &&
+    (id === "monaco_fontvieille-22-fra-refmar" ||
+      id === "monacotg_60minute-mon-fra-cmems")
+  )
+    return "Monaco";
   // IOC station catalogue: SSC-kaoh (UHSLC 340) and SSC-keel (UHSLC 341).
   if (
     id === "kaohsiung-340a-chn-uhslc_rq" ||

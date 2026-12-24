@@ -1,18 +1,60 @@
+# PSMSL 2217 identifies SHOM as the source and links UHSLC 456 as its
+# fast-delivery series. IOC SSC-tubua also identifies 456. The CMEMS
+# position agrees with SHOM 113 within a metre. Keep each record's datum.
+# https://psmsl.org/data/obtaining/stations/2217.php
+# https://www.ioc-sealevelmonitoring.org/ssc/stationdetails.php?id=SSC-tubua
+# https://refmar.shom.fr/donnees/113
 sources:
   - ticon/tubuai-113-fra-refmar
+  - ticon/tubuai-456-fra-uhslc_fd
+  - ticon/tubuaitg_60minute-tub-fra-cmems
+redirect_from:
+  - /tides/fr/tubuai-austral-islands/
+  - /tides/fr/tubuai-ticon-tubuai-456-fra-uhslc-fd/
+  - /tides/fr/tubuai-ticon-tubuaitg-60minute-tub-fra-cmems/
 # Written by `npm run stations`. Do not edit.
 computed:
   sources:
     ticon/tubuai-113-fra-refmar:
-      position: [-23.341768, -23.341768]
+      position: [-23.341768, -149.475536]
       coastline: unverifiable
       quality:
         accepted: true
-        score: 95
+        score: 80
         factors:
           epoch: 0.797
           recency: 0.98
           source: 0.949
           quality: 1
           amplitude: 1
-          coverage: 1
+          coverage: 0
+    ticon/tubuai-456-fra-uhslc_fd:
+      position: [-23.342, -149.475]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: ticon/tubuai-113-fra-refmar
+        score: 72
+        factors:
+          epoch: 0.34
+          recency: 0.99
+          source: 0.99
+          quality: 1
+          amplitude: 1
+          coverage: 0.001
+    ticon/tubuaitg_60minute-tub-fra-cmems:
+      position: [-23.34177, -149.47554]
+      coastline: unverifiable
+      quality:
+        accepted: false
+        reason: duplicate
+        redundant: ticon/tubuai-113-fra-refmar
+        score: 61
+        factors:
+          epoch: 0.797
+          recency: 0.98
+          source: 0.02
+          quality: 1
+          amplitude: 1
+          coverage: 0

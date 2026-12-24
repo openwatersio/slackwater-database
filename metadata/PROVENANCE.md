@@ -63,9 +63,13 @@ A new station takes its country from the **Marine Regions Maritime Boundaries Ge
 
 Neither snapshot is included in the published database or npm package. Only the derived `context` and country fields reach the TCDB, and neither source publishes tide or current stations.
 
+## TICON position and country corrections
+
+[SHOM station 113](https://refmar.shom.fr/donnees/113) supplies the Tubuai position in `POSITION_CORRECTIONS`. The CMEMS relay agrees to five decimal places. [SHOM station 22](https://refmar.shom.fr/donnees/22) identifies the country of the Fontvieille gauge as Monaco.
+
 ## UHSLC relay metadata
 
-`sources/ticon/uhslc-metadata.json` pins five fields (station name, position, current data provider, originator number, last update) from the per-station metadata the University of Hawaii Sea Level Center publishes with its research-quality records, the Joint Archive for Sea Level (Caldwell, Merrifield and Thompson, 2015, NOAA NCEI, https://doi.org/10.7289/V5V40S7W). It matches a TICON relay to the gauge it copies, and it supplies the position for the four TICON records `POSITION_CORRECTIONS` in `sources/ticon/meta.ts` corrects (see [sources/ticon/README.md](../sources/ticon/README.md#positions)). Those four positions are the only part of it that reaches the published database or npm package. `sources/ticon/fetch-uhslc-metadata.ts` refreshes it; review the diff before committing.
+`sources/ticon/uhslc-metadata.json` pins five fields (station name, position, current data provider, originator number, last update) from the per-station metadata the University of Hawaii Sea Level Center publishes with its research-quality records, the Joint Archive for Sea Level (Caldwell, Merrifield and Thompson, 2015, NOAA NCEI, https://doi.org/10.7289/V5V40S7W). It matches a TICON relay to the gauge it copies, and it supplies the position for the UHSLC records `POSITION_CORRECTIONS` in `sources/ticon/meta.ts` corrects (see [sources/ticon/README.md](../sources/ticon/README.md#positions)). Those UHSLC positions are the only part of it that reaches the published database or npm package. `sources/ticon/fetch-uhslc-metadata.ts` refreshes it; review the diff before committing.
 
 ## CHS current results
 

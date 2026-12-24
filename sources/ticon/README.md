@@ -82,7 +82,7 @@ npm run refresh:uhslc -w sources/ticon
 
 ## Positions
 
-A record takes TICON's position, which matches the GESLA-4 metadata TICON ships in `meta.csv`. That metadata places a few UHSLC research-quality records kilometres from their gauges, so `POSITION_CORRECTIONS` in [meta.ts](meta.ts) moves each to the position UHSLC publishes for the same series in [uhslc-metadata.json](uhslc-metadata.json). A sea-level network's own station list places each gauge there too:
+A record takes TICON's position, which matches the GESLA-4 metadata TICON ships in `meta.csv`. That metadata places a few UHSLC research-quality records kilometres from their gauges, so `POSITION_CORRECTIONS` in [meta.ts](meta.ts) moves each affected UHSLC record to the position UHSLC publishes for the same series in [uhslc-metadata.json](uhslc-metadata.json). A sea-level network's own station list places each gauge there too:
 
 | Record            | TICON's position             | Station list placing the gauge at UHSLC's position                                                                           |
 | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -92,6 +92,10 @@ A record takes TICON's position, which matches the GESLA-4 metadata TICON ships 
 | Alotau (069A)     | 17 km north                  | [PSMSL](https://psmsl.org/data/obtaining/stations/1607.php) 1607, Alotau, 0.4 km away                                        |
 
 The record's timezone, its place names and quality's duplicate checks use the corrected position. Each entry also holds TICON's position, and the import stops when TICON drops the record or publishes it somewhere else, so a TICON release that changes it is reviewed rather than overwritten. A record UHSLC places elsewhere keeps TICON's position until another station list confirms UHSLC's: at Chuuk (054A), NOAA's own record of the gauge agrees with TICON. See [#371](https://github.com/openwatersio/slackwater-database/issues/371).
+
+For Tubuai, TICON repeats the latitude as the longitude. [SHOM station 113](https://refmar.shom.fr/donnees/113) gives −23.341768, −149.475536. The CMEMS TubuaiTG record agrees to five decimal places. The import stops for review when TICON changes the published position.
+
+[SHOM station 22](https://refmar.shom.fr/donnees/22) is in Monaco. The importer corrects the French country label on the Fontvieille and MonacoTG records while preserving their source IDs.
 
 ## Constituent names
 
