@@ -52,7 +52,7 @@ const predictor = createTidePredictor(station.harmonic_constituents, {
 
 `node_corrections` is `"iho"`, `"schureman"` or `"foreman"`. Foreman's formulas take a latitude, `node_corrections_latitude`: the station's own, or its reference's for a tide subordinate. It is undefined for the other sets, which the engine refuses a latitude with. Predicting with `"foreman"` needs `@slackwater/engine` 1.0.0-beta.15 or later. `constituent_definitions` is undefined for a file written before definitions were stored. See [constituent definitions](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#constituent-definitions).
 
-Use `@slackwater/engine` 1.0.0-beta.14 or later for the stored M1 constants. The package declares this baseline as an optional peer dependency. The stored definitions do not carry the engine's M1 nodal correction. See [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
+Use `@slackwater/engine` 2.0.0-beta.1 or later. The package declares this baseline as an optional peer dependency. The constants fitted here follow that engine's IHO amplitude factors and M1 nodal correction, which the stored definitions do not carry. See [format version](https://github.com/openwatersio/slackwater-database/blob/main/docs/database-format.md#format-version).
 
 The loader also accepts a source:
 
