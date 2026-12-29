@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { astro, createTidePredictor } from "@slackwater/engine";
 import crosswalk from "../ticon-originators.json" with { type: "json" };
 import {
   buildStation,
+  greenwichLag,
   parseHarmonics,
   parseInventory,
   parsePredictions,
@@ -78,6 +80,35 @@ describe("JHOD source", () => {
     expect(() => resolveConstituent("UNKNOWN", 28.9841042)).toThrow(
       /constituent/i,
     );
+  });
+
+  // V0, f and u of M1 from Ino & Tsuchiya (2022), Table 1 and section 2.1.2:
+  // https://www1.kaiho.mlit.go.jp/kenkyu/report/rhr60/rhr60_r_01.pdf
+  it("predicts M1 as JHOD publishes it, whatever the perigee", () => {
+    const predictor = createTidePredictor([
+      { name: "M1C", amplitude: 1, phase: greenwichLag("M1C", 0, 0) },
+    ]);
+    const rad = Math.PI / 180;
+    for (let year = 2019; year <= 2027; year++) {
+      const time = new Date(Date.UTC(year, 6, 2, 5));
+      const a = astro(time);
+      const N = a.N.value * rad;
+      const p = a.p.value * rad;
+      const x = 2 * Math.cos(p) + 0.4 * Math.cos(p - N);
+      const y = Math.sin(p) + 0.2 * Math.sin(p - N);
+      const v = (15 * 5 - a.s.value + a.h.value + 90) * rad;
+      expect(predictor.getWaterLevelAtTime({ time }).level).toBeCloseTo(
+        Math.hypot(x, y) * Math.cos(v + Math.atan2(y, x)),
+        3,
+      );
+    }
+  });
+
+  it("stores M1's lag on the catalogue's M1C, 90° on from the published one", () => {
+    const m1 = parseHarmonics(html(), sasebo()).constituents.find(
+      (c) => c.name === "M1C",
+    )!;
+    expect(m1.phase).toBeCloseTo(201.57 - sasebo().longitude + 90, 9);
   });
 
   it("keeps a measured zero and rejects missing, negative and duplicate amplitudes", () => {

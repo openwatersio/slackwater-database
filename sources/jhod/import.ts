@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import {
+  copyFile,
   mkdir,
   mkdtemp,
   readFile,
@@ -13,17 +14,21 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DATA_DIR, withPublishedPrecision } from "@slackwater/stations";
 import {
+  applyCorrection,
   buildStation,
   constantsUrl,
   gaugeUrl,
   INDEX_URL,
+  isCorrected,
   parseHarmonics,
   parseInventory,
   type Gauge,
+  type Harmonics,
 } from "./jhod.ts";
 
 export const FIXTURES_DIR = join(import.meta.dirname, "fixtures");
-type File = { path: string; url: string; sha256: string };
+/** `retrievedAt` is set on a page fetched apart from the rest of the snapshot. */
+type File = { path: string; url: string; sha256: string; retrievedAt?: string };
 type Manifest = { retrievedAt: string; files: File[] };
 const digest = (body: Uint8Array) =>
   createHash("sha256").update(body).digest("hex");
@@ -71,7 +76,7 @@ export async function verifySnapshot(dir = FIXTURES_DIR) {
   const contents = new Map<string, string>();
   for (const file of manifest.files) {
     if (
-      !/^(?:index|explanation|terms|\d{4}-(?:gauge|constants))\.html$/.test(
+      !/^(?:index|explanation|terms|\d{4}-(?:gauge|constants|correction))\.html$/.test(
         file.path,
       ) ||
       contents.has(file.path)
@@ -80,7 +85,11 @@ export async function verifySnapshot(dir = FIXTURES_DIR) {
     const bytes = await readFile(join(dir, file.path));
     if (digest(bytes) !== file.sha256)
       throw new Error(`Checksum mismatch: ${file.path}`);
-    contents.set(file.path, bytes.toString("utf8"));
+    // The correction notice is an Excel export in Shift_JIS; every other page is UTF-8.
+    const encoding = file.path.endsWith("-correction.html")
+      ? "shift_jis"
+      : "utf-8";
+    contents.set(file.path, new TextDecoder(encoding).decode(bytes));
   }
   const required = (path: string) => {
     const body = contents.get(path);
@@ -92,13 +101,21 @@ export async function verifySnapshot(dir = FIXTURES_DIR) {
   const gauges = parseInventory(required("index.html"));
   const harmonics = gauges.flatMap((gauge) => {
     const html = required(`${gauge.id}-gauge.html`);
-    return hasHarmonics(gauge, html)
-      ? [parseHarmonics(required(`${gauge.id}-constants.html`), gauge)]
-      : [];
+    if (!hasHarmonics(gauge, html)) return [];
+    const published = parseHarmonics(
+      required(`${gauge.id}-constants.html`),
+      gauge,
+    );
+    const correction = contents.get(`${gauge.id}-correction.html`);
+    return [
+      correction === undefined
+        ? published
+        : applyCorrection(published, correction),
+    ];
   });
   if (!harmonics.length)
     throw new Error("No JHOD harmonic stations in snapshot");
-  return { harmonics, contents };
+  return { manifest, harmonics, contents };
 }
 
 async function withOutputLock<T>(
@@ -178,10 +195,33 @@ export async function refreshSnapshot(
         "https://www1.kaiho.mlit.go.jp/TIDE/harmonic/kaisetsu.html",
       );
       await get("terms.html", "https://www1.kaiho.mlit.go.jp/copyright.html");
+      const published = new Map<string, Harmonics>();
       for (const gauge of gauges) {
         const html = await get(`${gauge.id}-gauge.html`, gaugeUrl(gauge.id));
         if (hasHarmonics(gauge, html))
-          await get(`${gauge.id}-constants.html`, constantsUrl(gauge.id));
+          published.set(
+            gauge.id,
+            parseHarmonics(
+              await get(`${gauge.id}-constants.html`, constantsUrl(gauge.id)),
+              gauge,
+            ),
+          );
+      }
+      const previous = existsSync(join(dir, "manifest.json"))
+        ? await verifySnapshot(dir)
+        : undefined;
+      // A correction notice stays until the gauge's own page gives its constants.
+      // verifySnapshot refuses it beside a page that gives neither of its tables.
+      for (const file of previous?.manifest.files ?? []) {
+        const id = /^(\d{4})-correction\.html$/.exec(file.path)?.[1];
+        const page = id === undefined ? undefined : published.get(id);
+        if (!page || isCorrected(page, previous!.contents.get(file.path)!))
+          continue;
+        await copyFile(join(dir, file.path), join(stage, file.path));
+        files.push({
+          ...file,
+          retrievedAt: file.retrievedAt ?? previous!.manifest.retrievedAt,
+        });
       }
       await writeFile(
         join(stage, "manifest.json"),
@@ -193,8 +233,7 @@ export async function refreshSnapshot(
       );
       const next = await verifySnapshot(stage);
       const previousPaths: string[] = [];
-      if (existsSync(join(dir, "manifest.json"))) {
-        const previous = await verifySnapshot(dir);
+      if (previous) {
         previousPaths.push(...previous.contents.keys());
         checkWithdrawals(
           previous.harmonics.map((h) => h.id),

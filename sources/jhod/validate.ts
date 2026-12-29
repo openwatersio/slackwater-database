@@ -42,7 +42,7 @@ export async function validate(dir = FIXTURES_DIR, dataDir = DATA_DIR) {
       );
       const maximum = Math.max(...errors.map(Math.abs));
       // Project regression limits, not a claim about the publisher's prediction uncertainty.
-      if (!Number.isFinite(rmse) || rmse > 0.03 || maximum > 0.05)
+      if (!Number.isFinite(rmse) || rmse > 0.012 || maximum > 0.025)
         throw new Error(
           `${h.id}: JHOD prediction comparison failed (RMSE ${rmse}, max ${maximum} m)`,
         );

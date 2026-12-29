@@ -124,8 +124,165 @@ describe("JHOD pinned import", () => {
   it("matches the publisher's hourly predictions at all 20 stations", async () => {
     const results = await validate();
     expect(results).toHaveLength(20);
-    expect(Math.max(...results.map((r) => r.maximum))).toBeLessThan(0.05);
-    expect(Math.max(...results.map((r) => r.rmse))).toBeLessThan(0.03);
+    expect(Math.max(...results.map((r) => r.maximum))).toBeLessThan(0.025);
+    expect(Math.max(...results.map((r) => r.rmse))).toBeLessThan(0.012);
+  });
+
+  it("rejects M1 stored 90° away, on the lag JHOD publishes", async () => {
+    const root = await mkdtemp(join(tmpdir(), "jhod-test-"));
+    try {
+      const out = join(root, "jhod");
+      await cp(new URL("../../../data/jhod", import.meta.url), out, {
+        recursive: true,
+      });
+      for (const name of await readdir(out)) {
+        const station = JSON.parse(await readFile(join(out, name), "utf8"));
+        const m1 = station.harmonic_constituents.find(
+          (c: { name: string }) => c.name === "M1C",
+        );
+        m1.phase = (m1.phase + 270) % 360;
+        await writeFile(join(out, name), JSON.stringify(station));
+      }
+      await expect(validate(FIXTURES_DIR, root)).rejects.toThrow(
+        /prediction comparison failed/,
+      );
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  // Holds whether 0057's pinned page is the withdrawn table under JHOD's notice,
+  // or the corrected one without it.
+  it("gives Miyakejima the constants JHOD corrected", async () => {
+    const { harmonics, contents } = await verifySnapshot();
+    const miyakejima = harmonics.find((h) => h.id === "0057")!;
+    expect(
+      miyakejima.constituents.find((c) => c.name === "M2")!.amplitude,
+    ).toBe(0.3415);
+    // The period stated beside the withdrawn table is another gauge's.
+    expect("epoch" in miyakejima).toBe(!contents.has("0057-correction.html"));
+  });
+
+  describe("refreshing a gauge whose constants a notice corrects", () => {
+    const M2 = "81.21";
+    const withM2 = (page: string, amplitude: string) =>
+      page.replace(M2, amplitude);
+
+    /** Shift_JIS bytes, which the notice is published in. */
+    function shiftJis(html: string) {
+      const decoder = new TextDecoder("shift_jis");
+      const codes = new Map<string, number[]>();
+      for (let high = 0x81; high <= 0x9f; high++)
+        for (let low = 0x40; low <= 0xfc; low++)
+          codes.set(decoder.decode(new Uint8Array([high, low])), [high, low]);
+      return Buffer.from(
+        [...html].flatMap((c) => codes.get(c) ?? [c.charCodeAt(0)]),
+      );
+    }
+
+    /** A notice, laid out as JHOD's, that corrects `wrong` to `correct`. */
+    function noticeFor(wrong: string, correct: string) {
+      const cells = (page: string) =>
+        page
+          .split(/<tr\b[^>]*>/i)
+          .map((row) =>
+            [...row.matchAll(/<td\b[^>]*>(.*?)<\/td>/gis)].map((cell) =>
+              cell[1]!.replace(/<[^>]*>/g, "").trim(),
+            ),
+          )
+          .filter((row) => row.length === 6);
+      const right = cells(correct);
+      const rows = cells(wrong).map((row, i) =>
+        [row[0], row[1], row[3], row[4], row[5], right[i]![4], right[i]![5]]
+          .map((cell) => `<td>${cell}</td>`)
+          .join(""),
+      );
+      return shiftJis(
+        `<table><tr><td>誤</td><td>正</td></tr><tr>${rows.join("</tr><tr>")}</tr></table>`,
+      );
+    }
+
+    /** Refreshes a snapshot that pins Sasebo's wrong page and a notice. */
+    async function refresh(serve: (page: string) => string) {
+      const root = await mkdtemp(join(tmpdir(), "jhod-test-"));
+      try {
+        await cp(FIXTURES_DIR, root, { recursive: true });
+        const path = join(root, "manifest.json");
+        const manifest = JSON.parse(await readFile(path, "utf8"));
+        const page = await readFile(join(root, "0154-constants.html"), "utf8");
+        const wrong = withM2(page, "91.21");
+        const pin = async (name: string, body: string | Buffer) => {
+          await writeFile(join(root, name), body);
+          return createHash("sha256").update(body).digest("hex");
+        };
+        const entry = manifest.files.find(
+          (f: { path: string }) => f.path === "0154-constants.html",
+        );
+        entry.sha256 = await pin(entry.path, wrong);
+        const notice = {
+          path: "0154-correction.html",
+          url: "https://example.invalid/notice",
+          sha256: await pin("0154-correction.html", noticeFor(wrong, page)),
+        };
+        manifest.files.push(notice);
+        const before = JSON.stringify(manifest);
+        await writeFile(path, before);
+        const byUrl = new Map<string, string>(
+          manifest.files.map((f: { url: string; path: string }) => [
+            f.url,
+            f.path,
+          ]),
+        );
+        const request: typeof fetch = async (input) => {
+          const name = byUrl.get(String(input));
+          if (!name || name.endsWith("-correction.html"))
+            throw new Error(`Unexpected URL: ${String(input)}`);
+          return new Response(
+            name === entry.path
+              ? serve(page)
+              : await readFile(join(FIXTURES_DIR, name), "utf8"),
+          );
+        };
+        await refreshSnapshot(root, request).catch(async (error: unknown) => {
+          expect(await readFile(path, "utf8")).toBe(before);
+          throw error;
+        });
+        const next = await verifySnapshot(root);
+        const sasebo = next.harmonics.find((h) => h.id === "0154")!;
+        return {
+          m2: sasebo.constituents.find((c) => c.name === "M2")!.amplitude,
+          epoch: sasebo.epoch,
+          notice: next.manifest.files.find((f) => f.path === notice.path),
+          pinned: (await readdir(root)).includes(notice.path),
+          expected: { ...notice, retrievedAt: manifest.retrievedAt },
+        };
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    }
+
+    it("keeps the notice while the page still gives the wrong table", async () => {
+      const result = await refresh((page) => withM2(page, "91.21"));
+      expect(result).toMatchObject({ m2: 0.8121, pinned: true });
+      expect(result.epoch).toBeUndefined();
+      expect(result.notice).toEqual(result.expected);
+    });
+
+    it("drops the notice once the page gives the correct table", async () => {
+      const result = await refresh((page) => page);
+      expect(result).toMatchObject({
+        m2: 0.8121,
+        pinned: false,
+        epoch: { start: "2011-01-01", end: "2020-12-31" },
+      });
+      expect(result.notice).toBeUndefined();
+    });
+
+    it("refuses a page that gives neither table", async () => {
+      await expect(refresh((page) => withM2(page, "71.21"))).rejects.toThrow(
+        /0154.*notice doesn't correct this table/,
+      );
+    });
   });
 
   it("rejects a successful HTTP response containing an error page", async () => {

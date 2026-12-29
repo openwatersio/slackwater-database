@@ -34,6 +34,11 @@ describe("JMA published harmonics", () => {
       (109.78 - 2 * h.longitude + 360) % 360,
       9,
     );
+    // 90° on from the published lag: sources/jhod/README.md, "M1".
+    expect(h.constituents.find((c) => c.name === "M1C")!.phase).toBeCloseTo(
+      359.75 - h.longitude + 90,
+      9,
+    );
     expect(h.constituents.find((c) => c.name === "Sa")!.phase).toBe(161.28);
     expect(h.epoch).toEqual({ start: "2011-01-01", end: "2020-12-31" });
   });

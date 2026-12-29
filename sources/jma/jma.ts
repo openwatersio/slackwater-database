@@ -1,4 +1,3 @@
-import { constituents as catalogue } from "@slackwater/engine";
 import { computeDatums, toFixed } from "@slackwater/datums";
 import {
   normalize,
@@ -7,7 +6,7 @@ import {
 } from "@slackwater/stations";
 import type { StationData } from "@slackwater/database";
 import names from "./names.json" with { type: "json" };
-import { resolveConstituent } from "../jhod/jhod.ts";
+import { greenwichLag, resolveConstituent } from "../jhod/jhod.ts";
 
 export const YEAR = 2026;
 export const SOURCE_NAME = "Japan Meteorological Agency";
@@ -137,14 +136,11 @@ export function parseHarmonics(html: string, gauge: Gauge): Harmonics {
       phase = number(row[3]);
     if (amplitude < 0 || phase < 0 || phase > 360)
       throw new Error("Invalid amplitude or phase");
-    const species = catalogue[name]!.coefficients?.[0];
-    if (typeof species !== "number") throw new Error("Missing tidal species");
-    // JMA explicitly references the local meridian: G = kappa - species * east longitude.
-    const greenwich = phase - species * longitude;
+    // JMA explicitly references the local meridian, as JHOD does.
     return {
       name,
       amplitude: toFixed(amplitude, 4),
-      phase: toFixed(((greenwich % 360) + 360) % 360, 11),
+      phase: greenwichLag(name, phase, longitude),
     };
   });
   if (new Set(constituents.map((c) => c.name)).size !== 60)
