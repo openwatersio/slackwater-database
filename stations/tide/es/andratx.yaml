@@ -7,9 +7,10 @@ computed:
       position: [39.544201, 2.37846]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: range
         seasonal_dominant: true
-        score: 46
+        score: 0
         factors:
           epoch: 0.466
           recency: 0.94
@@ -22,4 +23,5 @@ computed:
           - MHHW (-0.072) < MHW (-0.071)
           - MLWS (-0.155) > MLW (-0.219)
           - MHWS (-0.153) < MHW (-0.071)
+          - Modeled tidal range 1.97cm < 2cm threshold
           - "Seasonal curve peak (0.038m) exceeds the principal tide M2+S2+K1+O1 (0.001m): the yearly swing exceeds the daily one"

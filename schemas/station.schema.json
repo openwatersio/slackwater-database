@@ -217,7 +217,7 @@
     "harmonic_mean_range": {
       "type": "number",
       "minimum": 0,
-      "description": "Modeled MHW minus MLW in metres for TICON records with observed datums. Used for prediction eligibility."
+      "description": "Modeled MHW minus MLW in metres for TICON records with observed datums, from levels rounded to the millimetre. Used for prediction eligibility; a value within 1 mm of the cutoff is recomputed without rounding."
     },
     "datum_frame": {
       "type": "string",
