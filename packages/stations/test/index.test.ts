@@ -7,7 +7,6 @@ import addFormats from "ajv-formats";
 import { loadStations } from "@slackwater/database";
 
 import {
-  MIN_TIDAL_RANGE,
   OBSERVED_BOUND_ALLOWANCE,
   hasObservedMeanDatums,
   MIN_DEDUP_DISTANCE,
@@ -238,26 +237,11 @@ tideStations.forEach((station) => {
       });
 
       test("meets the 2 cm range gate", async () => {
-        if (station.datums_source === "observed") {
-          const raw = await load("ticon", station.source.id);
-          expect(
-            checkTidalRange({ ...raw, id: station.id }, new Map()),
-          ).toBeNull();
-          return;
-        }
-        if (!station.datums) return;
-        const mhw = station.datums["MHW"];
-        const mlw = station.datums["MLW"];
-        if (mhw === undefined || mlw === undefined) return;
-        const range = mhw - mlw;
-        // Two rounded float32 levels can lose up to one ULP of their larger
-        // magnitude when subtracted, especially in a high-elevation gauge frame.
-        const rounding = float32DifferenceMargin(mhw, mlw);
+        const raw = await load("ticon", station.source.id);
         expect(
-          range,
-          `Station ${station.id} has negligible tidal range: ${(range * 100).toFixed(1)}cm (MHW-MLW). ` +
-            `Run npm run stations to re-filter.`,
-        ).toBeGreaterThanOrEqual(MIN_TIDAL_RANGE - rounding);
+          checkTidalRange({ ...raw, id: station.id }, new Map()),
+          `Run npm run stations to re-filter.`,
+        ).toBeNull();
       });
     }
   });
@@ -720,8 +704,8 @@ describe("seasonal dominance", () => {
   });
 
   test("labels independently of the rejection verdict", () => {
-    expect(labelled.filter((q) => q.accepted)).toHaveLength(481);
-    expect(labelled.filter((q) => !q.accepted)).toHaveLength(521);
+    expect(labelled.filter((q) => q.accepted)).toHaveLength(476);
+    expect(labelled.filter((q) => !q.accepted)).toHaveLength(526);
   });
 
   test("is a different question from the contamination gate", () => {

@@ -119,10 +119,10 @@ describe("checkTidalRange", () => {
     expect(legacy.datums_source).toBe("observed");
     expect(legacy.datums["MHW"]! - legacy.datums["MLW"]!).toBeCloseTo(0.075);
     expect(harmonic_mean_range).toBe(0.003);
-    expect(checkTidalRange(legacy, new Map())).toContain("0.30cm");
+    expect(checkTidalRange(legacy, new Map())).toContain("0.31cm");
     expect(
       checkTidalRange({ ...legacy, harmonic_mean_range: -1 }, new Map()),
-    ).toContain("0.30cm");
+    ).toContain("0.31cm");
     expect(
       checkTidalRange(
         { ...legacy, harmonic_mean_range: harmonic_mean_range! },
@@ -139,11 +139,11 @@ describe("checkTidalRange", () => {
     expect(checkTidalRange(s, new Map())).toBeNull();
   });
 
-  test("accepts the exact modeled boundary even when the observed range falls short", () => {
+  test("accepts a modeled range above the floor even when the observed range falls short", () => {
     const s = station(BASE);
     s.datums_source = "observed";
     s.datums = { MHW: 0.01, MLW: 0 };
-    s.harmonic_mean_range = 0.02;
+    s.harmonic_mean_range = 0.021;
     expect(checkTidalRange(s, new Map())).toBeNull();
   });
 
@@ -155,6 +155,39 @@ describe("checkTidalRange", () => {
     const s = station(BASE);
     s.datums = { MHW: high, MLW: low };
     expect(checkTidalRange(s, new Map())).toBeNull();
+  });
+
+  test.each([
+    ["vaasa_vaskiluoto-134223-fin-fmi", "1.91cm"],
+    ["west_highway_creek_near_homestead_fl-251433080265000-usa-usgs", null],
+  ])(
+    "decides a stored 20 mm on the unrounded modeled range: %s",
+    async (id, rejected) => {
+      const observed = { ...(await load("ticon", id)), id: `ticon/${id}` };
+      expect(observed.harmonic_mean_range).toBe(0.02);
+      const { harmonic_mean_range, ...rest } = observed;
+      const harmonic: Station = {
+        ...rest,
+        datums_source: "harmonic",
+        datums: { MHW: 0.01, MLW: -0.01 },
+      };
+      for (const s of [observed, harmonic]) {
+        const issue = checkTidalRange(s, new Map());
+        if (rejected) expect(issue).toContain(rejected);
+        else expect(issue).toBeNull();
+      }
+    },
+  );
+
+  test("a rejected range never reads as the cutoff", () => {
+    const s = station({ M2: { amplitude: 0.01, phase: 0 } });
+    s.source = { name: "TICON-4" } as Station["source"];
+    s.datums_source = "observed";
+    s.datums = { MHW: 0.01, MLW: -0.01 };
+    s.harmonic_mean_range = 0.02;
+    expect(checkTidalRange(s, new Map())).toBe(
+      "Modeled tidal range 1.999cm < 2cm threshold",
+    );
   });
 
   test("rejects a range below the 2 cm boundary", () => {

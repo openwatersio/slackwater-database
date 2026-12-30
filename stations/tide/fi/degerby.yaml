@@ -8,19 +8,19 @@ computed:
       coastline: unverifiable
       quality:
         accepted: false
-        reason: duplicate
-        redundant: ticon/foglo_degerby-134252-fin-fmi
+        reason: range
         seasonal_dominant: true
-        score: 65
+        score: 0
         factors:
           epoch: 1
           recency: 0.99
           source: 0.02
           quality: 1
           amplitude: 1
-          coverage: 0.007
+          coverage: 1
         issues:
           - MHHW (0.08) < MHW (0.084)
           - MLWS (0.001) > MLW (-0.001)
           - MHWS (0.025) < MHW (0.084)
+          - Modeled tidal range 1.95cm < 2cm threshold
           - "Seasonal curve peak (0.161m) exceeds the principal tide M2+S2+K1+O1 (0.020m): the yearly swing exceeds the daily one"
