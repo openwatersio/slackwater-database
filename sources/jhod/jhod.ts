@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { constituents as catalogue } from "@slackwater/engine";
 import { computeDatums, toFixed } from "@slackwater/datums";
 import {
@@ -25,8 +26,9 @@ export type Gauge = {
 type Epoch = NonNullable<StationData["epoch"]>;
 export type Harmonics = Gauge & {
   z0: number;
-  epoch: Epoch;
-  seasonalEpoch: Epoch;
+  /** The periods are absent on a corrected gauge, whose page states another's. */
+  epoch?: Epoch;
+  seasonalEpoch?: Epoch;
   constituents: StationData["harmonic_constituents"];
 };
 
@@ -45,7 +47,7 @@ const greek: Record<string, string> = {
 const unique = [...new Set(Object.values(catalogue))];
 
 export function resolveConstituent(published: string, speed: number) {
-  // JHOD's M1 is half M2, not the catalogue's lunar-elliptic M1.
+  // JHOD's M1 runs at half M2's speed, which the catalogue calls M1C.
   const name =
     published === "M1"
       ? "M1C"
@@ -60,6 +62,21 @@ export function resolveConstituent(published: string, speed: number) {
   if (matches.length !== 1)
     throw new Error(`Unknown constituent: ${published} at ${speed} °/h`);
   return matches[0]!.name;
+}
+
+/**
+ * A published local-meridian lag as the Greenwich lag of the catalogue's line:
+ * G = κ − species × east longitude
+ * (https://www1.kaiho.mlit.go.jp/TIDE/harmonic/kaisetsu.html). The Japanese
+ * agencies' M1 has the speed and nodal correction of the catalogue's M1C, but
+ * its argument is 90° less, so its lag on M1C is 90° more (README.md, "M1").
+ */
+export function greenwichLag(name: string, lag: number, longitude: number) {
+  const species = catalogue[name]!.coefficients?.[0];
+  if (typeof species !== "number")
+    throw new Error(`${name}: missing tidal species`);
+  const greenwich = lag - species * longitude + (name === "M1C" ? 90 : 0);
+  return toFixed(((greenwich % 360) + 360) % 360, 11);
 }
 
 function text(html: string) {
@@ -165,15 +182,10 @@ export function parseHarmonics(html: string, gauge: Gauge): Harmonics {
     if (amplitude < 0 || phase < 0 || phase > 360)
       throw new Error(`${gauge.id}: invalid constituent amplitude or phase`);
     const name = resolveConstituent(row[1]!, speed);
-    // G = κ − species × east longitude: https://www1.kaiho.mlit.go.jp/TIDE/harmonic/kaisetsu.html
-    const species = catalogue[name]!.coefficients?.[0];
-    if (typeof species !== "number")
-      throw new Error(`${name}: missing tidal species`);
-    const greenwich = phase - species * gauge.longitude;
     return {
       name,
       amplitude: toFixed(amplitude, 4),
-      phase: toFixed(((greenwich % 360) + 360) % 360, 11),
+      phase: greenwichLag(name, phase, gauge.longitude),
     };
   });
   if (new Set(constituents.map((c) => c.name)).size !== 60)
@@ -185,6 +197,49 @@ export function parseHarmonics(html: string, gauge: Gauge): Harmonics {
     seasonalEpoch: period(seasonal),
     constituents,
   };
+}
+
+/** The wrong (誤) and correct (正) constants of a JHOD correction notice. */
+function parseCorrection(h: Harmonics, html: string) {
+  const rows = tableRows(html)
+    .map((row) => row.map((cell) => cell.replace(/\s+/g, "")))
+    .filter((row) => /^\d+$/.test(row[0] ?? ""));
+  if (rows.length !== 60 || !/誤.*正/s.test(text(html)))
+    throw new Error(`${h.id}: expected 60 corrected constituents`);
+  const column = (amplitudeCell: number) =>
+    rows.map((row, i) => {
+      if (row.length !== 7 || number(row[0]) !== i + 1)
+        throw new Error(`${h.id}: malformed correction row`);
+      const name = resolveConstituent(row[1]!.split("（")[0]!, number(row[2]));
+      const amplitude = number(row[amplitudeCell]) / 100,
+        lag = number(row[amplitudeCell + 1]);
+      if (amplitude < 0 || lag < 0 || lag > 360)
+        throw new Error(`${h.id}: invalid corrected amplitude or phase`);
+      return {
+        name,
+        amplitude: toFixed(amplitude, 4),
+        phase: greenwichLag(name, lag, h.longitude),
+      };
+    });
+  return { wrong: column(3), correct: column(5) };
+}
+
+/** Whether a gauge's own page already gives the notice's correct constants. */
+export function isCorrected(h: Harmonics, html: string) {
+  return isDeepStrictEqual(h.constituents, parseCorrection(h, html).correct);
+}
+
+/**
+ * Replaces a gauge's constants with a notice's correct ones. The table being
+ * replaced must be the notice's wrong one. It was another gauge's, so the
+ * analysis periods stated beside it are dropped.
+ */
+export function applyCorrection(h: Harmonics, html: string): Harmonics {
+  const { wrong, correct } = parseCorrection(h, html);
+  if (!isDeepStrictEqual(h.constituents, wrong))
+    throw new Error(`${h.id}: the notice doesn't correct this table`);
+  const { epoch: _, seasonalEpoch: __, ...rest } = h;
+  return { ...rest, constituents: correct };
 }
 
 export function buildStation(h: Harmonics): StationData {
@@ -221,7 +276,7 @@ export function buildStation(h: Harmonics): StationData {
     datums: { ...shifted, MSL: h.z0, NLLW: 0 },
     datums_source: "harmonic",
     harmonic_constituents: h.constituents,
-    epoch: h.epoch,
+    ...(h.epoch ? { epoch: h.epoch } : {}),
   });
 }
 

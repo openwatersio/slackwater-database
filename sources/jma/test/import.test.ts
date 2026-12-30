@@ -20,8 +20,8 @@ it("verifies all pinned constants and seasonal predictions", async () => {
 });
 // Uno and Takamatsu carry 18 to 19 mm of MP1. Read against the engine's MP1
 // phase constant, their four pinned weeks differ from JMA's predictions by
-// about 12 mm RMS; with MP1 turned back 90°, as engines before beta.14 read
-// it, by about 25 mm.
+// about 7 mm RMS; with MP1 turned back 90°, as engines before beta.14 read
+// it, by 18 to 19 mm.
 async function pinnedRms(id: string, mp1Turn: number) {
   const { contents } = await verifySnapshot();
   const station = JSON.parse(
@@ -50,7 +50,7 @@ async function pinnedRms(id: string, mp1Turn: number) {
 it.each(["UN", "TA"])(
   "%s matches JMA's predictions only with MP1 on the engine's phase constant",
   async (id) => {
-    expect(await pinnedRms(id, 0)).toBeLessThan(0.016);
+    expect(await pinnedRms(id, 0)).toBeLessThan(0.01);
     expect(await pinnedRms(id, -90)).toBeGreaterThan(0.016);
   },
 );

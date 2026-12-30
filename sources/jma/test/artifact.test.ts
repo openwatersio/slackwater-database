@@ -22,6 +22,18 @@ it("detects a shifted chart datum in a supplied database", async () => {
   );
 });
 
+it("rejects a database that stores M1 90° away, on the lag JMA publishes", async () => {
+  const records = stations.map((station) => ({
+    ...station,
+    harmonic_constituents: station.harmonic_constituents.map((c) =>
+      c.name === "M1C" ? { ...c, phase: (c.phase + 270) % 360 } : c,
+    ),
+  }));
+  await expect(validateArtifact(pack(records))).rejects.toThrow(
+    /prediction comparison failed/,
+  );
+});
+
 it("rejects a file missing an unsampled JMA station", async () => {
   await expect(
     validateArtifact(pack(stations.filter((s) => s.id !== "jma/AS"))),
