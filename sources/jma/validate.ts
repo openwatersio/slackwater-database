@@ -157,7 +157,7 @@ function compareWeeks(
       ),
       maximum = Math.max(...errors.map(Math.abs));
     // Project regression limits; not a statement of publisher uncertainty.
-    if (!Number.isFinite(rmse) || rmse > 0.03 || maximum > 0.065)
+    if (!Number.isFinite(rmse) || rmse > 0.012 || maximum > 0.03)
       throw new Error(
         `${path}: prediction comparison failed: RMSE ${rmse}, max ${maximum} m`,
       );

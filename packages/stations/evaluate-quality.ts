@@ -238,6 +238,28 @@ export function checkDatumOrdering(
   return { fatal, warnings };
 }
 
+/** `computeDatums` rounds each level to the millimetre, so a range taken from
+ *  two of them is within this of the unrounded one, in metres. */
+const ROUNDED_RANGE_ERROR = 0.001;
+
+/** Modeled MHW minus MLW in metres, before rounding. Modeled levels scale with
+ *  the amplitudes, so amplitudes in nanometres put `computeDatums`'s rounding
+ *  far below anything the gate compares. */
+function modeledRange(record: Station): number | undefined {
+  const scale = 1e9;
+  const range = meanTidalRange(
+    computeDatums(
+      record.harmonic_constituents.map((c) => ({
+        ...c,
+        amplitude: c.amplitude * scale,
+      })),
+      {},
+      predictionOptions(record),
+    ).datums,
+  );
+  return range === undefined ? undefined : range / scale;
+}
+
 /** Check tidal range gate. Returns issue string or null. */
 export function checkTidalRange(
   station: Station,
@@ -250,15 +272,16 @@ export function checkTidalRange(
   let range = modeled
     ? record.harmonic_mean_range
     : meanTidalRange(record.datums);
-  if (modeled && !isValidHarmonicRange(range)) {
+  // Stored modeled levels are rounded, so a range this close to the cutoff
+  // cannot say which side it is on. Observed and published means have no
+  // unrounded value to go back to.
+  const undecided =
+    (modeled || record.datums_source === "harmonic") &&
+    range !== undefined &&
+    Math.abs(range - MIN_TIDAL_RANGE) < ROUNDED_RANGE_ERROR;
+  if (undecided || (modeled && !isValidHarmonicRange(range))) {
     try {
-      range = meanTidalRange(
-        computeDatums(
-          record.harmonic_constituents,
-          {},
-          predictionOptions(record),
-        ).datums,
-      );
+      range = modeledRange(record);
     } catch (error) {
       return `Modeled tidal range unavailable: ${error instanceof Error ? error.message : String(error)}`;
     }
@@ -266,7 +289,11 @@ export function checkTidalRange(
   if (range === undefined)
     return modeled ? "Modeled tidal range unavailable" : null;
   if (range < MIN_TIDAL_RANGE) {
-    return `${modeled ? "Modeled tidal range" : "Tidal range"} ${(range * 100).toFixed(2)}cm < ${MIN_TIDAL_RANGE * 100}cm threshold`;
+    // Two decimals, or as many as it takes not to read as the cutoff.
+    const [cm, cutoff] = [range * 100, MIN_TIDAL_RANGE * 100];
+    let digits = 2;
+    while (digits < 9 && Number(cm.toFixed(digits)) >= cutoff) digits++;
+    return `${modeled ? "Modeled tidal range" : "Tidal range"} ${cm.toFixed(digits)}cm < ${cutoff}cm threshold`;
   }
   return null;
 }

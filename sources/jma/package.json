@@ -5,6 +5,7 @@
   "scripts": {
     "import": "node import.ts",
     "refresh:jma": "node import.ts --refresh",
+    "report:m1": "node report-m1.ts",
     "validate": "node validate.ts",
     "validate:artifact": "node validate.ts --artifact",
     "test": "vitest run"
@@ -14,6 +15,6 @@
   },
   "devDependencies": {
     "@slackwater/database": "*",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
