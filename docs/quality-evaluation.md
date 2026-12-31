@@ -50,7 +50,7 @@ These checks are pass or fail. A record that fails any of them is rejected and g
 | Superseded relay       | it relays a gauge whose operator publishes its own constants | Editorial choice         |
 | Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1       | Equilibrium tide         |
 | Seasonal contamination | its annual term is five times that of comparable neighbors   | Seasonal cycle physics   |
-| Observed range         | its observed range is under 75% of its modeled range         | Engineering choice       |
+| Observed range         | its observations don't show the whole tide                   | Measured on this data    |
 
 ### Position
 
@@ -70,7 +70,9 @@ These checks are pass or fail. A record that fails any of them is rejected and g
 
 **Basis.** A comparison against independent gauges on this data. A source is listed by hand, from evidence such as the flags described under [Disagreeing duplicates](#disagreeing-duplicates).
 
-**Limitations.** A clock error in a single record, rather than a whole source, is caught only when it is merged with a record that has the right time, and the flag does not say which of the two is wrong.
+A single record whose own clock moves is listed in `CLOCK_ERROR_RECORDS`. At Petaluma River at D Street, the tide fitted a month at a time arrives 7 to 8 hours later from autumn 2016 to December 2017 than before or after, 7 in summer and 8 in winter, as Pacific time differs from UTC. It arrives 3 hours earlier from autumn 2021. M2 alone can't show this, since it repeats every 12.42 hours; `npm run report:observations -w sources/ticon -- <id>` fits it with K1 and O1. M2's amplitude is about 0.6 m in any one month and 0.36 m in the constants, which mix the timings. NOAA predicts the river at Upper Drawbridge, 2 km away.
+
+**Limitations.** A clock error in a single record that isn't listed is caught only when it is merged with a record that has the right time, and the flag does not say which of the two is wrong.
 
 ### Datum consistency
 
@@ -146,7 +148,9 @@ The one record rejected on P1 alone with K1 above 1 cm is TICON's analysis of RE
 
 **Threshold.** An observed mean range (MHW − MLW) under 75% of the modeled one by more than the [amplitude tolerance](#amplitude-tolerance), 3 mm. The modeled range is `harmonic_mean_range`. It is computed again without rounding before a record is rejected, and where a record has none stored. The 75%, and the use of that tolerance for a range, are this project's definitions. Over the 18.6-year lunar cycle O1 varies by about 19%, K1 by 11% and M2 by 4%, so that cycle alone can't bring a short window's range down to 75%. High river flow or ice can narrow a window's range further. No record falls near the limit today: of the 4,231 TICON records with observed datums, three fall short, at 6%, 6% and 43%, and the next is at 84%. The first two are records of a superseded source (`rws_hist`), withheld already.
 
-**Limitations.** A gauge that misses the same part of the tide throughout its record passes, because its constants are fitted to the same readings.
+**Rejected by hand.** A gauge that misses the same part of the tide throughout its record can pass that comparison, because its constants are fitted to the same readings. Records with modeled datums aren't compared at all. The database doesn't keep observations, so a record measured to be wrong is listed in `OBSERVATION_ERROR_RECORDS` with the measurement. `npm run report:observations -w sources/ticon` repeats it over GESLA-4: the share of each published or listed record's readings within 3 cm of its floor, taken as the 1st percentile. At Kinvara it is 44% and at Watsonville Slough 69%, because both dry out. The next highest is 11%. The quality pass stops when a listed record's M2 changes, so it is measured again.
+
+**Limitations.** A low water that stops falling is often real, in a creek or pond behind a sill or a river that its own flow keeps up. Such a gauge is kept where its constants reproduce its own high and low waters, though its tide is smaller than the open water's nearby. A gauge whose floor moved during its record can have a low share at each level.
 
 ## Seasonal label
 
@@ -333,6 +337,8 @@ npm run report:quality -w packages/stations
 | `NULL_ISLAND_RADIUS`                  | 0.05°                                                              | Position                                            |
 | `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                              | Low chart datums below LAT                          |
 | `MIN_OBSERVED_RANGE_RATIO`            | 0.75                                                               | Observed range                                      |
+| `CLOCK_ERROR_RECORDS`                 | Petaluma River at D Street                                         | Clock error, by hand                                |
+| `OBSERVATION_ERROR_RECORDS`           | Kinvara, Watsonville Slough                                        | Observed range, by hand                             |
 | `MIN_TIDAL_RANGE`                     | 0.02 m                                                             | Tidal range                                         |
 | `ROUNDED_RANGE_ERROR`                 | 0.001 m                                                            | Tidal range, when to recompute a stored range       |
 | `SUPERSEDED_SOURCES`                  | `rws_hist`                                                         | Superseded relay                                    |

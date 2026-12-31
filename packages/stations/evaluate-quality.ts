@@ -48,6 +48,9 @@ import {
   hasObservedMeanDatums,
   SAME_GAUGE_M2_DIFFERENCE,
   CLOCK_ERROR_SOURCES,
+  CLOCK_ERROR_RECORDS,
+  OBSERVATION_ERROR_RECORDS,
+  type MeasuredError,
   MAX_PROVENANCE_KM,
   m2Contradicts,
   RESOLVED_P1,
@@ -340,9 +343,26 @@ function checkCoordinates(station: Station): string | null {
   return null;
 }
 
-/** Reject a record from a source whose times are off by a measured amount. */
+/** What was measured wrong with a record, or null for one not listed. */
+export function measuredError(
+  station: Station,
+  records: Record<string, MeasuredError>,
+): string | null {
+  const measured = records[station.id];
+  if (!measured) return null;
+  if (getAmplitude(station, "M2") !== measured.m2)
+    throw new Error(
+      `${station.id}: its constants have changed since its observations were measured. Run \`npm run report:observations -w sources/ticon -- ${station.id.slice(6)}\` and update or remove its entry in packages/stations/filtering.ts`,
+    );
+  return measured.error;
+}
+
+/** Reject a record from a source whose times are off by a measured amount, or
+ *  whose own clock is measured to move. */
 function checkTiming(station: Station): string | null {
   if (!station.id.startsWith("ticon/")) return null;
+  const moved = measuredError(station, CLOCK_ERROR_RECORDS);
+  if (moved) return `Clock error in the record: ${moved}`;
   const suffix = getSourceSuffix(station.source.id);
   const error = CLOCK_ERROR_SOURCES[suffix];
   return error ? `Clock error in source ${suffix}: ${error}` : null;
@@ -444,6 +464,8 @@ function checkGates(
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
   // Last, so a relay of an operator's gauge keeps "superseded" and its link.
+  const dry = measuredError(station, OBSERVATION_ERROR_RECORDS);
+  fail("observations", dry && `The gauge dries out: ${dry}`);
   fail("observations", checkObservedRange(station));
   return { failures, warnings: datum.warnings };
 }
