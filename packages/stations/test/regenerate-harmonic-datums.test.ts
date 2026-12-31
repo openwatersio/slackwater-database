@@ -319,6 +319,43 @@ test.each([false, true])(
   },
 );
 
+test("restores a reviewed French chart zero and withdraws an unreviewed one", async () => {
+  const root = await mkdtemp(join(tmpdir(), "chart-zero-"));
+  try {
+    for (const source of ["dmi", "jhod", "jma", "linz", "ticon"])
+      await mkdir(join(root, source));
+    const french = (id: string, chart_datum: string, CD?: number) => {
+      const base = station({ country: "France", country_code: "FR" });
+      return JSON.stringify({
+        ...base,
+        source: { ...base.source, id },
+        chart_datum,
+        datums: { ...base.datums, ...(CD === undefined ? {} : { CD }) },
+      });
+    };
+    const reviewed = join(root, "ticon", "a.json");
+    const held = join(root, "ticon", "b.json");
+    await writeFile(
+      reviewed,
+      french("la_rochelle_la_pallice-34-fra-refmar", "LAT"),
+    );
+    await writeFile(held, french("mimizan-6144-fra-refmar", "CD", 0));
+    expect(await regenerateDirectory(root)).toBe(2);
+    const read = async (path: string) =>
+      JSON.parse(await readFile(path, "utf8")) as StationData;
+    expect(await read(reviewed)).toMatchObject({
+      chart_datum: "CD",
+      datums: { CD: 0, MSL: 2.1234 },
+    });
+    const withdrawn = await read(held);
+    expect(withdrawn.chart_datum).toBe("LAT");
+    expect(withdrawn.datums["CD"]).toBeUndefined();
+    expect(await regenerateDirectory(root)).toBe(0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("regenerates JMA's derived NLLW and preserves MSL zero", async () => {
   const root = await mkdtemp(join(tmpdir(), "jma-datums-"));
   try {

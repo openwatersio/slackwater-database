@@ -1,0 +1,903 @@
+{
+  "source": "SHOM, Références Altimétriques Maritimes",
+  "edition": "2025",
+  "license": "Licence Ouverte 2.0",
+  "method": "REFMAR heights are measured from the ZH, so CD is 0 in the gauge frame.",
+  "stations": {
+    "aiguillon_sur_mer-6257-fra-refmar": {
+      "chart_zero": false,
+      "site": "L'Aiguillon-sur-Mer",
+      "mean_level": 4.05,
+      "lowest_tide": 0.8,
+      "zero_elevation": -3.502,
+      "elevation_datum": "IGN69",
+      "reason": "the record has no gauge zero"
+    },
+    "ajaccio_aspretto-300-fra-refmar": {
+      "chart_zero": true,
+      "site": "Ajaccio",
+      "mean_level": 0.47,
+      "lowest_tide": 0.21,
+      "msl_difference": 0.028,
+      "zero_elevation": -0.368,
+      "elevation_datum": "IGN78"
+    },
+    "ambes-6118-fra-refmar": {
+      "chart_zero": false,
+      "reason": "the RAM has no mean level for the gauge"
+    },
+    "arcachon_eyrac-190-fra-refmar": {
+      "chart_zero": true,
+      "site": "Arcachon",
+      "mean_level": 2.48,
+      "lowest_tide": -0.08,
+      "msl_difference": 0.058,
+      "zero_elevation": -1.98,
+      "elevation_datum": "IGN69"
+    },
+    "audierne_port-6305-fra-refmar": {
+      "chart_zero": false,
+      "site": "Audierne (Quai Pelletan)",
+      "mean_level": 3.05,
+      "lowest_tide": 0.23,
+      "msl_difference": 0.167,
+      "zero_elevation": -2.531,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "bassens-6119-fra-refmar": {
+      "chart_zero": false,
+      "reason": "the RAM has no mean level for the gauge"
+    },
+    "bayonne_boucau-94-fra-refmar": {
+      "chart_zero": true,
+      "site": "Boucau-Bayonne",
+      "mean_level": 2.53,
+      "lowest_tide": 0.17,
+      "msl_difference": 0.098,
+      "zero_elevation": -2.143,
+      "elevation_datum": "IGN69"
+    },
+    "bordeaux-196-fra-refmar": {
+      "chart_zero": false,
+      "reason": "the RAM has no mean level for the gauge"
+    },
+    "boulogne_sur_mer-111-fra-refmar": {
+      "chart_zero": true,
+      "site": "Boulogne-sur-Mer",
+      "mean_level": 5,
+      "lowest_tide": 0.39,
+      "msl_difference": 0.09,
+      "zero_elevation": -4.382,
+      "elevation_datum": "IGN69"
+    },
+    "bourcefranc_le_chapus-155-fra-refmar": {
+      "chart_zero": false,
+      "site": "Le Chapus",
+      "mean_level": 3.99,
+      "lowest_tide": 0.58,
+      "msl_difference": -0.035,
+      "zero_elevation": -3.515,
+      "elevation_datum": "IGN69",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "brest-3-fra-refmar": {
+      "chart_zero": true,
+      "site": "Brest",
+      "mean_level": 4.14,
+      "lowest_tide": 0.25,
+      "msl_difference": 0.033,
+      "zero_elevation": -3.635,
+      "elevation_datum": "IGN69"
+    },
+    "calais-55-fra-refmar": {
+      "chart_zero": false,
+      "site": "Calais",
+      "mean_level": 4.03,
+      "lowest_tide": 0.19,
+      "msl_difference": 0.115,
+      "zero_elevation": -3.459,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "centuri-807-fra-refmar": {
+      "chart_zero": true,
+      "site": "Centuri",
+      "mean_level": 0.48,
+      "lowest_tide": 0.19,
+      "msl_difference": 0.069,
+      "zero_elevation": -0.351,
+      "elevation_datum": "IGN78"
+    },
+    "chaleix_noumea-16-fra-refmar": {
+      "chart_zero": true,
+      "site": "Nouméa - Chaleix",
+      "mean_level": 0.95,
+      "lowest_tide": 0.09,
+      "msl_difference": 0.026,
+      "zero_elevation": -0.835,
+      "elevation_datum": "NGNC"
+    },
+    "cherbourg-13-fra-refmar": {
+      "chart_zero": true,
+      "site": "Cherbourg",
+      "mean_level": 3.87,
+      "lowest_tide": 0.33,
+      "msl_difference": 0.006,
+      "zero_elevation": -3.285,
+      "elevation_datum": "IGN69"
+    },
+    "ciboure-6270-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "clipperton-797-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "concarneau-160-fra-refmar": {
+      "chart_zero": true,
+      "site": "Concarneau",
+      "mean_level": 3.06,
+      "lowest_tide": 0.23,
+      "msl_difference": -0.006,
+      "zero_elevation": -2.534,
+      "elevation_datum": "IGN69"
+    },
+    "cordemais-397-fra-refmar": {
+      "chart_zero": true,
+      "site": "Cordemais",
+      "mean_level": 3.78,
+      "lowest_tide": 0.42,
+      "msl_difference": -0.011,
+      "zero_elevation": -3.159,
+      "elevation_datum": "IGN69"
+    },
+    "degrad_des_cannes-241-fra-refmar": {
+      "chart_zero": true,
+      "site": "Dégrad des Cannes",
+      "mean_level": 2.1,
+      "lowest_tide": 0.52,
+      "msl_difference": 0.076,
+      "zero_elevation": -1.878,
+      "elevation_datum": "NGG77"
+    },
+    "deshaies-673-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "dielette-628-fra-refmar": {
+      "chart_zero": false,
+      "site": "Diélette",
+      "mean_level": 5.49,
+      "lowest_tide": 0.17,
+      "msl_difference": 0.101,
+      "zero_elevation": -4.912,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "dieppe-24-fra-refmar": {
+      "chart_zero": true,
+      "site": "Dieppe",
+      "mean_level": 5.08,
+      "lowest_tide": 0.07,
+      "msl_difference": 0.044,
+      "zero_elevation": -4.454,
+      "elevation_datum": "IGN69"
+    },
+    "donges-396-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "dumont_d_urville-108-fra-refmar": {
+      "chart_zero": false,
+      "site": "Base Dumont d'Urville",
+      "mean_level": 1.11,
+      "lowest_tide": 0.28,
+      "zero_elevation": -1.18,
+      "elevation_datum": "EPF52",
+      "reason": "the record has no gauge zero"
+    },
+    "dunkerque-2-fra-refmar": {
+      "chart_zero": true,
+      "site": "Dunkerque",
+      "mean_level": 3.24,
+      "lowest_tide": -0.01,
+      "msl_difference": 0.09,
+      "zero_elevation": -2.693,
+      "elevation_datum": "IGN69"
+    },
+    "dzaoudzi-30-fra-refmar": {
+      "chart_zero": false,
+      "site": "Dzaoudzi",
+      "mean_level": 2.13,
+      "lowest_tide": 0.08,
+      "msl_difference": 0.178,
+      "zero_elevation": -1.779,
+      "elevation_datum": "Shom53",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "fort_de_france-126-fra-refmar": {
+      "chart_zero": true,
+      "site": "Fort-de-France",
+      "mean_level": 0.7,
+      "lowest_tide": 0.36,
+      "msl_difference": -0.035,
+      "zero_elevation": -0.531,
+      "elevation_datum": "IGN87"
+    },
+    "fort_medoc-6117-fra-refmar": {
+      "chart_zero": false,
+      "site": "Fort Médoc",
+      "mean_level": 2.9,
+      "msl_difference": 0.033,
+      "zero_elevation": -2.26,
+      "elevation_datum": "IGN69",
+      "reason": "the RAM has no lowest tide level to check the zero against"
+    },
+    "fos_sur_mer-719-fra-refmar": {
+      "chart_zero": true,
+      "site": "Fos-sur-Mer",
+      "mean_level": 0.49,
+      "lowest_tide": 0.27,
+      "msl_difference": 0.021,
+      "zero_elevation": -0.334,
+      "elevation_datum": "IGN69"
+    },
+    "herbaudiere-198-fra-refmar": {
+      "chart_zero": true,
+      "site": "L'Herbaudière (Île de Noirmoutier)",
+      "mean_level": 3.6,
+      "lowest_tide": 0.21,
+      "msl_difference": 0.022,
+      "zero_elevation": -3.105,
+      "elevation_datum": "IGN69"
+    },
+    "hienghene-429-fra-refmar": {
+      "chart_zero": true,
+      "site": "Hienghène",
+      "mean_level": 1,
+      "lowest_tide": 0.11,
+      "msl_difference": 0.063,
+      "zero_elevation": -0.763,
+      "elevation_datum": "NGNC"
+    },
+    "hiva_oa-495-fra-refmar": {
+      "chart_zero": false,
+      "site": "Atuona",
+      "mean_level": 0.84,
+      "lowest_tide": 0.09,
+      "msl_difference": -0.054,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "huahine-587-fra-refmar": {
+      "chart_zero": false,
+      "site": "Mouillage de Fare",
+      "mean_level": 0.31,
+      "lowest_tide": 0.13,
+      "zero_elevation": -0.269,
+      "elevation_datum": "NGPF",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "ile_d_aix-189-fra-refmar": {
+      "chart_zero": true,
+      "site": "Île d'Aix",
+      "mean_level": 3.96,
+      "lowest_tide": 0.09,
+      "msl_difference": 0.037,
+      "zero_elevation": -3.505,
+      "elevation_datum": "IGN69"
+    },
+    "ile_possession_crozet-173-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "ile_rousse-802-fra-refmar": {
+      "chart_zero": true,
+      "site": "Île-Rousse",
+      "mean_level": 0.44,
+      "lowest_tide": 0.18,
+      "msl_difference": 0.05,
+      "zero_elevation": -0.425,
+      "elevation_datum": "IGN78"
+    },
+    "ile_royale-749-fra-refmar": {
+      "chart_zero": true,
+      "site": "Îles du Salut",
+      "mean_level": 2.14,
+      "lowest_tide": 0.6,
+      "msl_difference": 0.016,
+      "zero_elevation": -1.86,
+      "elevation_datum": "NGG77"
+    },
+    "ile_royale_anse_legoff-127-fra-refmar": {
+      "chart_zero": true,
+      "site": "Îles du Salut",
+      "mean_level": 2.14,
+      "lowest_tide": 0.6,
+      "msl_difference": -0.045,
+      "zero_elevation": -1.86,
+      "elevation_datum": "NGG77"
+    },
+    "ile_saint_paul-194-fra-refmar": {
+      "chart_zero": false,
+      "site": "Saint-Paul",
+      "mean_level": 1.09,
+      "lowest_tide": 0.26,
+      "msl_difference": 0.234,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "ilet_la_mere-535-fra-refmar": {
+      "chart_zero": true,
+      "site": "Îlet la Mère",
+      "mean_level": 2.24,
+      "lowest_tide": 0.68,
+      "msl_difference": 0.024
+    },
+    "kerguelen-23-fra-refmar": {
+      "chart_zero": false,
+      "site": "Port-aux-Français",
+      "mean_level": 1.22,
+      "lowest_tide": 0.22,
+      "zero_elevation": -1.202,
+      "elevation_datum": "IGN66",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "la_cotiniere-736-fra-refmar": {
+      "chart_zero": false,
+      "site": "La Cotinière",
+      "mean_level": 3.62,
+      "lowest_tide": 0.61,
+      "zero_elevation": -3.191,
+      "elevation_datum": "IGN69",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "la_desirade-515-fra-refmar": {
+      "chart_zero": false,
+      "site": "La Désirade",
+      "mean_level": 0.55,
+      "lowest_tide": 0.17,
+      "zero_elevation": -0.55,
+      "elevation_datum": "IGN92",
+      "reason": "the record has no gauge zero"
+    },
+    "la_figueirette-846-fra-refmar": {
+      "chart_zero": true,
+      "site": "La Figueirette",
+      "mean_level": 0.51,
+      "lowest_tide": 0.29,
+      "msl_difference": 0.029,
+      "zero_elevation": -0.329,
+      "elevation_datum": "IGN69"
+    },
+    "la_rochelle_la_pallice-34-fra-refmar": {
+      "chart_zero": true,
+      "site": "La Rochelle - La Pallice",
+      "mean_level": 3.9,
+      "lowest_tide": 0.17,
+      "msl_difference": 0.016,
+      "zero_elevation": -3.503,
+      "elevation_datum": "IGN69"
+    },
+    "lamena-191-fra-refmar": {
+      "chart_zero": true,
+      "site": "Lamena",
+      "mean_level": 3.32,
+      "lowest_tide": 0.23,
+      "msl_difference": 0.005,
+      "zero_elevation": -2.817,
+      "elevation_datum": "IGN69"
+    },
+    "le_conquet-152-fra-refmar": {
+      "chart_zero": true,
+      "site": "Le Conquet",
+      "mean_level": 4.01,
+      "lowest_tide": 0.27,
+      "msl_difference": -0.032,
+      "zero_elevation": -3.503,
+      "elevation_datum": "IGN69"
+    },
+    "le_crouesty-185-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port du Crouesty",
+      "mean_level": 3.32,
+      "lowest_tide": 0.01,
+      "msl_difference": 0.066,
+      "zero_elevation": -2.85,
+      "elevation_datum": "IGN69"
+    },
+    "le_havre-4-fra-refmar": {
+      "chart_zero": true,
+      "site": "Le Havre",
+      "mean_level": 4.96,
+      "lowest_tide": 0.3,
+      "msl_difference": -0.025,
+      "zero_elevation": -4.375,
+      "elevation_datum": "IGN69"
+    },
+    "le_marquis-669-fra-refmar": {
+      "chart_zero": false,
+      "site": "Le Marquis",
+      "mean_level": 2.46,
+      "msl_difference": 0.205,
+      "zero_elevation": -1.878,
+      "elevation_datum": "IGN69",
+      "reason": "the RAM has no lowest tide level to check the zero against"
+    },
+    "le_pellerin-398-fra-refmar": {
+      "chart_zero": false,
+      "site": "Le Pellerin",
+      "mean_level": 3.97,
+      "lowest_tide": 0.76,
+      "msl_difference": -0.106,
+      "zero_elevation": -3.159,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "le_precheur-833-fra-refmar": {
+      "chart_zero": false,
+      "site": "Le Prêcheur",
+      "mean_level": 0.78,
+      "lowest_tide": 0.35,
+      "zero_elevation": -0.562,
+      "elevation_datum": "IGN87",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "le_robert-224-fra-refmar": {
+      "chart_zero": true,
+      "site": "Le Robert",
+      "mean_level": 0.54,
+      "lowest_tide": 0.04,
+      "msl_difference": 0.012,
+      "zero_elevation": -0.464,
+      "elevation_datum": "IGN87"
+    },
+    "leava-501-fra-refmar": {
+      "chart_zero": true,
+      "site": "Leava (Futuna)",
+      "mean_level": 1.13,
+      "lowest_tide": 0.12,
+      "msl_difference": 0.056,
+      "zero_elevation": -0.91,
+      "elevation_datum": "NGWF"
+    },
+    "les_sables_d_olonne-62-fra-refmar": {
+      "chart_zero": true,
+      "site": "Les Sables d'Olonne",
+      "mean_level": 3.31,
+      "lowest_tide": 0.14,
+      "msl_difference": -0.01,
+      "zero_elevation": -2.828,
+      "elevation_datum": "IGN69"
+    },
+    "lifou-109-fra-refmar": {
+      "chart_zero": true,
+      "site": "Wé",
+      "mean_level": 0.99,
+      "lowest_tide": 0.08,
+      "msl_difference": -0.005,
+      "zero_elevation": -0.994,
+      "elevation_datum": "NGNC"
+    },
+    "makemo-586-fra-refmar": {
+      "chart_zero": true,
+      "site": "Makemo",
+      "mean_level": 0.64,
+      "lowest_tide": 0.38,
+      "msl_difference": 0.028
+    },
+    "mare-418-fra-refmar": {
+      "chart_zero": true,
+      "site": "Baie de Tadine",
+      "mean_level": 0.96,
+      "lowest_tide": 0.1,
+      "msl_difference": 0.023,
+      "zero_elevation": -1.079,
+      "elevation_datum": "NGNC"
+    },
+    "marseille-524-fra-refmar": {
+      "chart_zero": true,
+      "site": "Marseille (Corniche)",
+      "mean_level": 0.49,
+      "lowest_tide": 0.27,
+      "msl_difference": 0.05,
+      "zero_elevation": -0.329,
+      "elevation_datum": "IGN69"
+    },
+    "mata_utu-276-fra-refmar": {
+      "chart_zero": true,
+      "site": "Mata-Utu",
+      "mean_level": 1.26,
+      "lowest_tide": 0.25,
+      "msl_difference": 0.048,
+      "zero_elevation": -1.143,
+      "elevation_datum": "NGWF"
+    },
+    "mimizan-6144-fra-refmar": {
+      "chart_zero": false,
+      "site": "Mimizan",
+      "mean_level": 2.63,
+      "lowest_tide": 0.06,
+      "msl_difference": 0.263,
+      "zero_elevation": -2.16,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "monaco_fontvieille-22-fra-refmar": {
+      "chart_zero": true,
+      "site": "Monaco",
+      "mean_level": 0.52,
+      "lowest_tide": 0.27,
+      "msl_difference": -0.011,
+      "zero_elevation": -0.336,
+      "elevation_datum": "IGN69"
+    },
+    "montoir_de_bretagne-6106-fra-refmar": {
+      "chart_zero": true,
+      "site": "Montoir de Bretagne",
+      "mean_level": 3.69,
+      "lowest_tide": -0.08,
+      "msl_difference": 0.021,
+      "zero_elevation": -3.159,
+      "elevation_datum": "IGN69"
+    },
+    "nantes_salorges-6143-fra-refmar": {
+      "chart_zero": false,
+      "site": "Nantes (Chantenay)",
+      "mean_level": 4.1,
+      "lowest_tide": 0.74,
+      "msl_difference": 0.161,
+      "zero_elevation": -3.159,
+      "elevation_datum": "IGN69",
+      "reason": "the record's mean level does not confirm the zero"
+    },
+    "nantes_usine_brulee-399-fra-refmar": {
+      "chart_zero": false,
+      "site": "Nantes (Chantenay)",
+      "mean_level": 4.1,
+      "lowest_tide": 0.74,
+      "msl_difference": 0.096,
+      "zero_elevation": -3.159,
+      "elevation_datum": "IGN69",
+      "reason": "shares its RAM site with nantes_salorges-6143-fra-refmar, whose mean level does not confirm the zero"
+    },
+    "nice-339-fra-refmar": {
+      "chart_zero": true,
+      "site": "Nice",
+      "mean_level": 0.54,
+      "lowest_tide": 0.29,
+      "msl_difference": -0.02,
+      "zero_elevation": -0.344,
+      "elevation_datum": "IGN69"
+    },
+    "nuku_hiva-795-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "numbo_noumea-659-fra-refmar": {
+      "chart_zero": true,
+      "site": "Nouméa - Numbo",
+      "mean_level": 1.02,
+      "lowest_tide": 0.13,
+      "msl_difference": 0.026,
+      "zero_elevation": -0.838,
+      "elevation_datum": "NGNC"
+    },
+    "ouinne-334-fra-refmar": {
+      "chart_zero": true,
+      "site": "Baie Ouinné",
+      "mean_level": 1.01,
+      "lowest_tide": 0.14,
+      "msl_difference": 0.015,
+      "zero_elevation": -0.958,
+      "elevation_datum": "NGNC"
+    },
+    "ouistreham-311-fra-refmar": {
+      "chart_zero": true,
+      "site": "Ouistreham",
+      "mean_level": 4.8,
+      "lowest_tide": 0.31,
+      "msl_difference": -0.026,
+      "zero_elevation": -4.08,
+      "elevation_datum": "IGN69"
+    },
+    "ouvea-380-fra-refmar": {
+      "chart_zero": true,
+      "site": "Wadrilla",
+      "mean_level": 1.05,
+      "lowest_tide": 0.11,
+      "msl_difference": -0.014,
+      "zero_elevation": -1,
+      "elevation_datum": "NGNC"
+    },
+    "paimboeuf-6095-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "papeete-383-fra-refmar": {
+      "chart_zero": true,
+      "site": "Papeete",
+      "mean_level": 0.51,
+      "lowest_tide": 0.34,
+      "msl_difference": -0.01,
+      "zero_elevation": -0.428,
+      "elevation_datum": "IGN66"
+    },
+    "pauillac-192-fra-refmar": {
+      "chart_zero": false,
+      "site": "Pauillac - Trompeloup",
+      "mean_level": 3.12,
+      "zero_elevation": -2.539,
+      "elevation_datum": "IGN69",
+      "reason": "the record has no gauge zero"
+    },
+    "pauillac_trompeloup-779-fra-refmar": {
+      "chart_zero": false,
+      "site": "Pauillac - Trompeloup",
+      "mean_level": 3.12,
+      "msl_difference": -0.02,
+      "zero_elevation": -2.539,
+      "elevation_datum": "IGN69",
+      "reason": "the RAM has no lowest tide level to check the zero against"
+    },
+    "pointe_a_pitre-125-fra-refmar": {
+      "chart_zero": true,
+      "site": "Pointe-à-Pitre",
+      "mean_level": 0.58,
+      "lowest_tide": 0.18,
+      "msl_difference": -0.037,
+      "zero_elevation": -0.46,
+      "elevation_datum": "IGN88"
+    },
+    "pointe_des_galets-110-fra-refmar": {
+      "chart_zero": true,
+      "site": "Pointe des Galets",
+      "mean_level": 0.6,
+      "lowest_tide": 0.08,
+      "msl_difference": 0.009,
+      "zero_elevation": -0.552,
+      "elevation_datum": "IGN89"
+    },
+    "pont_du_brault-6269-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "port_bloc-15-fra-refmar": {
+      "chart_zero": true,
+      "site": "Pointe de Grave",
+      "mean_level": 3.29,
+      "lowest_tide": 0.54,
+      "msl_difference": 0.037,
+      "zero_elevation": -2.831,
+      "elevation_datum": "IGN69"
+    },
+    "port_bloc_gpm-297-fra-refmar": {
+      "chart_zero": true,
+      "site": "Pointe de Grave",
+      "mean_level": 3.29,
+      "lowest_tide": 0.54,
+      "msl_difference": -0.012,
+      "zero_elevation": -2.831,
+      "elevation_datum": "IGN69"
+    },
+    "port_camargue-804-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port Camargue",
+      "mean_level": 0.53,
+      "lowest_tide": 0.35,
+      "msl_difference": -0.086,
+      "zero_elevation": -0.285,
+      "elevation_datum": "IGN69"
+    },
+    "port_ferreol-847-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port Ferréol",
+      "mean_level": 0.5,
+      "lowest_tide": 0.27,
+      "msl_difference": 0.056,
+      "zero_elevation": -0.334,
+      "elevation_datum": "IGN69"
+    },
+    "port_la_nouvelle-803-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port-la-Nouvelle",
+      "mean_level": 0.55,
+      "lowest_tide": 0.34,
+      "msl_difference": 0.018,
+      "zero_elevation": -0.421,
+      "elevation_datum": "IGN69"
+    },
+    "port_tudy-71-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port-Tudy",
+      "mean_level": 3.19,
+      "lowest_tide": 0.29,
+      "msl_difference": -0.012,
+      "zero_elevation": -2.742,
+      "elevation_datum": "IGN69"
+    },
+    "port_vendres-75-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port-Vendres",
+      "mean_level": 0.52,
+      "lowest_tide": 0.31,
+      "msl_difference": 0.008,
+      "zero_elevation": -0.392,
+      "elevation_datum": "IGN69"
+    },
+    "rangiroa-78-fra-refmar": {
+      "chart_zero": true,
+      "site": "Avatoru lagon",
+      "mean_level": 0.44,
+      "lowest_tide": 0.2,
+      "msl_difference": -0.015
+    },
+    "richard-150-fra-refmar": {
+      "chart_zero": true,
+      "site": "Richard",
+      "mean_level": 3.38,
+      "lowest_tide": 0.46,
+      "msl_difference": -0.019,
+      "zero_elevation": -2.859,
+      "elevation_datum": "IGN69"
+    },
+    "rikitea-2969-fra-refmar": {
+      "chart_zero": false,
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "rikitea_warf-43-fra-refmar": {
+      "chart_zero": true,
+      "site": "Rikitea",
+      "mean_level": 0.68,
+      "lowest_tide": 0.17,
+      "msl_difference": -0.012
+    },
+    "rochefort-118-fra-refmar": {
+      "chart_zero": false,
+      "site": "Rochefort",
+      "mean_level": 4.19,
+      "lowest_tide": 0.81,
+      "msl_difference": -0.003,
+      "zero_elevation": -3.54,
+      "elevation_datum": "IGN69",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "roscoff-54-fra-refmar": {
+      "chart_zero": true,
+      "site": "Roscoff",
+      "mean_level": 5.3,
+      "lowest_tide": 0.18,
+      "msl_difference": 0.06,
+      "zero_elevation": -4.764,
+      "elevation_datum": "IGN69"
+    },
+    "royan-308-fra-refmar": {
+      "chart_zero": false,
+      "site": "Royan",
+      "mean_level": 3.42,
+      "lowest_tide": 0.66,
+      "msl_difference": 0.022,
+      "zero_elevation": -2.99,
+      "elevation_datum": "IGN69",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "saint_gildas-36-fra-refmar": {
+      "chart_zero": true,
+      "site": "Pointe de Saint-Gildas",
+      "mean_level": 3.44,
+      "lowest_tide": 0.06,
+      "msl_difference": -0.014,
+      "zero_elevation": -3.078,
+      "elevation_datum": "IGN69"
+    },
+    "saint_jean_de_luz_socoa-95-fra-refmar": {
+      "chart_zero": true,
+      "site": "Saint-Jean-de-Luz",
+      "mean_level": 2.51,
+      "lowest_tide": 0.03,
+      "msl_difference": 0.086,
+      "zero_elevation": -2.173,
+      "elevation_datum": "IGN69"
+    },
+    "saint_malo-410-fra-refmar": {
+      "chart_zero": true,
+      "site": "Saint-Malo",
+      "mean_level": 6.78,
+      "lowest_tide": 0.01,
+      "msl_difference": 0.035,
+      "zero_elevation": -6.289,
+      "elevation_datum": "IGN69"
+    },
+    "saint_martin-159-fra-refmar": {
+      "chart_zero": false,
+      "site": "Saint-Martin Marigot",
+      "mean_level": 0.53,
+      "lowest_tide": 0.23,
+      "msl_difference": -0.018,
+      "zero_elevation": -0.359,
+      "elevation_datum": "IGN88",
+      "reason": "SHOM does not reference the gauge to the ZH"
+    },
+    "saint_nazaire-37-fra-refmar": {
+      "chart_zero": true,
+      "site": "Saint-Nazaire",
+      "mean_level": 3.61,
+      "lowest_tide": 0.06,
+      "msl_difference": 0.044,
+      "zero_elevation": -3.16,
+      "elevation_datum": "IGN69"
+    },
+    "saint_quay_portrieux-506-fra-refmar": {
+      "chart_zero": true,
+      "site": "Saint-Quay-Portrieux",
+      "mean_level": 6.46,
+      "lowest_tide": 0.23,
+      "msl_difference": -0.032,
+      "zero_elevation": -5.908,
+      "elevation_datum": "IGN69"
+    },
+    "sainte_marie-832-fra-refmar": {
+      "chart_zero": true,
+      "site": "Sainte-Marie",
+      "mean_level": 0.57,
+      "lowest_tide": 0.04,
+      "msl_difference": 0.046,
+      "zero_elevation": -0.553,
+      "elevation_datum": "IGN89"
+    },
+    "sete-250-fra-refmar": {
+      "chart_zero": true,
+      "site": "Port de Sète",
+      "mean_level": 0.46,
+      "lowest_tide": 0.25,
+      "msl_difference": 0.022,
+      "zero_elevation": -0.307,
+      "elevation_datum": "IGN69"
+    },
+    "solenzara-710-fra-refmar": {
+      "chart_zero": true,
+      "site": "Solenzara",
+      "mean_level": 0.58,
+      "lowest_tide": 0.29,
+      "msl_difference": 0.037,
+      "zero_elevation": -0.479,
+      "elevation_datum": "IGN78"
+    },
+    "thio-46-fra-refmar": {
+      "chart_zero": true,
+      "site": "Thio",
+      "mean_level": 1.03,
+      "lowest_tide": 0.13,
+      "msl_difference": 0.055,
+      "zero_elevation": -0.781,
+      "elevation_datum": "NGNC"
+    },
+    "toulon-68-fra-refmar": {
+      "chart_zero": true,
+      "site": "Toulon",
+      "mean_level": 0.42,
+      "lowest_tide": 0.17,
+      "msl_difference": 0.063,
+      "zero_elevation": -0.252,
+      "elevation_datum": "IGN69"
+    },
+    "tubuai-113-fra-refmar": {
+      "chart_zero": true,
+      "site": "Rochers Noirs - Tubuai",
+      "mean_level": 0.75,
+      "lowest_tide": 0.39,
+      "msl_difference": -0.067,
+      "zero_elevation": -0.868,
+      "elevation_datum": "RGPF"
+    },
+    "vairao-317-fra-refmar": {
+      "chart_zero": true,
+      "site": "Vairao Oututaata",
+      "mean_level": 0.54,
+      "lowest_tide": 0.28,
+      "msl_difference": -0.004,
+      "zero_elevation": -0.415,
+      "elevation_datum": "NGPF"
+    }
+  }
+}

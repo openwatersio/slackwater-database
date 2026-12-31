@@ -11,8 +11,14 @@ import {
   OBSERVED_KEYS,
   storedDatumNotice,
 } from "../../sources/ticon/datums.ts";
+import { withChartZero } from "../../sources/ticon/chart-zero.ts";
 import { countryForRecord } from "./country.ts";
-import { DATA_DIR, meanTidalRange, pruneDatums } from "./station.ts";
+import {
+  DATA_DIR,
+  getChartDatum,
+  meanTidalRange,
+  pruneDatums,
+} from "./station.ts";
 import { predictionOptions } from "./sources.ts";
 
 export type HarmonicDatumSource = "ticon" | "dmi" | "linz" | "jhod" | "jma";
@@ -90,6 +96,22 @@ export function mergeHarmonicDatums(
   return pruneDatums(countryCode, shifted);
 }
 
+/** Apply the reviewed chart zero, or return a record that lost it to its country's datum. */
+function ticonChartDatum(station: StationData, merged: Datums) {
+  const result = withChartZero(station.source.id, station.datum_frame, merged);
+  return result.chart_datum || station.chart_datum !== "CD"
+    ? result
+    : {
+        ...result,
+        chart_datum: getChartDatum(
+          countryForRecord(station)!.iso2,
+          result.datums,
+          station.latitude,
+          station.longitude,
+        ),
+      };
+}
+
 export function parseShard(value: string | undefined): [number, number] {
   if (value === undefined) return [0, 1];
   if (!/^\d+\/\d+$/.test(value))
@@ -160,7 +182,11 @@ export async function regenerateDirectory(
       {},
       predictionOptions(station),
     );
-    const datums = mergeHarmonicDatums(source, station, computed);
+    const merged = mergeHarmonicDatums(source, station, computed);
+    const { datums, chart_datum = station.chart_datum } =
+      source === "ticon"
+        ? ticonChartDatum(station, merged)
+        : { datums: merged };
     const range =
       source === "ticon" && station.datums_source === "observed"
         ? meanTidalRange(computed)
@@ -175,6 +201,7 @@ export async function regenerateDirectory(
       isDeepStrictEqual(datums, station.datums) &&
       range === station.harmonic_mean_range &&
       disclaimers === station.disclaimers &&
+      chart_datum === station.chart_datum &&
       !addCountryCode
     )
       continue;
@@ -195,6 +222,7 @@ export async function regenerateDirectory(
             ),
           ),
           datums,
+          ...(chart_datum !== undefined ? { chart_datum } : {}),
           ...(disclaimers !== undefined ? { disclaimers } : {}),
         },
         null,

@@ -83,7 +83,7 @@ Harmonic reductions use every mathematical turning point of the predicted tide. 
 
 `npm run refresh:harmonic-datums -w packages/stations` recomputes derived values from committed constituents and existing vertical offsets, without downloading observations or refitting harmonics. `SHARD=i/n` selects a deterministic partition for parallel runs. Run `npm run stations` afterward to reevaluate quality and regenerate station files, then `PUBLISHED_REF=origin/main npm run check`.
 
-The command preserves TICON's observed means, observation window and coverage; its harmonic-only records retain their recorded gauge offset or constituent frame. TICON’s import recalculates cached reductions that lack the shared calculator’s method notice. DMI retains published MSL, LAT and MLWS; LINZ retains published MSL and chart zero; JHOD retains published MSL and NLLW; JMA retains MSL zero and its published CD offset. Only derived datum values and the TICON method notice change. Each shard validates its selected inputs before writing; synthesis or I/O failure can still leave it partially updated, so rerun failed shards and review the complete diff before committing.
+The command preserves TICON's observed means, observation window and coverage; its harmonic-only records retain their recorded gauge offset or constituent frame. TICON’s import recalculates cached reductions that lack the shared calculator’s method notice. French TICON records take `CD` and `chart_datum` from the reviewed chart zero table. DMI retains published MSL, LAT and MLWS; LINZ retains published MSL and chart zero; JHOD retains published MSL and NLLW; JMA retains MSL zero and its published CD offset. Only derived datum values, the TICON method notice and the TICON chart zero change. Each shard validates its selected inputs before writing; synthesis or I/O failure can still leave it partially updated, so rerun failed shards and review the complete diff before committing.
 
 NOAA records mix published means with published or synthesized LAT/HAT without per-field provenance. The offline command leaves them untouched. Recomputing an existing NOAA bound requires evidence that it was synthesized, such as the original backfill diff and confirmation that NOAA supplies no value. Matching a prediction or the presence of MHW does not establish ownership. The regular NOAA import and LAT/HAT backfill remain the maintained source-update path.
 
@@ -135,20 +135,22 @@ describe Chart Datum"** (2021):
 Most maritime nations use LAT (or a close equivalent); the notable exceptions
 are the low-water-datum countries and the non-tidal Baltic.
 
-| Country / region                      | Chart datum                             | Notes                                                                                  |
-| ------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------- |
-| United States (+ Pacific territories) | **MLLW** (Mean Lower Low Water)         | US low-water convention                                                                |
-| Canada                                | **LLWLT** (Lower Low Water, Large Tide) | mean of the annual lowest low waters                                                   |
-| Japan                                 | **NLLW** (Nearly Lowest Low Water)      | ≈ Indian Spring Low Water                                                              |
-| South Korea                           | **ALLW** (Approximate Lowest Low Water) | ≈ Indian Spring Low Water                                                              |
-| China                                 | **TLT** (Theoretical Lowest Tide)       | theoretical depth datum                                                                |
-| Brazil, Italy, Chile                  | **MLWS** (Mean Low Water Springs)       | per the IHO TWCWG list                                                                 |
-| Sweden, Danish inner waters, Baltic   | **MSL** (≈ BSCD2000 / DVR90)            | non-tidal Baltic + Kattegat; see below                                                 |
-| Everyone else                         | **LAT**                                 | IHO default (UK, France, Netherlands, Australia, Norway, Spain, India, New Zealand, …) |
+| Country / region                      | Chart datum                             | Notes                                                                          |
+| ------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
+| United States (+ Pacific territories) | **MLLW** (Mean Lower Low Water)         | US low-water convention                                                        |
+| Canada                                | **LLWLT** (Lower Low Water, Large Tide) | mean of the annual lowest low waters                                           |
+| Japan                                 | **NLLW** (Nearly Lowest Low Water)      | ≈ Indian Spring Low Water                                                      |
+| South Korea                           | **ALLW** (Approximate Lowest Low Water) | ≈ Indian Spring Low Water                                                      |
+| China                                 | **TLT** (Theoretical Lowest Tide)       | theoretical depth datum                                                        |
+| Brazil, Italy, Chile                  | **MLWS** (Mean Low Water Springs)       | per the IHO TWCWG list                                                         |
+| Sweden, Danish inner waters, Baltic   | **MSL** (≈ BSCD2000 / DVR90)            | non-tidal Baltic + Kattegat; see below                                         |
+| Everyone else                         | **LAT**                                 | IHO default (UK, Netherlands, Australia, Norway, Spain, India, New Zealand, …) |
 
 Russia and Argentina use national low-water datums of the Vladimirsky /
 low-water family; LAT is used here as the IHO-sanctioned close equivalent. If a
 station lacks its country's preferred datum, selection falls back to LAT.
+
+French charts use the **zéro hydrographique (ZH)**, a zero SHOM adopts port by port, usually a little below LAT. A French gauge confirmed in [`sources/ticon/chart-zero.json`](../sources/ticon/chart-zero.json) stores it as `CD` and uses it as `chart_datum`. Other French records use LAT. See [French chart zeros](../sources/ticon/README.md#french-chart-zeros).
 
 ## Baltic split
 

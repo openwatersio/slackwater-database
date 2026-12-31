@@ -33,6 +33,28 @@ These are first reductions over their stated periods, without a control-station 
 
 Records with observed datums also store `harmonic_mean_range` in source JSON. The [tidal range gate](../../docs/quality-evaluation.md#tidal-range) uses the modeled MHW minus MLW to determine prediction eligibility. The published MHW and MLW still come from the observed reduction.
 
+## French chart zeros
+
+The REFMAR records measure water level from the zéro hydrographique (ZH), the zero of French nautical charts. GESLA's headers say so, and SHOM's gauge service states it for each gauge. The ZH is therefore the gauge zero, and `CD` is 0. `LAT` keeps its computed value.
+
+[chart-zero.json](chart-zero.json) holds one decision per REFMAR record, with its evidence from the 2025 edition of SHOM's Références Altimétriques Maritimes (RAM). A record uses the ZH when all of these hold:
+
+- SHOM's gauge service references the gauge to the ZH and names its RAM site.
+- The record has a gauge zero (`datum_frame` is `gauge`).
+- The gauge service and the RAM give the ZH the same elevation in the national height system. Island sites with no elevation in either pass.
+- The RAM publishes a lowest astronomical tide level (PBMA) for the site, so the zero can be compared with the tide.
+- The record's MSL is within 0.10 m of the RAM's mean level. The two cover different periods, so this screens for a wrong zero and does not measure one. The 0.10 m limit is this project's definition.
+
+Any other record stays on LAT with a `reason`. The CMEMS and UHSLC copies of French gauges have no decision and stay on LAT.
+
+`withChartZero` in [chart-zero.ts](chart-zero.ts) applies the table during import and harmonic refresh. To rebuild the table, download the RAM package from [SHOM](https://diffusion.shom.fr/), then run:
+
+```sh
+node sources/ticon/check-chart-zero.ts path/to/RAM.csv
+npm run refresh:harmonic-datums -w packages/stations
+npm run stations
+```
+
 ## JODC annual-file truncation
 
 The GESLA `jodc_jcg` copies can omit real measurements after midnight on the final local date of each original annual file. In the public [Monbetsu archive](https://www.jodc.go.jp/vpage/tide/HD01.zip), all 439,828 usable GESLA samples match the original heights exactly; another 1,173 valid original samples have no GESLA timestamp. Every additional sample falls after midnight on an annual file's final date, usually December 31 but also March 31 in the final partial year. [Urakawa](https://www.jodc.go.jp/vpage/tide/HD02.zip) has the same exact agreement for 360,322 usable overlapping samples and 989 additional valid samples without GESLA timestamps on annual final dates. A further 145 original Urakawa samples correspond to excluded GESLA observations; they are a separate QC question.

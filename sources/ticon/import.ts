@@ -46,6 +46,7 @@ import {
   cachedDatumNotice,
   restoreCachedCountryDatum,
 } from "./datums.ts";
+import { withChartZero } from "./chart-zero.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const metaPath = join(__dirname, "..", "..", "tmp", "TICON-4", "meta.csv");
@@ -217,6 +218,7 @@ async function main() {
             },
         harmonic_constituents,
         ...datumResult,
+        ...withChartZero(id, datumResult.datum_frame, datumResult.datums),
       };
 
       await save("ticon", normalize(candidate));
