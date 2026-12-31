@@ -50,6 +50,7 @@ These checks are pass or fail. A record that fails any of them is rejected and g
 | Superseded relay       | it relays a gauge whose operator publishes its own constants | Editorial choice         |
 | Essential constituents | it lacks M2, S2, K1 or O1, or a resolved P1 exceeds K1       | Equilibrium tide         |
 | Seasonal contamination | its annual term is five times that of comparable neighbors   | Seasonal cycle physics   |
+| Observed range         | its observed range is under 75% of its modeled range         | Engineering choice       |
 
 ### Position
 
@@ -138,6 +139,14 @@ The one record rejected on P1 alone with K1 above 1 cm is TICON's analysis of RE
 **Threshold.** A TICON reference station is rejected when its SA amplitude is at least 0.5 m and at least five times the median SA of nearby reference stations in the same tidal regime. Nearby means within 25 km. The same regime means similar M2 amplitudes (see Duplicates), which keeps a river-influenced station, with a large real SA on a small tide, from being compared with the open coast. The annual term is read under each provider's name for it: SA, Sa, or Kartverket's SA_KV. The 0.5 m floor, 25 km radius and factor of five are engineering choices of this project.
 
 **Limitations.** The check is silent where no comparable neighbor exists within 25 km, which is true of most isolated gauges. Neighbors are not themselves vetted, and a single neighbor sets the median. Only the annual term is tested; a contaminated semiannual term (SSA) passes. Records from authoritative sources are never tested, though they serve as neighbors.
+
+### Observed range
+
+**What it catches.** Observations that don't show the whole tide. Some gauges can't read below a certain level, so every lower water is recorded as that level. Others stand in water whose tide has changed since, such as an inlet closed by a dam. The datums reduced from such a record are wrong, and so are constants fitted to it. At Sunset Bridge, North Carolina, GESLA's copy of the gauge has almost nothing below 0.4 m until 2022, about the middle of the tide. Its datums put MLLW 0.07 m below MSL, and its M2 is half that of [NOAA's pier](https://tidesandcurrents.noaa.gov/stationhome.html?id=8659897) 1.4 km away.
+
+**Threshold.** An observed mean range (MHW − MLW) under 75% of the modeled one by more than the [amplitude tolerance](#amplitude-tolerance), 3 mm. The modeled range is `harmonic_mean_range`. It is computed again without rounding before a record is rejected, and where a record has none stored. The 75%, and the use of that tolerance for a range, are this project's definitions. Over the 18.6-year lunar cycle O1 varies by about 19%, K1 by 11% and M2 by 4%, so that cycle alone can't bring a short window's range down to 75%. High river flow or ice can narrow a window's range further. No record falls near the limit today: of the 4,231 TICON records with observed datums, three fall short, at 6%, 6% and 43%, and the next is at 84%. The first two are records of a superseded source (`rws_hist`), withheld already.
+
+**Limitations.** A gauge that misses the same part of the tide throughout its record passes, because its constants are fitted to the same readings.
 
 ## Seasonal label
 
@@ -299,7 +308,7 @@ npm run report:quality -w packages/stations
 | Field               | Meaning                                                                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `accepted`          | Whether the record is published.                                                                                                               |
-| `reason`            | `coordinates`, `timing`, `datum`, `range`, `superseded`, `constituents`, `seasonal`, or `duplicate`. Absent when accepted.                     |
+| `reason`            | `coordinates`, `timing`, `datum`, `range`, `superseded`, `constituents`, `seasonal`, `observations`, or `duplicate`. Absent when accepted.     |
 | `redundant`         | For a duplicate, or a relay superseded by its operator's record, the id of the record published for its gauge.                                 |
 | `seasonal_dominant` | `true` for the seasonal label.                                                                                                                 |
 | `score`             | The composite score. 0 for a record rejected by a check; a duplicate keeps the score it was compared on.                                       |
@@ -309,7 +318,7 @@ npm run report:quality -w packages/stations
 ### Order of operations
 
 1. `loadAllStations` reads every JSON file under `data/`, sorting directories and file names, so records are processed in record-id order.
-2. `checkGates` runs `checkCoordinates`, `checkTiming`, `checkDatumOrdering`, `checkTidalRange`, `checkConstituents` and `checkSeasonalContamination` on every record. `checkSuperseded` then runs on each relay, using those results for the operator's record, and takes its place after the range check. The first failure sets `reason`, and every failure's message goes into `issues`. Then `checkSeasonalDominance` and five factors are computed.
+2. `checkGates` runs `checkCoordinates`, `checkTiming`, `checkDatumOrdering`, `checkTidalRange`, `checkConstituents`, `checkSeasonalContamination` and `checkObservedRange` on every record. `checkSuperseded` then runs on each relay, using those results for the operator's record, and takes its place after the range check. The first failure sets `reason`, and every failure's message goes into `issues`. Then `checkSeasonalDominance` and five factors are computed.
 3. `scoreCoverage` runs once every record has been checked, against the records that passed.
 4. `computeCompositeScore` sets the score of each record that passed the checks.
 5. `countSubordinates` counts each reference's accepted subordinates. The count is not updated as duplicates are rejected.
@@ -323,6 +332,7 @@ npm run report:quality -w packages/stations
 | ------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
 | `NULL_ISLAND_RADIUS`                  | 0.05°                                                              | Position                                            |
 | `EPSILON` (in `checkDatumOrdering`)   | 0.5 m                                                              | Low chart datums below LAT                          |
+| `MIN_OBSERVED_RANGE_RATIO`            | 0.75                                                               | Observed range                                      |
 | `MIN_TIDAL_RANGE`                     | 0.02 m                                                             | Tidal range                                         |
 | `ROUNDED_RANGE_ERROR`                 | 0.001 m                                                            | Tidal range, when to recompute a stored range       |
 | `SUPERSEDED_SOURCES`                  | `rws_hist`                                                         | Superseded relay                                    |

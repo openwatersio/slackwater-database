@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import {
   checkConstituents,
   checkDatumOrdering,
+  checkObservedRange,
   checkTidalRange,
   checkSeasonalDominance,
   hasSimilarM2,
@@ -35,6 +36,85 @@ function station(
 }
 
 const BASE = { M2: 0.5, S2: 0.2, K1: 0.1, O1: 0.07 };
+
+describe("observed range against the modeled one", () => {
+  const observed = (MHW: number, MLW: number, modeled?: number) =>
+    ({
+      ...station(BASE),
+      datums_source: "observed",
+      datums: { MHW, MLW },
+      harmonic_mean_range: modeled,
+    }) as Station;
+
+  test("rejects a gauge that couldn't read the low half of the tide", async () => {
+    const id = "sunsetbridge_intracoastalwaterway-sun-usa-ncdem";
+    const sunset = { ...(await load("ticon", id)), id: `ticon/${id}` };
+    expect(checkObservedRange(sunset)).toBe(
+      "Observed mean range 0.319 m is under 75% of the modeled 0.737 m: the observations don't show the whole tide",
+    );
+  });
+
+  test("accepts what the lunar cycle and weather do to a range", async () => {
+    // The published record nearest the limit, at 84%.
+    const id = "calabash_river-cal-usa-ncdem";
+    const calabash = { ...(await load("ticon", id)), id: `ticon/${id}` };
+    expect(checkObservedRange(calabash)).toBeNull();
+    expect(checkObservedRange(observed(1, -1, 0.5))).toBeNull();
+  });
+
+  test("computes the modeled range where the record has none", async () => {
+    const id = "sunsetbridge_intracoastalwaterway-sun-usa-ncdem";
+    const { harmonic_mean_range, ...rest } = await load("ticon", id);
+    expect(harmonic_mean_range).toBe(0.737);
+    expect(
+      checkObservedRange({ ...rest, id: `ticon/${id}` } as Station),
+    ).toContain("the modeled 0.737 m");
+  });
+
+  test("never rejects on the rounding of the stored range", async () => {
+    // Stored as 0.702 m, 3.5 mm short of the limit; 0.7011 m unrounded, 2.8 mm.
+    const id = "sunsetbridge_intracoastalwaterway-sun-usa-ncdem";
+    const sunset = await load("ticon", id);
+    const scaled = {
+      ...sunset,
+      id: `ticon/${id}`,
+      harmonic_constituents: sunset.harmonic_constituents.map((c) => ({
+        ...c,
+        amplitude: Number((c.amplitude * 0.9513).toFixed(8)),
+      })),
+      datums: { MHW: 0.523, MLW: 0 },
+      harmonic_mean_range: 0.702,
+    } as Station;
+    expect(checkObservedRange(scaled)).toBeNull();
+  });
+
+  test("Sunset Bridge's constants are half of NOAA's 1.4 km away", async () => {
+    const m2 = (s: Station) =>
+      s.harmonic_constituents.find((c) => c.name === "M2")!.amplitude;
+    const bridge = await load(
+      "ticon",
+      "sunsetbridge_intracoastalwaterway-sun-usa-ncdem",
+    );
+    const pier = await load("noaa", "8659897");
+    expect(m2(bridge as Station) / m2(pier as Station)).toBeLessThan(0.5);
+  });
+
+  test("reports a record whose constants can't be reduced", () => {
+    const bad = {
+      ...observed(0.1, 0),
+      harmonic_constituents: [{ name: "NOT_A_TIDE", amplitude: 1, phase: 0 }],
+    } as unknown as Station;
+    expect(checkObservedRange(bad)).toContain("can't be checked");
+  });
+
+  test("leaves a record it can't compare to the other checks", () => {
+    expect(
+      checkObservedRange({ ...observed(1, 0, 1), datums: {} } as Station),
+    ).toBeNull();
+    const harmonic = { ...observed(0.1, 0, 1), datums_source: "harmonic" };
+    expect(checkObservedRange(harmonic as Station)).toBeNull();
+  });
+});
 
 describe("observed means and astronomical bounds", () => {
   test.each([undefined, "harmonic"] as const)(

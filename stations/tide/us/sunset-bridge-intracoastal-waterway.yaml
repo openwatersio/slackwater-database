@@ -8,8 +8,9 @@ computed:
       position: [33.87733, -78.509824]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 47
+        accepted: false
+        reason: observations
+        score: 0
         factors:
           epoch: 0.316
           recency: 0.99
@@ -17,3 +18,5 @@ computed:
           quality: 0
           amplitude: 1
           coverage: 0.01
+        issues:
+          - "Observed mean range 0.319 m is under 75% of the modeled 0.737 m: the observations don't show the whole tide"
