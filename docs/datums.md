@@ -122,7 +122,7 @@ TICON estimates that family's gauge offset only from complete prepared months co
 Reconstruction cannot correct an undetected gauge datum shift or a bad
 harmonic model, and stored millimetres are rounding precision, not accuracy.
 
-TICON source JSON also stores `harmonic_mean_range` for records with observed means. The [tidal range gate](quality-evaluation.md#tidal-range) uses this modeled range for prediction eligibility, and computes it again without rounding when the stored value is within 1 mm of the cutoff. The database continues to expose the observed MHW and MLW.
+TICON source JSON also stores `harmonic_mean_range` for records with observed means. The [tidal range gate](quality-evaluation.md#tidal-range) uses this modeled range for prediction eligibility, and computes it again without rounding when the stored value is within 1 mm of the cutoff. The [observed range check](quality-evaluation.md#observed-range) compares it with the observed MHW and MLW. The database continues to expose the observed MHW and MLW.
 
 ## Chart datum by country
 

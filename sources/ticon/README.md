@@ -31,7 +31,7 @@ Each station records the frame of its stored datum values in `datum_frame`: `gau
 
 These are first reductions over their stated periods, without a control-station correction to a national datum epoch. The twelve-month threshold is a project coverage rule. Short-gap reconstruction, hourly sampling, weather, model errors and undetected gauge datum shifts all limit accuracy. [`packages/stations/validate-datums.ts`](../../packages/stations/validate-datums.ts) compares datum differences against published NOAA values; set `GESLA_ARCHIVE` to read an existing flat-entry GESLA ZIP without extracting it. `DATUM_REPORT_PATH` writes the per-pair published residuals as JSON, including harmonic fallbacks. See [#40](https://github.com/openwatersio/slackwater-database/issues/40).
 
-Records with observed datums also store `harmonic_mean_range` in source JSON. The [tidal range gate](../../docs/quality-evaluation.md#tidal-range) uses the modeled MHW minus MLW to determine prediction eligibility. The published MHW and MLW still come from the observed reduction.
+Records with observed datums also store `harmonic_mean_range` in source JSON. The [tidal range gate](../../docs/quality-evaluation.md#tidal-range) uses the modeled MHW minus MLW to determine prediction eligibility, and the [observed range check](../../docs/quality-evaluation.md#observed-range) compares it with the observed one. The published MHW and MLW still come from the observed reduction.
 
 ## JODC annual-file truncation
 

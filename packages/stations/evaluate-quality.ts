@@ -7,7 +7,7 @@
  * Pipeline (docs/quality-evaluation.md describes each rule):
  *   1. Load every record under data/
  *   2. Apply the rejection checks (position, datum ordering, tidal range,
- *      superseded relay, constituents, seasonal contamination)
+ *      superseded relay, constituents, seasonal contamination, observed range)
  *   3. Compute the scored factors and the composite score
  *   4. Deduplicate: TICON records of one gauge, then records of every source
  *      by position and tide
@@ -258,6 +258,36 @@ function modeledRange(record: Station): number | undefined {
   return range === undefined ? undefined : range / scale;
 }
 
+/** Smallest share of the modeled mean range the observations can show. The
+ *  18.6-year lunar cycle can narrow a short window's by up to about a fifth,
+ *  where the tide is mostly O1. */
+const MIN_OBSERVED_RANGE_RATIO = 0.75;
+
+/** Reject a record whose observations show far less tide than its own
+ *  constants predict: a gauge that couldn't read part of it, or water whose
+ *  tide has changed since. Neither its datums nor its constants can be trusted. */
+export function checkObservedRange(station: Station): string | null {
+  if (station.datums_source !== "observed") return null;
+  const range = meanTidalRange(station.datums);
+  if (range === undefined) return null;
+  const shortfall = (modeled: number) =>
+    modeled * MIN_OBSERVED_RANGE_RATIO - range;
+  let modeled = station.harmonic_mean_range;
+  // The stored range is rounded, so it can clear a record but not fail one.
+  if (
+    !isValidHarmonicRange(modeled) ||
+    exceeds(shortfall(modeled!) + ROUNDED_RANGE_ERROR, 0)
+  ) {
+    try {
+      modeled = modeledRange(station);
+    } catch (error) {
+      return `Observed range can't be checked: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+  if (modeled === undefined || !exceeds(shortfall(modeled), 0)) return null;
+  return `Observed mean range ${range.toFixed(3)} m is under ${MIN_OBSERVED_RANGE_RATIO * 100}% of the modeled ${modeled.toFixed(3)} m: the observations don't show the whole tide`;
+}
+
 /** Check tidal range gate. Returns issue string or null. */
 export function checkTidalRange(
   station: Station,
@@ -413,6 +443,8 @@ function checkGates(
   fail("range", checkTidalRange(station, stationMap));
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
+  // Last, so a relay of an operator's gauge keeps "superseded" and its link.
+  fail("observations", checkObservedRange(station));
   return { failures, warnings: datum.warnings };
 }
 
@@ -1168,7 +1200,7 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
     if (superseded) {
       // Taken after a record's own data checks and before its constituents.
       const at = failed.findIndex((g) =>
-        ["constituents", "seasonal"].includes(g.reason),
+        ["constituents", "seasonal", "observations"].includes(g.reason),
       );
       failed.splice(at === -1 ? failed.length : at, 0, superseded);
     }
