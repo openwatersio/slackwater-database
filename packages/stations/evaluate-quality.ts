@@ -6,8 +6,9 @@
  *
  * Pipeline (docs/quality-evaluation.md describes each rule):
  *   1. Load every record under data/
- *   2. Apply the rejection checks (position, datum ordering, tidal range,
- *      superseded relay, constituents, seasonal contamination, observed range)
+ *   2. Apply the rejection checks (position, observed tide, clock error,
+ *      datum ordering, tidal range, superseded relay, constituents, seasonal
+ *      contamination, observed range)
  *   3. Compute the scored factors and the composite score
  *   4. Deduplicate: TICON records of one gauge, then records of every source
  *      by position and tide
@@ -47,11 +48,11 @@ import {
   OBSERVED_BOUND_ALLOWANCE,
   hasObservedMeanDatums,
   SAME_GAUGE_M2_DIFFERENCE,
-  CLOCK_ERROR_SOURCES,
   CLOCK_ERROR_RECORDS,
   OBSERVATION_ERROR_RECORDS,
   type MeasuredError,
   MAX_PROVENANCE_KM,
+  OBSERVATION_ERROR_SOURCES,
   m2Contradicts,
   RESOLVED_P1,
   seasonalPeak,
@@ -65,6 +66,7 @@ import {
   PRINCIPAL_TIDAL_CONSTITUENTS,
 } from "./filtering.ts";
 import type { StationData } from "@slackwater/database";
+import { clockErrors } from "./clock.ts";
 import {
   declaredOriginator,
   hasUhslcMetadata,
@@ -357,17 +359,6 @@ export function measuredError(
   return measured.error;
 }
 
-/** Reject a record from a source whose times are off by a measured amount, or
- *  whose own clock is measured to move. */
-function checkTiming(station: Station): string | null {
-  if (!station.id.startsWith("ticon/")) return null;
-  const moved = measuredError(station, CLOCK_ERROR_RECORDS);
-  if (moved) return `Clock error in the record: ${moved}`;
-  const suffix = getSourceSuffix(station.source.id);
-  const error = CLOCK_ERROR_SOURCES[suffix];
-  return error ? `Clock error in source ${suffix}: ${error}` : null;
-}
-
 /** Each TICON gauge's declared originator, for the records of the gauge that
  *  have no UHSLC metadata of their own: UHSLC's metadata covers only its
  *  research-quality series, so its fast-delivery series follows a
@@ -436,6 +427,17 @@ function checkSuperseded(
   };
 }
 
+/** Reject a TICON record from a source whose constants don't match their
+ *  own gauges' observations. */
+function checkObservations(station: Station): string | null {
+  if (!station.id.startsWith("ticon/")) return null;
+  const suffix = getSourceSuffix(station.source.id);
+  const fault = OBSERVATION_ERROR_SOURCES[suffix];
+  return fault
+    ? `Constants of source ${suffix} don't match their gauges' observations: ${fault}`
+    : null;
+}
+
 interface Gate {
   reason: string;
   issues: string[];
@@ -445,29 +447,39 @@ interface Gate {
 
 /** Every check a record fails, in the order the reason is taken from, except
  *  the superseded relay check, which needs these results for the direct
- *  record. Datum warnings are not failures and are returned separately. */
+ *  record: `supersededAt` is where it goes, after the range check. Datum
+ *  warnings are not failures and are returned separately. */
 function checkGates(
   station: Station,
   stationMap: Map<string, Station>,
   stations: Station[],
-): { failures: Gate[]; warnings: string[] } {
+  clocks: Map<string, string>,
+): { failures: Gate[]; warnings: string[]; supersededAt: number } {
   const failures: Gate[] = [];
   const fail = (reason: string, issue: string | null) => {
     if (issue) failures.push({ reason, issues: [issue] });
   };
   fail("coordinates", checkCoordinates(station));
-  fail("timing", checkTiming(station));
+  fail("observations", checkObservations(station));
+  const moved = measuredError(station, CLOCK_ERROR_RECORDS);
+  fail(
+    "timing",
+    moved
+      ? `Clock error in the record: ${moved}`
+      : (clocks.get(station.id) ?? null),
+  );
   const datum = checkDatumOrdering(station, stationMap);
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
   fail("range", checkTidalRange(station, stationMap));
+  const supersededAt = failures.length;
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
   // Last, so a relay of an operator's gauge keeps "superseded" and its link.
   const dry = measuredError(station, OBSERVATION_ERROR_RECORDS);
   fail("observations", dry && `The gauge dries out: ${dry}`);
   fail("observations", checkObservedRange(station));
-  return { failures, warnings: datum.warnings };
+  return { failures, warnings: datum.warnings, supersededAt };
 }
 
 /** Essential constituents needed for tide prediction. */
@@ -1202,8 +1214,9 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
   // Step 1: Compute factors and apply gates
   const resultsMap = new Map<string, QualityResult>();
 
+  const clocks = clockErrors(stations, (s) => !checkConstituents(s));
   const gates = new Map(
-    stations.map((s) => [s.id, checkGates(s, stationMap, stations)]),
+    stations.map((s) => [s.id, checkGates(s, stationMap, stations, clocks)]),
   );
   const failures = new Map(
     [...gates].map(([id, { failures }]) => [id, failures]),
@@ -1211,7 +1224,7 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
   const originators = originatorsByGauge(stations);
 
   for (const station of stations) {
-    const { warnings } = gates.get(station.id)!;
+    const { warnings, supersededAt } = gates.get(station.id)!;
     const failed = [...failures.get(station.id)!];
     const superseded = checkSuperseded(
       station,
@@ -1219,13 +1232,8 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
       originators,
       failures,
     );
-    if (superseded) {
-      // Taken after a record's own data checks and before its constituents.
-      const at = failed.findIndex((g) =>
-        ["constituents", "seasonal", "observations"].includes(g.reason),
-      );
-      failed.splice(at === -1 ? failed.length : at, 0, superseded);
-    }
+    // Taken after a record's own data checks and before its constituents.
+    if (superseded) failed.splice(supersededAt, 0, superseded);
 
     // Every failed check is listed, so fixing one cannot reveal another that
     // was never reported; the first sets `reason`. Datum warnings are not

@@ -8,15 +8,17 @@ computed:
       position: [29.80267, -90.32299]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 77
+        accepted: false
+        reason: observations
+        score: 0
         factors:
           epoch: 1
           recency: 0.99
           source: 0.586
           quality: 1
           amplitude: 1
-          coverage: 0.032
+          coverage: 0.19
         issues:
           - MLWS (0.149) > MLW (0.068)
           - MHWS (0.177) < MHW (0.268)
+          - "Constants of source crms don't match their gauges' observations: TICON fitted GESLA's copies of the gauges, and Stillwell finds 298 of GESLA's 340 hold another CRMS site's series, 40 their own site's an hour early, and 2 the site's marsh well (errata gesla-crms-wrong-site and gesla-crms-hour-early)"

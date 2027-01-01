@@ -8,8 +8,9 @@ computed:
       position: [37.4223, -121.9757]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 59
+        accepted: false
+        reason: timing
+        score: 0
         factors:
           epoch: 0.182
           recency: 0.98
@@ -17,3 +18,5 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.003
+        issues:
+          - "Clock error in the record: it runs 463 min early against NOAA's Coyote Creek (9414575), 6 km away"

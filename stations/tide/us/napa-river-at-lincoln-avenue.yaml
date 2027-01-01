@@ -8,8 +8,9 @@ computed:
       position: [38.3104, -122.2775]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 66
+        accepted: false
+        reason: timing
+        score: 0
         factors:
           epoch: 0.533
           recency: 0.98
@@ -19,3 +20,4 @@ computed:
           coverage: 0.027
         issues:
           - MLWS (-0.471) > MLW (-0.524)
+          - "Clock error in the record: it runs 347 min early against NOAA's 9415338, 21 km away"

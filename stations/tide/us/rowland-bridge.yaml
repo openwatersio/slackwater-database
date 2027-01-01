@@ -8,8 +8,9 @@ computed:
       position: [38.0962, -122.5588]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 48
+        accepted: false
+        reason: timing
+        score: 0
         factors:
           epoch: 0.321
           recency: 0.98
@@ -17,3 +18,5 @@ computed:
           quality: 0
           amplitude: 1
           coverage: 0.102
+        issues:
+          - "Clock error in the record: it runs 319 min early against NOAA's 9415338, 15 km away, and 259 min early against California DWR's Petaluma River at D Street"

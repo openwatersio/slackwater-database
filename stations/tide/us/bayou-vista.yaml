@@ -8,18 +8,20 @@ computed:
       position: [29.62122, -91.29092]
       coastline: unverifiable
       quality:
-        accepted: true
+        accepted: false
+        reason: observations
         seasonal_dominant: true
-        score: 75
+        score: 0
         factors:
           epoch: 0.847
           recency: 0.99
           source: 0.586
           quality: 1
           amplitude: 1
-          coverage: 0.102
+          coverage: 0.146
         issues:
           - MHHW (0.218) < MHW (0.219)
           - MLWS (0.173) > MLW (0.088)
           - MHWS (0.175) < MHW (0.219)
+          - "Constants of source crms don't match their gauges' observations: TICON fitted GESLA's copies of the gauges, and Stillwell finds 298 of GESLA's 340 hold another CRMS site's series, 40 their own site's an hour early, and 2 the site's marsh well (errata gesla-crms-wrong-site and gesla-crms-hour-early)"
           - "Seasonal curve peak (0.157m) exceeds the principal tide M2+S2+K1+O1 (0.053m): the yearly swing exceeds the daily one"

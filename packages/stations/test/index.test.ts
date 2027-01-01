@@ -25,7 +25,21 @@ import {
   exceeds,
 } from "../filtering.js";
 import { readStationFiles, storedQuality } from "../station-files.ts";
-import { checkTidalRange } from "../evaluate-quality.ts";
+import {
+  measureClocks,
+  sourceTimings,
+  timingShowsClockError,
+} from "../clock.ts";
+import {
+  checkConstituents,
+  checkTidalRange,
+  loadAllStations,
+} from "../evaluate-quality.ts";
+import {
+  CLOCK_ERROR_RECORDS,
+  CLOCK_ERROR_SOURCES,
+  OBSERVATION_ERROR_SOURCES,
+} from "../filtering.ts";
 import { load } from "../station.ts";
 import { sourceMetadata } from "../sources.ts";
 
@@ -460,10 +474,88 @@ describe("gauge deduplication", () => {
       expect(countries.has(country), country).toBe(true);
   });
 
-  test("rejects Harris County's records for their clock error", () => {
-    const hct = quality.filter((r) => r.id.endsWith("-hct"));
-    expect(hct).toHaveLength(17);
-    expect(hct.every((r) => !r.accepted && r.reason === "timing")).toBe(true);
+  test.each([
+    ["Harris County", "-hct", 17],
+    ["South Florida Water Management District", "-sfwmd", 43],
+  ])("rejects %s's records for their clock error", (_, suffix, count) => {
+    const records = quality.filter((r) => r.id.endsWith(suffix));
+    expect(records).toHaveLength(count);
+    expect(records.every((r) => !r.accepted && r.reason === "timing")).toBe(
+      true,
+    );
+  });
+
+  test("keeps TICON's California records that keep the right time", () => {
+    // `cm` is several counties' gauges: its records hours early are listed in
+    // CLOCK_ERROR_RECORDS, and its others judged as any record.
+    const records = quality.filter((r) => r.id.endsWith("-cm"));
+    const listed = records.filter((r) => r.id in CLOCK_ERROR_RECORDS);
+    expect(listed).toHaveLength(9);
+    expect(listed.every((r) => !r.accepted && r.reason === "timing")).toBe(
+      true,
+    );
+    for (const id of [
+      "ticon/morro_bay_coast_guard_pier-mor-usa-cm",
+      "ticon/los_osos_creek_bridge-los-usa-cm",
+    ])
+      expect(quality.find((r) => r.id === id)?.reason).not.toBe("timing");
+  });
+
+  test("rejects CRMS's records, fitted to GESLA's wrong series", () => {
+    const records = quality.filter((r) => r.id.endsWith("-crms"));
+    expect(records).toHaveLength(328);
+    expect(
+      records.every((r) => !r.accepted && r.reason === "observations"),
+    ).toBe(true);
+  });
+
+  describe("clock timing of every source", async () => {
+    const records = await loadAllStations();
+    const timings = [
+      ...sourceTimings(
+        records,
+        measureClocks(records, (s) => !checkConstituents(s)),
+      ).values(),
+    ];
+
+    test("lists each source whose timing shows a clock error", () => {
+      // A source found here belongs in CLOCK_ERROR_SOURCES, with its evidence.
+      const unlisted = timings.filter(
+        (t) =>
+          timingShowsClockError(t) &&
+          !(t.ticon && CLOCK_ERROR_SOURCES[t.source]) &&
+          !(t.ticon && OBSERVATION_ERROR_SOURCES[t.source]),
+      );
+      expect(unlisted.map((t) => t.source)).toEqual([]);
+    });
+
+    test("still times each listed source as off", () => {
+      // A listed source that times as right needs its listing looked at again.
+      const cleared = Object.keys(CLOCK_ERROR_SOURCES).filter((source) => {
+        const t = timings.find((t) => t.ticon && t.source === source);
+        return !t || !timingShowsClockError(t);
+      });
+      expect(cleared).toEqual([]);
+    });
+  });
+
+  test("rejects USGS's Puerto Rico records kept in local time", () => {
+    const timing = quality.filter(
+      (r) => r.id.endsWith("-usgs") && r.reason === "timing",
+    );
+    expect(timing.map((r) => r.id)).toEqual([
+      "ticon/cano_boqueron_no3_at_boqueron_cabo_rojo_pr-50129935-usa-usgs",
+      "ticon/laguna_bahia_mosquito_no1_vieques_pr-50231500-usa-usgs",
+    ]);
+  });
+
+  test("finds no clock error in a source that publishes on UTC", () => {
+    const timing = quality.filter(
+      (r) =>
+        r.reason === "timing" &&
+        /-(noaa|uhslc_fd|uhslc_rq|jodc_jma|cmems|nhs)$/.test(r.id),
+    );
+    expect(timing.map((r) => r.id)).toEqual([]);
   });
 
   test.each([
@@ -721,8 +813,8 @@ describe("seasonal dominance", () => {
   });
 
   test("labels independently of the rejection verdict", () => {
-    expect(labelled.filter((q) => q.accepted)).toHaveLength(476);
-    expect(labelled.filter((q) => !q.accepted)).toHaveLength(526);
+    expect(labelled.filter((q) => q.accepted)).toHaveLength(383);
+    expect(labelled.filter((q) => !q.accepted)).toHaveLength(619);
   });
 
   test("is a different question from the contamination gate", () => {

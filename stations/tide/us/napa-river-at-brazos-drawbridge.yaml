@@ -8,8 +8,9 @@ computed:
       position: [38.2056, -122.3071]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 62
+        accepted: false
+        reason: timing
+        score: 0
         factors:
           epoch: 0.331
           recency: 0.98
@@ -19,3 +20,4 @@ computed:
           coverage: 0.01
         issues:
           - MLWS (0.435) > MLW (0.409)
+          - "Clock error in the record: it runs 359 min early against NOAA's Mare Island (9415218), 16 km away"

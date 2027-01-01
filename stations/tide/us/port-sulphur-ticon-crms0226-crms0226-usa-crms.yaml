@@ -9,7 +9,7 @@ computed:
       coastline: unverifiable
       quality:
         accepted: false
-        reason: datum
+        reason: observations
         seasonal_dominant: true
         score: 0
         factors:
@@ -22,6 +22,7 @@ computed:
         issues:
           - MLW (0.563) < MLLW (0.575)
           - MHWS (0.511) < MHW (0.771)
+          - "Constants of source crms don't match their gauges' observations: TICON fitted GESLA's copies of the gauges, and Stillwell finds 298 of GESLA's 340 hold another CRMS site's series, 40 their own site's an hour early, and 2 the site's marsh well (errata gesla-crms-wrong-site and gesla-crms-hour-early)"
           - MSL (0.511) <= MLW (0.563)
           - HAT (0.535) < MHHW (0.778)
           - Modeled tidal range 0.20cm < 2cm threshold
