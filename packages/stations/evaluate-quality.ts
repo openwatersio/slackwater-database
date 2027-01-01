@@ -48,6 +48,9 @@ import {
   OBSERVED_BOUND_ALLOWANCE,
   hasObservedMeanDatums,
   SAME_GAUGE_M2_DIFFERENCE,
+  CLOCK_ERROR_RECORDS,
+  OBSERVATION_ERROR_RECORDS,
+  type MeasuredError,
   MAX_PROVENANCE_KM,
   OBSERVATION_ERROR_SOURCES,
   m2Contradicts,
@@ -342,6 +345,20 @@ function checkCoordinates(station: Station): string | null {
   return null;
 }
 
+/** What was measured wrong with a record, or null for one not listed. */
+export function measuredError(
+  station: Station,
+  records: Record<string, MeasuredError>,
+): string | null {
+  const measured = records[station.id];
+  if (!measured) return null;
+  if (getAmplitude(station, "M2") !== measured.m2)
+    throw new Error(
+      `${station.id}: its constants have changed since its observations were measured. Run \`npm run report:observations -w sources/ticon -- ${station.id.slice(6)}\` and update or remove its entry in packages/stations/filtering.ts`,
+    );
+  return measured.error;
+}
+
 /** Each TICON gauge's declared originator, for the records of the gauge that
  *  have no UHSLC metadata of their own: UHSLC's metadata covers only its
  *  research-quality series, so its fast-delivery series follows a
@@ -443,7 +460,13 @@ function checkGates(
   };
   fail("coordinates", checkCoordinates(station));
   fail("observations", checkObservations(station));
-  fail("timing", clocks.get(station.id) ?? null);
+  const moved = measuredError(station, CLOCK_ERROR_RECORDS);
+  fail(
+    "timing",
+    moved
+      ? `Clock error in the record: ${moved}`
+      : (clocks.get(station.id) ?? null),
+  );
   const datum = checkDatumOrdering(station, stationMap);
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
@@ -451,6 +474,8 @@ function checkGates(
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
   // Last, so a relay of an operator's gauge keeps "superseded" and its link.
+  const dry = measuredError(station, OBSERVATION_ERROR_RECORDS);
+  fail("observations", dry && `The gauge dries out: ${dry}`);
   fail("observations", checkObservedRange(station));
   return { failures, warnings: datum.warnings };
 }

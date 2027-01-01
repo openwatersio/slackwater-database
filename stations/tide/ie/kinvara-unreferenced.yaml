@@ -7,8 +7,9 @@ computed:
       position: [53.14052, -8.93758]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 59
+        accepted: false
+        reason: observations
+        score: 0
         factors:
           epoch: 0.363
           recency: 0.99
@@ -18,3 +19,4 @@ computed:
           coverage: 0.321
         issues:
           - MHWS (-1.753) < MHW (-1.514)
+          - "The gauge dries out: 44% of hourly readings are within 3 cm of the gauge's floor"
