@@ -11,10 +11,12 @@ import type { StationData } from "@slackwater/database";
 import {
   CLOCK_AMPLITUDE_RATIO,
   CLOCK_CONSTITUENTS,
+  CLOCK_ERROR_RECORDS,
   CLOCK_ERROR_SOURCES,
   CLOCK_MAX_RESIDUAL,
   CLOCK_MAX_SHIFT,
   CLOCK_NEIGHBOR_KM,
+  OBSERVATION_ERROR_RECORDS,
   OBSERVATION_ERROR_SOURCES,
   RECORD_CLOCK_SHIFT,
   SOURCE_CLOCK_GAUGES,
@@ -84,14 +86,15 @@ export function timeShift(a: Phases, b: Phases): TimeShift {
 }
 
 /** Whether two records' M2 and K1 amplitudes agree within
- *  CLOCK_AMPLITUDE_RATIO. */
+ *  CLOCK_AMPLITUDE_RATIO. A ratio exactly at the limit can land a hair under
+ *  it in floating point (0.056 / 0.07), so it passes within 1e-9. */
 function sameTide(a: Phases, b: Phases): boolean {
   return ["M2", "K1"].every((name) => {
     const x = a.get(name)!.amplitude;
     const y = b.get(name)!.amplitude;
     return (
       Math.max(x, y) > 0 &&
-      Math.min(x, y) / Math.max(x, y) >= CLOCK_AMPLITUDE_RATIO
+      Math.min(x, y) / Math.max(x, y) >= CLOCK_AMPLITUDE_RATIO - 1e-9
     );
   });
 }
@@ -207,7 +210,13 @@ export interface SourceTiming {
   median: number;
 }
 
-/** Each source's timed gauges, by sourceKey. */
+/** Whether a record is listed on its own as wrong, so it says nothing about
+ *  its source's clock. */
+const listedOnItsOwn = (station: Station) =>
+  station.id in CLOCK_ERROR_RECORDS || station.id in OBSERVATION_ERROR_RECORDS;
+
+/** Each source's timed gauges, by sourceKey, leaving out records listed on
+ *  their own. */
 export function sourceTimings(
   stations: Station[],
   measured: Map<string, ClockMeasurement>,
@@ -216,7 +225,7 @@ export function sourceTimings(
   const labels = new Map<string, string>();
   for (const station of stations) {
     const m = measured.get(station.id);
-    if (!m) continue;
+    if (!m || listedOnItsOwn(station)) continue;
     const key = sourceKey(station);
     labels.set(key, clockSource(station));
     const bySource = gauges.get(key) ?? gauges.set(key, new Map()).get(key)!;
@@ -302,7 +311,7 @@ export function clockErrors(
     if (isAuthoritative(station)) continue;
     const m = measured.get(station.id);
     // Every record goes with its source, even one its neighbors time as right:
-    // CRMS0139 times within 6 min of NOAA's and 93 min early against its own gauge.
+    // one record's agreement can be chance, and a clock error is a practice.
     const source = sources.get(sourceKey(station));
     if (source) {
       errors.set(
@@ -312,6 +321,12 @@ export function clockErrors(
       continue;
     }
     if (!m || Math.abs(m.shift) < RECORD_CLOCK_SHIFT) continue;
+    // Wrong constants run off their neighbors with no clock to blame.
+    if (
+      station.id.startsWith("ticon/") &&
+      OBSERVATION_ERROR_SOURCES[clockSource(station)]
+    )
+      continue;
     const zone = standardOffset(station.timezone);
     if (Math.abs(m.shift - zone) > ZONE_CLOCK_WINDOW) continue;
     errors.set(

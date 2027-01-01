@@ -36,9 +36,9 @@ import {
   loadAllStations,
 } from "../evaluate-quality.ts";
 import {
+  CLOCK_ERROR_RECORDS,
   CLOCK_ERROR_SOURCES,
   OBSERVATION_ERROR_SOURCES,
-  SOURCE_CLOCK_SHIFT,
 } from "../filtering.ts";
 import { load } from "../station.ts";
 import { sourceMetadata } from "../sources.ts";
@@ -477,7 +477,6 @@ describe("gauge deduplication", () => {
   test.each([
     ["Harris County", "-hct", 17],
     ["South Florida Water Management District", "-sfwmd", 43],
-    ["TICON's California contributor", "-cm", 12],
   ])("rejects %s's records for their clock error", (_, suffix, count) => {
     const records = quality.filter((r) => r.id.endsWith(suffix));
     expect(records).toHaveLength(count);
@@ -486,7 +485,23 @@ describe("gauge deduplication", () => {
     );
   });
 
-  test("rejects CRMS's records, whose constants miss their own gauges", () => {
+  test("keeps TICON's California records that keep the right time", () => {
+    // `cm` is several counties' gauges: its records hours early are listed in
+    // CLOCK_ERROR_RECORDS, and its others judged as any record.
+    const records = quality.filter((r) => r.id.endsWith("-cm"));
+    const listed = records.filter((r) => r.id in CLOCK_ERROR_RECORDS);
+    expect(listed).toHaveLength(9);
+    expect(listed.every((r) => !r.accepted && r.reason === "timing")).toBe(
+      true,
+    );
+    for (const id of [
+      "ticon/morro_bay_coast_guard_pier-mor-usa-cm",
+      "ticon/los_osos_creek_bridge-los-usa-cm",
+    ])
+      expect(quality.find((r) => r.id === id)?.reason).not.toBe("timing");
+  });
+
+  test("rejects CRMS's records, fitted to GESLA's wrong series", () => {
     const records = quality.filter((r) => r.id.endsWith("-crms"));
     expect(records).toHaveLength(328);
     expect(
@@ -516,13 +531,11 @@ describe("gauge deduplication", () => {
 
     test("still times each listed source as off", () => {
       // A listed source that times as right needs its listing looked at again.
-      const cleared = timings.filter(
-        (t) =>
-          t.ticon &&
-          CLOCK_ERROR_SOURCES[t.source] &&
-          Math.abs(t.median) < SOURCE_CLOCK_SHIFT,
-      );
-      expect(cleared.map((t) => t.source)).toEqual([]);
+      const cleared = Object.keys(CLOCK_ERROR_SOURCES).filter((source) => {
+        const t = timings.find((t) => t.ticon && t.source === source);
+        return !t || !timingShowsClockError(t);
+      });
+      expect(cleared).toEqual([]);
     });
   });
 
@@ -547,16 +560,11 @@ describe("gauge deduplication", () => {
 
   test.each([
     ["ticon/kinvara_unreferenced-kin-irl-mi_c", "observations"],
-    // Its source's clock error comes first; the gauge drying out is an issue.
-    ["ticon/watsonville_slough-wat-usa-cm", "timing"],
+    ["ticon/watsonville_slough-wat-usa-cm", "observations"],
     ["ticon/petaluma_river_at_d_street_bridge-ptb-usa-cdwr", "timing"],
   ])("rejects %s, measured to be wrong", (id, reason) => {
     const record = quality.find((r) => r.id === id);
     expect(record).toMatchObject({ accepted: false, reason });
-    if (id === "ticon/watsonville_slough-wat-usa-cm")
-      expect(record?.issues).toContainEqual(
-        expect.stringMatching(/^The gauge dries out/),
-      );
   });
 
   test.each([

@@ -447,13 +447,14 @@ interface Gate {
 
 /** Every check a record fails, in the order the reason is taken from, except
  *  the superseded relay check, which needs these results for the direct
- *  record. Datum warnings are not failures and are returned separately. */
+ *  record: `supersededAt` is where it goes, after the range check. Datum
+ *  warnings are not failures and are returned separately. */
 function checkGates(
   station: Station,
   stationMap: Map<string, Station>,
   stations: Station[],
   clocks: Map<string, string>,
-): { failures: Gate[]; warnings: string[] } {
+): { failures: Gate[]; warnings: string[]; supersededAt: number } {
   const failures: Gate[] = [];
   const fail = (reason: string, issue: string | null) => {
     if (issue) failures.push({ reason, issues: [issue] });
@@ -471,13 +472,14 @@ function checkGates(
   if (datum.fatal.length > 0)
     failures.push({ reason: "datum", issues: datum.fatal });
   fail("range", checkTidalRange(station, stationMap));
+  const supersededAt = failures.length;
   fail("constituents", checkConstituents(station));
   fail("seasonal", checkSeasonalContamination(station, stations));
   // Last, so a relay of an operator's gauge keeps "superseded" and its link.
   const dry = measuredError(station, OBSERVATION_ERROR_RECORDS);
   fail("observations", dry && `The gauge dries out: ${dry}`);
   fail("observations", checkObservedRange(station));
-  return { failures, warnings: datum.warnings };
+  return { failures, warnings: datum.warnings, supersededAt };
 }
 
 /** Essential constituents needed for tide prediction. */
@@ -1222,7 +1224,7 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
   const originators = originatorsByGauge(stations);
 
   for (const station of stations) {
-    const { warnings } = gates.get(station.id)!;
+    const { warnings, supersededAt } = gates.get(station.id)!;
     const failed = [...failures.get(station.id)!];
     const superseded = checkSuperseded(
       station,
@@ -1230,13 +1232,8 @@ export async function evaluateQuality(): Promise<QualityResult[]> {
       originators,
       failures,
     );
-    if (superseded) {
-      // Taken after a record's own data checks and before its constituents.
-      const at = failed.findIndex((g) =>
-        ["constituents", "seasonal", "observations"].includes(g.reason),
-      );
-      failed.splice(at === -1 ? failed.length : at, 0, superseded);
-    }
+    // Taken after a record's own data checks and before its constituents.
+    if (superseded) failed.splice(supersededAt, 0, superseded);
 
     // Every failed check is listed, so fixing one cannot reveal another that
     // was never reported; the first sets `reason`. Datum warnings are not

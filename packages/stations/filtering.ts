@@ -148,11 +148,6 @@ export const SOURCE_CLOCK_GAUGES = 3;
  *  rejected whatever those gauges say, so a reference gauge withdrawn or
  *  re-analyzed can't clear them. */
 export const CLOCK_ERROR_SOURCES: Record<string, string> = {
-  // California, TICON's `cm`. Only two of its gauges have an authoritative
-  // gauge close enough to time them.
-  cm:
-    "its Napa River, Guadalupe River and Sunnyvale records run 390 to 450 min early " +
-    "against USGS and California DWR gauges within 25 km, near Pacific Standard Time",
   hct:
     "against the nearest NOAA or USGS gauge within 5 km, its 9 comparable records run " +
     "a median 44 min late on M2 and about 30 on K1 and O1",
@@ -164,14 +159,13 @@ export const CLOCK_ERROR_SOURCES: Record<string, string> = {
 /** TICON sources whose constants don't match their own gauges' observations,
  *  with the measurement. Their records are rejected. */
 export const OBSERVATION_ERROR_SOURCES: Record<string, string> = {
-  // Louisiana's Coastwide Reference Monitoring System. GESLA's series, which
-  // TICON analyzed, are CPRA's values at the same UTC hours.
+  // Louisiana's Coastwide Reference Monitoring System. TICON's constants
+  // reproduce GESLA's series, which are wrong: Stillwell's errata
+  // `gesla-crms-wrong-site` and `gesla-crms-hour-early`.
   crms:
-    "against a year of each gauge's own hourly observations in Stillwell, 13 of the 111 " +
-    "records with a tide whose gauge has a 2015 series come within 25% of the gauge's " +
-    "M2, S2, K1 and O1; the rest run from 13 hours early to 11 hours late, with " +
-    "amplitudes off by up to a factor of 100, and 82 of the 87 with a diurnal tide " +
-    "of 5 cm or more run within 30 min of the same shift against 2019",
+    "TICON fitted GESLA's copies of the gauges, and Stillwell finds 298 of GESLA's 340 " +
+    "hold another CRMS site's series, 40 their own site's an hour early, and 2 the site's " +
+    "marsh well (errata gesla-crms-wrong-site and gesla-crms-hour-early)",
 };
 
 /** Minutes a single record's time shift must reach, near its time zone's
@@ -203,6 +197,51 @@ export const CLOCK_ERROR_RECORDS: Record<string, MeasuredError> = {
     error:
       "it runs 7 to 8 hours off its other years from autumn 2016 to December 2017, as Pacific time does from UTC, and moves 3 hours in autumn 2021",
     m2: 0.3640314,
+  },
+  // TICON's `cm` is several California counties' gauges, which don't share
+  // a clock: Morro Bay runs 12 min late against NOAA's Port San Luis, with a
+  // 0.5° residual. These run hours early, near Pacific Standard Time.
+  "ticon/coyote_creek_tam_valley-coy-usa-cm": {
+    error:
+      "it runs 463 min early against NOAA's Corte Madera Creek (9414874), 7 km away",
+    m2: 0.4658964,
+  },
+  "ticon/goleta_slough-gol-usa-cm": {
+    error:
+      "it runs 374 min early against NOAA's Santa Barbara (9411340), 13 km away",
+    m2: 0.17695277,
+  },
+  "ticon/guadalupe_river_at_gold_st-gua-usa-cm": {
+    error:
+      "it runs 463 min early against NOAA's Coyote Creek (9414575), 6 km away",
+    m2: 0.78591899,
+  },
+  "ticon/mouth_of_novato_creek-mou-usa-cm": {
+    error: "it runs 449 min early against NOAA's 9415338, 10 km away",
+    m2: 0.4810261,
+  },
+  "ticon/napa_river_at_brazos_drawbridge-nap-usa-cm": {
+    error:
+      "it runs 359 min early against NOAA's Mare Island (9415218), 16 km away",
+    m2: 0.6014347,
+  },
+  "ticon/napa_river_at_downtown_napa-nap-usa-cm": {
+    error: "it runs 352 min early against NOAA's 9415338, 19 km away",
+    m2: 0.64548219,
+  },
+  "ticon/napa_river_at_lincoln_avenue-nap-usa-cm": {
+    error: "it runs 347 min early against NOAA's 9415338, 21 km away",
+    m2: 0.60484037,
+  },
+  "ticon/rowland_bridge-row-usa-cm": {
+    error:
+      "it runs 319 min early against NOAA's 9415338, 15 km away, and 259 min early against California DWR's Petaluma River at D Street",
+    m2: 0.2996683,
+  },
+  "ticon/sunnyvale_east_channel_below_caribbean_drive-sun-usa-cm": {
+    error:
+      "it runs 458 min early against NOAA's Coyote Creek (9414575), 6 km away",
+    m2: 0.80144405,
   },
 };
 

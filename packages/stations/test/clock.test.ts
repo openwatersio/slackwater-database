@@ -2,7 +2,9 @@ import { describe, expect, test } from "vitest";
 import { constituents } from "@slackwater/engine";
 import { clockErrors, standardOffset, timeShift } from "../clock.ts";
 import {
+  CLOCK_AMPLITUDE_RATIO,
   CLOCK_CONSTITUENTS,
+  CLOCK_ERROR_RECORDS,
   CLOCK_ERROR_SOURCES,
   CLOCK_MAX_RESIDUAL,
   CLOCK_NEIGHBOR_KM,
@@ -217,6 +219,43 @@ describe("clockErrors", () => {
       ),
     ]);
     expect(errors.size).toBe(0);
+  });
+
+  test("doesn't call a listed source's record local time", () => {
+    const source = Object.keys(OBSERVATION_ERROR_SOURCES)[0]!;
+    const errors = clockErrors([
+      record("noaa/1", 0),
+      record(`ticon/a-1-usa-${source}`, -300),
+    ]);
+    expect(errors.size).toBe(0);
+  });
+
+  test("leaves records listed on their own out of their source's verdict", () => {
+    // Three of four gauges hours early would condemn the source; listed on
+    // their own, they leave one, too few to judge it.
+    const listed = Object.keys(CLOCK_ERROR_RECORDS)
+      .filter((id) => id.endsWith("-cm"))
+      .slice(0, 3);
+    const errors = clockErrors([
+      record("noaa/1", 0),
+      ...listed.map((id) => record(id, -440)),
+      record("ticon/a-1-usa-cm", 0),
+    ]);
+    expect(listed).toHaveLength(3);
+    expect(errors.has("ticon/a-1-usa-cm")).toBe(false);
+  });
+
+  test("times against a gauge exactly at the amplitude ratio", () => {
+    // 0.056 / 0.07 is a hair under 0.8 in floating point.
+    expect(0.056 / 0.07).toBeLessThan(CLOCK_AMPLITUDE_RATIO);
+    const anchor = record("noaa/1", 0);
+    for (const c of anchor.harmonic_constituents) c.amplitude = 0.07;
+    const records = ["a-1", "b-2", "c-3"].map((id) => {
+      const r = record(`ticon/${id}-usa-xx`, late);
+      for (const c of r.harmonic_constituents) c.amplitude = 0.056;
+      return r;
+    });
+    expect(clockErrors([anchor, ...records]).size).toBe(3);
   });
 
   test("keeps TICON's contributors apart from sources imported directly", () => {
