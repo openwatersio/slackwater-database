@@ -8,8 +8,9 @@ computed:
       position: [38.233, -122.635]
       coastline: unverifiable
       quality:
-        accepted: true
-        score: 67
+        accepted: false
+        reason: timing
+        score: 0
         factors:
           epoch: 0.504
           recency: 0.99
@@ -17,3 +18,5 @@ computed:
           quality: 1
           amplitude: 1
           coverage: 0.04
+        issues:
+          - "Clock error in the record: it runs 7 to 8 hours off its other years from autumn 2016 to December 2017, as Pacific time does from UTC, and moves 3 hours in autumn 2021"

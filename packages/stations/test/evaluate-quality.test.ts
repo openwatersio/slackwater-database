@@ -3,6 +3,7 @@ import {
   checkConstituents,
   checkDatumOrdering,
   checkObservedRange,
+  measuredError,
   checkTidalRange,
   checkSeasonalDominance,
   hasSimilarM2,
@@ -14,7 +15,12 @@ import {
   tideConflict,
   deduplicateByGauge,
 } from "../evaluate-quality.ts";
-import { exceeds, seasonalTerms } from "../filtering.ts";
+import {
+  exceeds,
+  seasonalTerms,
+  CLOCK_ERROR_RECORDS,
+  OBSERVATION_ERROR_RECORDS,
+} from "../filtering.ts";
 import { load } from "../station.ts";
 
 type Station = Parameters<typeof checkConstituents>[0];
@@ -105,6 +111,22 @@ describe("observed range against the modeled one", () => {
       harmonic_constituents: [{ name: "NOT_A_TIDE", amplitude: 1, phase: 0 }],
     } as unknown as Station;
     expect(checkObservedRange(bad)).toContain("can't be checked");
+  });
+
+  test("stops when a record measured to be wrong has new constants", async () => {
+    const id = "kinvara_unreferenced-kin-irl-mi_c";
+    const kinvara = { ...(await load("ticon", id)), id: `ticon/${id}` };
+    expect(measuredError(kinvara, OBSERVATION_ERROR_RECORDS)).toContain("44%");
+    expect(measuredError(kinvara, CLOCK_ERROR_RECORDS)).toBeNull();
+    const refitted = {
+      ...kinvara,
+      harmonic_constituents: kinvara.harmonic_constituents.map((c) =>
+        c.name === "M2" ? { ...c, amplitude: 1.5 } : c,
+      ),
+    };
+    expect(() => measuredError(refitted, OBSERVATION_ERROR_RECORDS)).toThrow(
+      "constants have changed",
+    );
   });
 
   test("leaves a record it can't compare to the other checks", () => {

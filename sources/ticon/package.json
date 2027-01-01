@@ -5,7 +5,8 @@
   "scripts": {
     "import": "./import",
     "test": "vitest run",
-    "refresh:uhslc": "node fetch-uhslc-metadata.ts"
+    "refresh:uhslc": "node fetch-uhslc-metadata.ts",
+    "report:observations": "node report-observations.ts"
   },
   "dependencies": {
     "@slackwater/datum-data": "*",

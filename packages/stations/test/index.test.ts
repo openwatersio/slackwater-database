@@ -466,6 +466,23 @@ describe("gauge deduplication", () => {
     expect(hct.every((r) => !r.accepted && r.reason === "timing")).toBe(true);
   });
 
+  test.each([
+    ["ticon/kinvara_unreferenced-kin-irl-mi_c", "observations"],
+    ["ticon/watsonville_slough-wat-usa-cm", "observations"],
+    ["ticon/petaluma_river_at_d_street_bridge-ptb-usa-cdwr", "timing"],
+  ])("rejects %s, measured to be wrong", (id, reason) => {
+    const record = quality.find((r) => r.id === id);
+    expect(record).toMatchObject({ accepted: false, reason });
+  });
+
+  test.each([
+    "ticon/river_tolka-riv-irl-mi_r",
+    "ticon/frost_creek_at_sheep_ln_bridge_at_lattingtown_ny-1302845-usa-usgs",
+    "ticon/west_pond_at_glen_cove_ny-1302600-usa-usgs",
+  ])("keeps %s, whose low waters are really that high", (id) => {
+    expect(quality.find((r) => r.id === id)?.accepted).toBe(true);
+  });
+
   test("points every duplicate at a published record", () => {
     const accepted = new Set(
       quality.filter((r) => r.accepted).map((r) => r.id),

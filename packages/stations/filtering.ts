@@ -110,6 +110,36 @@ export const CLOCK_ERROR_SOURCES: Record<string, string> = {
   hct: "runs 23 to 71 minutes behind every NOAA and USGS gauge near it",
 };
 
+/** One TICON record measured to be wrong on its own observations, which the
+ *  database doesn't keep. `npm run report:observations -w sources/ticon`
+ *  repeats the measurement. `m2` is the record's amplitude when it was made:
+ *  the quality pass stops when that changes, so the record is measured again. */
+export interface MeasuredError {
+  error: string;
+  m2: number;
+}
+
+/** Records whose own clock moves, so their constants mix several timings. */
+export const CLOCK_ERROR_RECORDS: Record<string, MeasuredError> = {
+  "ticon/petaluma_river_at_d_street_bridge-ptb-usa-cdwr": {
+    error:
+      "it runs 7 to 8 hours off its other years from autumn 2016 to December 2017, as Pacific time does from UTC, and moves 3 hours in autumn 2021",
+    m2: 0.3640314,
+  },
+};
+
+/** Records of a gauge that dries out, so they show only the top of the tide. */
+export const OBSERVATION_ERROR_RECORDS: Record<string, MeasuredError> = {
+  "ticon/kinvara_unreferenced-kin-irl-mi_c": {
+    error: "44% of hourly readings are within 3 cm of the gauge's floor",
+    m2: 0.39844926,
+  },
+  "ticon/watsonville_slough-wat-usa-cm": {
+    error: "69% of hourly readings are within 3 cm of the gauge's floor",
+    m2: 0.05500009,
+  },
+};
+
 /** GESLA sources that restrict commercial/consultancy use */
 export const NON_COMMERCIAL_SOURCES = ["cmems", "cv", "uz"];
 
