@@ -9,6 +9,7 @@ import {
 } from "../station.js";
 import { loadStations } from "@slackwater/database";
 import { hasObservedMeanDatums } from "../filtering.js";
+import { chartZeros } from "../../../sources/ticon/chart-zero.js";
 
 import type { Station } from "@slackwater/database";
 
@@ -249,6 +250,11 @@ const DATUM_ROUNDING_M = 0.06;
 // gross error at a LINZ port still fails.
 const LINZ_LAT_ABOVE_CD_M = 0.5;
 
+// SHOM usually sets the zéro hydrographique at or below its lowest astronomical
+// tide (PBMA). The LAT computed here is at most 0.29 m above PBMA, at
+// Saint-Nazaire. A site with no PBMA is measured from the zero itself.
+const ZH_LAT_ABOVE_PBMA_M = 0.3;
+
 describe("astronomical extremes across the database", () => {
   const references = tideStations.filter(
     (s): s is Station & { chart_datum: string } =>
@@ -317,6 +323,14 @@ describe("astronomical extremes across the database", () => {
       .filter(
         (s) => !(s.id.startsWith("linz/") && s.over <= LINZ_LAT_ABOVE_CD_M),
       )
+      .filter(({ id, station, over }) => {
+        const zero = chartZeros[id.replace("ticon/", "")];
+        return !(
+          station.chart_datum === "CD" &&
+          zero?.chart_zero &&
+          over <= (zero.lowest_tide ?? 0) + ZH_LAT_ABOVE_PBMA_M
+        );
+      })
       .filter(
         ({ station }) =>
           !(

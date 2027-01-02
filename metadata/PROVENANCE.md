@@ -67,6 +67,10 @@ Neither snapshot is included in the published database or npm package. Only the 
 
 [SHOM station 113](https://refmar.shom.fr/donnees/113) supplies the Tubuai position in `POSITION_CORRECTIONS`. The CMEMS relay agrees to five decimal places. [SHOM station 22](https://refmar.shom.fr/donnees/22) identifies the country of the Fontvieille gauge as Monaco.
 
+## French chart zeros
+
+`sources/ticon/chart-zero.json` takes site names, mean levels and chart zero elevations from **SHOM, Références Altimétriques Maritimes, 2025 edition** (https://diffusion.shom.fr/), under the [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). The link from each gauge to its site comes from SHOM's gauge service at https://data.shom.fr/. The published database carries only the resulting zero.
+
 ## UHSLC relay metadata
 
 `sources/ticon/uhslc-metadata.json` pins five fields (station name, position, current data provider, originator number, last update) from the per-station metadata the University of Hawaii Sea Level Center publishes with its research-quality records, the Joint Archive for Sea Level (Caldwell, Merrifield and Thompson, 2015, NOAA NCEI, https://doi.org/10.7289/V5V40S7W). It matches a TICON relay to the gauge it copies, and it supplies the position for the UHSLC records `POSITION_CORRECTIONS` in `sources/ticon/meta.ts` corrects (see [sources/ticon/README.md](../sources/ticon/README.md#positions)). Those UHSLC positions are the only part of it that reaches the published database or npm package. `sources/ticon/fetch-uhslc-metadata.ts` refreshes it; review the diff before committing.
