@@ -2,7 +2,7 @@
 // Decide which REFMAR records can use the zéro hydrographique (ZH) as chart
 // datum, and write the decisions to chart-zero.json.
 //
-//   node sources/ticon/check-chart-zero.ts path/to/RAM.csv
+//   node sources/ticon/check-chart-zero.ts path/to/RAM.csv <edition year>
 //
 // RAM.csv comes from SHOM's Références Altimétriques Maritimes package:
 // https://diffusion.shom.fr/ (Licence Ouverte 2.0).
@@ -12,11 +12,12 @@ import type { StationData } from "@slackwater/database";
 import { DATA_DIR } from "@slackwater/stations";
 import type { ChartZeroDecision } from "./chart-zero.ts";
 
-const EDITION = "2025";
 const SERVICE =
   "https://services.data.shom.fr/maregraphie/service/completetidegauge";
 /** Mean levels further apart than this hold a record back for review. */
 const MEAN_LEVEL_SCREEN = 0.1;
+/** The RAM gives mean levels to 0.01 m, so a smaller excess decides nothing. */
+const MEAN_LEVEL_TOLERANCE = 0.01;
 /** Records held back for a reason the screens below don't see. */
 const HOLDS: Record<string, string> = {
   "nantes_usine_brulee-399-fra-refmar":
@@ -41,8 +42,12 @@ async function gauge(number: string): Promise<Gauge> {
   return (await response.json()) as Gauge;
 }
 
-const number = (value: string | null | undefined) =>
-  value ? Number(value) : undefined;
+const number = (value: string | null | undefined) => {
+  if (!value) return undefined;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) throw new Error(`Not a number: ${value}`);
+  return parsed;
+};
 const round = (value: number) => Number(value.toFixed(3));
 
 function decide(
@@ -79,18 +84,17 @@ function decide(
     return held("the record has no gauge zero");
   if (difference === undefined)
     return held("the RAM has no mean level for the gauge");
-  if (lowestTide === undefined)
-    return held("the RAM has no lowest tide level to check the zero against");
   if (zero !== ramZero)
     return held("SHOM's gauge service and the RAM place the ZH differently");
-  if (Math.abs(difference) > MEAN_LEVEL_SCREEN)
+  if (Math.abs(difference) > MEAN_LEVEL_SCREEN + MEAN_LEVEL_TOLERANCE)
     return held("the record's mean level does not confirm the zero");
   if (HOLDS[id]) return held(HOLDS[id]);
   return { chart_zero: true, ...evidence };
 }
 
-const path = process.argv[2];
-if (!path) throw new Error("Usage: check-chart-zero.ts path/to/RAM.csv");
+const [path, edition] = process.argv.slice(2);
+if (!path || !/^\d{4}$/.test(edition ?? ""))
+  throw new Error("Usage: check-chart-zero.ts path/to/RAM.csv <edition year>");
 const [header, ...lines] = (await readFile(path, "utf8"))
   .replace(/^\uFEFF/, "")
   .split(/\r?\n/)
@@ -123,7 +127,7 @@ await writeFile(
   JSON.stringify(
     {
       source: "SHOM, Références Altimétriques Maritimes",
-      edition: EDITION,
+      edition,
       license: "Licence Ouverte 2.0",
       method:
         "REFMAR heights are measured from the ZH, so CD is 0 in the gauge frame.",

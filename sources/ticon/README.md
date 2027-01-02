@@ -42,15 +42,16 @@ The REFMAR records measure water level from the zéro hydrographique (ZH), the z
 - SHOM's gauge service references the gauge to the ZH and names its RAM site.
 - The record has a gauge zero (`datum_frame` is `gauge`).
 - The gauge service and the RAM give the ZH the same elevation in the national height system. Island sites with no elevation in either pass.
-- The RAM publishes a lowest astronomical tide level (PBMA) for the site, so the zero can be compared with the tide.
-- The record's MSL is within 0.10 m of the RAM's mean level. The two cover different periods, so this screens for a wrong zero and does not measure one. The 0.10 m limit is this project's definition.
+- The record's MSL is within 0.10 m of the RAM's mean level, plus a 0.01 m tolerance because the RAM gives mean levels to 0.01 m. The two cover different periods, so this screens for a wrong zero and does not measure one. The 0.10 m limit is this project's definition.
+
+The RAM's lowest astronomical tide level (PBMA) is recorded as `lowest_tide` where it exists, and does not decide. The ZH comes from the gauge reference, so a poor computed `LAT` says nothing against it.
 
 Any other record stays on LAT with a `reason`. The CMEMS and UHSLC copies of French gauges have no decision and stay on LAT.
 
 `withChartZero` in [chart-zero.ts](chart-zero.ts) applies the table during import and harmonic refresh. To rebuild the table, download the RAM package from [SHOM](https://diffusion.shom.fr/), then run:
 
 ```sh
-node sources/ticon/check-chart-zero.ts path/to/RAM.csv
+node sources/ticon/check-chart-zero.ts path/to/RAM.csv 2025
 npm run refresh:harmonic-datums -w packages/stations
 npm run stations
 ```

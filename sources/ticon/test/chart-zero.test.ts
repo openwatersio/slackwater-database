@@ -1,6 +1,8 @@
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { createTidePredictor } from "@slackwater/engine";
-import { load, normalize } from "@slackwater/stations";
+import { DATA_DIR, load, normalize } from "@slackwater/stations";
 import { chartZeros, withChartZero } from "../chart-zero.ts";
 
 const LA_PALLICE = "la_rochelle_la_pallice-34-fra-refmar";
@@ -27,6 +29,22 @@ describe("zéro hydrographique", () => {
   test("states a reason for every record it holds back", () => {
     for (const [id, decision] of decisions)
       expect(Boolean(decision.reason), id).toBe(!decision.chart_zero);
+  });
+
+  test("covers every REFMAR record", async () => {
+    const files = await readdir(join(DATA_DIR, "ticon"));
+    const records = files
+      .filter((name) => name.endsWith("-fra-refmar.json"))
+      .map((name) => name.replace(".json", ""));
+    expect(Object.keys(chartZeros).sort()).toEqual(records.sort());
+  });
+
+  test("keeps the mean level evidence in step with the stored records", async () => {
+    for (const [id, { mean_level, msl_difference }] of decisions) {
+      const { datum_frame, datums } = await load("ticon", id);
+      if (datum_frame !== "gauge" || mean_level === undefined) continue;
+      expect(msl_difference, id).toBeCloseTo(datums["MSL"]! - mean_level, 6);
+    }
   });
 
   test("every stored record follows its decision, before and after an import", async () => {

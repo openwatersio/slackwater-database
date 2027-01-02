@@ -250,8 +250,9 @@ const DATUM_ROUNDING_M = 0.06;
 // gross error at a LINZ port still fails.
 const LINZ_LAT_ABOVE_CD_M = 0.5;
 
-// SHOM sets the zéro hydrographique below its lowest astronomical tide (PBMA).
-// The LAT computed here is at most 0.29 m above PBMA, at Saint-Nazaire.
+// SHOM usually sets the zéro hydrographique at or below its lowest astronomical
+// tide (PBMA). The LAT computed here is at most 0.29 m above PBMA, at
+// Saint-Nazaire. A site with no PBMA is measured from the zero itself.
 const ZH_LAT_ABOVE_PBMA_M = 0.3;
 
 describe("astronomical extremes across the database", () => {
@@ -327,7 +328,7 @@ describe("astronomical extremes across the database", () => {
         return !(
           station.chart_datum === "CD" &&
           zero?.chart_zero &&
-          over <= zero.lowest_tide! + ZH_LAT_ABOVE_PBMA_M
+          over <= (zero.lowest_tide ?? 0) + ZH_LAT_ABOVE_PBMA_M
         );
       })
       .filter(
